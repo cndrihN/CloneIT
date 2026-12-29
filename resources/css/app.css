@@ -232,3 +232,162 @@ body.cv-site .cv-chips span {
     padding: 7px 11px;
   }
 }
+
+/* Education section: readable copy arranged as a connected vertical timeline. */
+body.cv-site .cv-education-grid > .section-lede {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+body.cv-site .cv-education-note {
+  padding: 17px 18px;
+}
+
+body.cv-site .cv-education-note > span {
+  font-size: 10px;
+  letter-spacing: .9px;
+}
+
+body.cv-site .cv-education-note p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+body.cv-site .cv-education-list {
+  position: relative;
+  border: 0;
+  padding: 4px 0;
+}
+
+body.cv-site .cv-education-list::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 20px;
+  bottom: 20px;
+  width: 1px;
+  background: linear-gradient(to bottom, #71816f 0%, #465248 85%, transparent 100%);
+}
+
+body.cv-site .cv-education-list article {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: start;
+  column-gap: 16px;
+  row-gap: 5px;
+  padding: 16px 0 25px;
+  border: 0;
+}
+
+body.cv-site .cv-education-list article > i {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border: 0;
+  border-radius: 50%;
+  background: #222a25;
+  color: #d2decf;
+  font-size: 11px;
+  font-weight: 600;
+  font-style: normal;
+  text-align: center;
+}
+
+body.cv-site .cv-education-list article > span {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 0;
+  color: #aeb8b0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+body.cv-site .cv-education-list article > div {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+}
+
+body.cv-site .cv-education-list h3 {
+  color: #e3e7e5;
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 550;
+}
+
+body.cv-site .cv-education-list p {
+  color: #a3acad;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 5px;
+}
+
+@media (max-width: 760px) {
+  body.cv-site .cv-education-grid {
+    gap: 23px;
+  }
+
+  body.cv-site .cv-education-grid > .section-lede {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  body.cv-site .cv-education-note {
+    margin-top: 17px;
+    padding: 16px;
+  }
+
+  body.cv-site .cv-education-note > span {
+    font-size: 10px;
+  }
+
+  body.cv-site .cv-education-note p {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  body.cv-site .cv-education-list {
+    padding: 3px 0;
+  }
+
+  body.cv-site .cv-education-list::before {
+    left: 15px;
+    top: 18px;
+    bottom: 18px;
+  }
+
+  body.cv-site .cv-education-list article {
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: 14px;
+    row-gap: 5px;
+    padding: 14px 0 23px;
+  }
+
+  body.cv-site .cv-education-list article > i {
+    width: 31px;
+    height: 31px;
+    font-size: 10px;
+  }
+
+  body.cv-site .cv-education-list article > span {
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  body.cv-site .cv-education-list h3 {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  body.cv-site .cv-education-list p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+}
