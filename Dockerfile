@@ -11,7 +11,7 @@ RUN npm run build
 # Laravel 13 requires PHP 8.3 or newer.
 FROM dunglas/frankenphp:1-php8.4-bookworm AS php-base
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
-    && install-php-extensions intl zip
+    && install-php-extensions dom intl mbstring zip
 
 WORKDIR /app
 
