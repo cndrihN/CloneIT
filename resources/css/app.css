@@ -50,3 +50,138 @@ body.cloneit button,body.cloneit [type=button],body.cloneit [type=submit],body.c
 
 /* Hide the superseded product-style artwork on the CV page only. */
 body.cv-site .cv-hero-visual,body.cv-site .hero-art,body.cv-site .code-window,body.cv-site .product-window,body.cv-site .art-ambient,body.cv-site .art-orbit,body.cv-site .art-floating,body.cv-site .art-float-label,body.cv-site .art-sun,body.cv-site .cv-portrait-orbit,body.cv-site .cv-monogram,body.cv-site .cv-availability,body.cv-site .cv-location,body.cv-site .cv-stat-card{display:none!important}
+
+/* CV selected-work cards: remove card outlines and improve small-screen readability. */
+body.cv-site .cv-project-card {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 12px;
+  background: #15191b;
+}
+
+body.cv-site .cv-project-card:hover {
+  border-color: transparent !important;
+}
+
+body.cv-site .cv-project-card .cv-project-art,
+body.cv-site .cv-project-card.cv-project-featured .cv-project-art {
+  border: 0 !important;
+}
+
+body.cv-site .cv-project-meta {
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: .8px;
+}
+
+body.cv-site .cv-project-body h3,
+body.cv-site .cv-project-card:not(.cv-project-featured) .cv-project-body h3 {
+  font-size: 22px;
+}
+
+body.cv-site .cv-project-body > p,
+body.cv-site .cv-project-card:not(.cv-project-featured) .cv-project-body > p {
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+body.cv-site .cv-project-body .cv-project-detail {
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+body.cv-site .cv-project-links a,
+body.cv-site .cv-project-links span {
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+body.cv-site .project-art-top {
+  font-size: 9px;
+}
+
+body.cv-site .project-year {
+  font-size: 10px;
+}
+
+body.cv-site .bira-caption {
+  font-size: 9px;
+}
+
+body.cv-site .cv-section-top > p {
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+@media (max-width: 760px) {
+  body.cv-site .cv-project-card,
+  body.cv-site .cv-project-card:not(.cv-project-featured) {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+  }
+
+  body.cv-site .cv-project-card .cv-project-art,
+  body.cv-site .cv-project-card.cv-project-featured .cv-project-art {
+    border: 0 !important;
+    border-bottom: 0 !important;
+    border-right: 0 !important;
+  }
+
+  body.cv-site .cv-project-meta {
+    font-size: 8px;
+    line-height: 1.55;
+    letter-spacing: .65px;
+  }
+
+  body.cv-site .cv-project-body,
+  body.cv-site .cv-project-card:not(.cv-project-featured) .cv-project-body {
+    padding: 17px;
+  }
+
+  body.cv-site .cv-project-body h3,
+  body.cv-site .cv-project-card:not(.cv-project-featured) .cv-project-body h3 {
+    font-size: 21px;
+    margin: 12px 0 8px;
+  }
+
+  body.cv-site .cv-project-body > p,
+  body.cv-site .cv-project-card:not(.cv-project-featured) .cv-project-body > p {
+    font-size: 12px;
+    line-height: 1.75;
+  }
+
+  body.cv-site .cv-project-body .cv-project-detail {
+    font-size: 10px;
+    line-height: 1.75;
+  }
+
+  body.cv-site .cv-project-links {
+    gap: 14px;
+    margin-top: 15px;
+  }
+
+  body.cv-site .cv-project-links a,
+  body.cv-site .cv-project-links span {
+    font-size: 10px;
+    line-height: 1.65;
+  }
+
+  body.cv-site .project-art-top {
+    font-size: 9px;
+  }
+
+  body.cv-site .project-year {
+    font-size: 10px;
+  }
+
+  body.cv-site .bira-caption {
+    font-size: 9px;
+  }
+
+  body.cv-site .cv-section-top > p {
+    font-size: 12px;
+    line-height: 1.75;
+  }
+}
