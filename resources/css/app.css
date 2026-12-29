@@ -557,3 +557,38 @@ body.cv-site .cv-android-card:hover {
     box-shadow: none !important;
   }
 }
+
+/* Hero readability: remove tiny mobile labels and improve supporting text scale. */
+@media (max-width: 760px) {
+  body.cv-site .cv-hero-copy .eyebrow {
+    font-size: 10px !important;
+    line-height: 1.6;
+    letter-spacing: 1px;
+  }
+
+  body.cv-site .cv-hero-copy .cv-role {
+    font-size: 15px !important;
+    line-height: 1.6;
+  }
+
+  body.cv-site .cv-hero-copy .cv-intro {
+    font-size: 15px !important;
+    line-height: 1.75;
+  }
+
+  body.cv-site .cv-hero-actions .button {
+    font-size: 12px !important;
+    line-height: 1.4;
+    padding: 13px 17px;
+  }
+
+  body.cv-site .cv-strip-label {
+    font-size: 9px !important;
+    line-height: 1.5;
+  }
+
+  body.cv-site .cv-skill-marquee span {
+    font-size: 12px !important;
+    line-height: 1.5;
+  }
+}
