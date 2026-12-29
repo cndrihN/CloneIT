@@ -6,7 +6,9 @@ COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 
 COPY . .
-RUN npm run build
+RUN npm run build \
+    && test -s public/build/manifest.json \
+    && node --input-type=module -e 'import fs from "node:fs"; const m = JSON.parse(fs.readFileSync("public/build/manifest.json", "utf8")); for (const input of ["resources/css/app.css", "resources/js/app.js"]) { const entry = m[input]; if (!entry) throw new Error("Missing Vite manifest entry: " + input); for (const file of [entry.file, ...(entry.css ?? []), ...(entry.assets ?? [])]) if (file && !fs.existsSync("public/build/" + file)) throw new Error("Missing built asset: " + file); } console.log("Verified Vite manifest, CSS, JavaScript, and referenced assets.");'
 
 # Laravel 13 requires PHP 8.3 or newer.
 FROM dunglas/frankenphp:1-php8.4-bookworm AS php-base
@@ -36,10 +38,14 @@ RUN mkdir -p \
       bootstrap/cache \
     && composer dump-autoload --no-dev --classmap-authoritative
 
-# Copy the generated Vite manifest and static assets into Laravel's public directory.
-COPY --from=frontend /app/public /app/public
+# Copy only the generated Vite build; public/build is intentionally excluded by .dockerignore.
+COPY --from=frontend /app/public/build /app/public/build
+RUN test -s public/build/manifest.json \
+    && test -n "$(find public/build/assets -maxdepth 1 -type f -name '*.css' -print -quit)" \
+    && test -n "$(find public/build/assets -maxdepth 1 -type f -name '*.js' -print -quit)" \
+    && echo "Verified Vite build exists in the Laravel runtime image."
 
-# Runtime image: only the public directory is served by Caddy.
+# Runtime image: Caddy serves public files and forwards application routes to Laravel.
 FROM php-base AS runtime
 COPY --from=dependencies --chown=www-data:www-data /app /app
 COPY --chown=www-data:www-data Caddyfile /etc/frankenphp/Caddyfile
