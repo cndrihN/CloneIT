@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 72" role="img" aria-labelledby="title desc">
+  <title id="title">Jim Tapako Investment company mark</title>
+  <desc id="desc">JTI initials in a clean geometric wordmark with a yellow accent.</desc>
+  <path d="M8 12H88" stroke="#AEBBAC" stroke-width="3" stroke-linecap="round"/>
+  <path d="M8 60H88" stroke="#AEBBAC" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+  <text x="8" y="52" font-family="Arial,Helvetica,sans-serif" font-size="39" font-weight="800" letter-spacing="-2" fill="#E8ECE9">JTI</text>
+  <path d="M72 8h16" stroke="#D6C56B" stroke-width="4" stroke-linecap="round"/>
+</svg>
