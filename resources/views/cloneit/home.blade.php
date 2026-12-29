@@ -7,7 +7,6 @@
       <h1>Casper<br><em>N’<span>drih.</span></em></h1>
       <p class="cv-role">Full-Stack Developer <i>·</i> IT Infrastructure</p>
       <p class="cv-intro">I build practical web and mobile software, and help keep the systems behind it running reliably. Self-taught, hands-on, and always learning.</p>
-      <div class="cv-hero-actions"><a class="button button-dark button-large" href="https://wa.me/81939152" target="_blank" rel="noopener">Hire me <i class="ri-arrow-right-up-line cv-link-icon" aria-hidden="true"></i></a><a class="button button-quiet button-large" href="https://casper-cv.vercel.app/view-cv" target="_blank" rel="noopener">Download CV <i class="ri-download-line cv-link-icon" aria-hidden="true"></i></a></div>
     </div>
     <div class="cv-hero-visual"><div class="cv-portrait-orbit orbit-one"></div><div class="cv-portrait-orbit orbit-two"></div><div class="cv-monogram">C<span>.</span></div><div class="cv-availability"><i></i><span><b>Open to opportunities</b><small>Software · infrastructure · support</small></span></div><div class="cv-location">PAPUA NEW GUINEA <i class="ri-arrow-right-up-line cv-link-icon" aria-hidden="true"></i></div><div class="cv-stat-card"><span>8+</span><small>YEARS BUILDING<br>SOFTWARE</small></div></div>
   </div>
