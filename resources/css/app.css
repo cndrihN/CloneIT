@@ -185,3 +185,50 @@ body.cv-site .cv-section-top > p {
     line-height: 1.75;
   }
 }
+
+/* Skills section: clean borderless groups and readable technology chips. */
+body.cv-site .cv-skill-group {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: #15191b;
+  border-radius: 12px;
+}
+
+body.cv-site .cv-skill-group h3 {
+  font-size: 14px;
+}
+
+body.cv-site .cv-chips {
+  gap: 8px;
+}
+
+body.cv-site .cv-chips span {
+  font-size: 11px;
+  line-height: 1.45;
+  padding: 7px 11px;
+}
+
+@media (max-width: 760px) {
+  body.cv-site .cv-skill-group {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    padding: 17px;
+  }
+
+  body.cv-site .cv-skill-group h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  body.cv-site .cv-chips {
+    gap: 8px;
+  }
+
+  body.cv-site .cv-chips span {
+    font-size: 11px;
+    line-height: 1.5;
+    padding: 7px 11px;
+  }
+}
