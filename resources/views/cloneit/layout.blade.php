@@ -14,31 +14,117 @@
     @vite(['resources/css/app.css','resources/js/app.js'])
 </head>
 <body class="cloneit cv-site">
-    <div class="announcement cv-announcement">
-        <span class="announce-dot"></span>
-        <span>Casper N’drih <i>·</i> Full-Stack Developer &amp; IT Infrastructure</span>
-        <a href="#contact">Available for opportunities <i class="ri-arrow-right-up-line cv-link-icon" aria-hidden="true"></i></a>
+    <div class="bg-black text-white">
+        <div class="mx-auto flex min-h-9 w-full max-w-[1180px] items-center gap-2 px-5 text-[11px] sm:px-8">
+            <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-400" aria-hidden="true"></span>
+            <span class="min-w-0 truncate text-zinc-300">Casper N’drih <span class="px-1 text-zinc-600">·</span> Full-Stack Developer &amp; IT Infrastructure</span>
+            <a href="#contact" class="ml-auto hidden shrink-0 items-center gap-1 !text-zinc-200 transition-colors hover:!text-white sm:inline-flex">
+                Available for opportunities <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+            </a>
+        </div>
     </div>
-    <header class="site-header cv-header">
-        <a class="brand" href="#top" aria-label="Casper N’drih home"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>CN<span class="brand-ink">’drih</span></span></a>
-        <div class="mobile-account"><a href="https://casper-cv.vercel.app/view-cv" target="_blank" rel="noopener">CV PDF</a><a class="mobile-signup" href="#contact">Hire me</a></div>
-        <button class="menu-toggle" aria-label="Menu" aria-expanded="false" onclick="document.body.classList.toggle('menu-open');this.setAttribute('aria-expanded',document.body.classList.contains('menu-open'))"><span></span><span></span><span></span></button>
-        <nav class="main-nav cv-nav" aria-label="CV sections">
-            <div class="mobile-nav-head"><span class="mobile-nav-title">Explore CV</span><button class="mobile-nav-close" type="button" aria-label="Close navigation" onclick="document.body.classList.remove('menu-open');document.querySelector('.menu-toggle').setAttribute('aria-expanded','false')">×</button></div>
-            <a href="#top">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a>
-            <div class="nav-right"><a href="https://casper-cv.vercel.app/view-cv" target="_blank" rel="noopener" class="nav-login">Download CV</a><a href="#contact" class="button button-dark nav-cta">Hire me</a></div>
+
+    <header class="bg-black text-white">
+        <div class="mx-auto flex h-[76px] w-full max-w-[1180px] items-center justify-between gap-5 px-5 sm:px-8">
+            <a class="inline-flex shrink-0 items-center gap-3 !text-white" href="#top" aria-label="Casper N’drih home">
+                <span class="flex h-6 w-6 items-end gap-[3px]" aria-hidden="true">
+                    <span class="block h-3 w-[5px] rounded-full bg-white"></span>
+                    <span class="block h-6 w-[5px] rounded-full bg-white"></span>
+                    <span class="block h-4 w-[5px] rounded-full bg-white"></span>
+                </span>
+                <span class="text-[20px] font-medium tracking-tight">CN<span class="text-zinc-400">’drih</span></span>
+            </a>
+
+            <nav class="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="CV sections">
+                <a class="!text-zinc-300 transition-colors hover:!text-white" href="#top">Home</a>
+                <a class="!text-zinc-300 transition-colors hover:!text-white" href="#about">About</a>
+                <a class="!text-zinc-300 transition-colors hover:!text-white" href="#skills">Skills</a>
+                <a class="!text-zinc-300 transition-colors hover:!text-white" href="#experience">Experience</a>
+                <a class="!text-zinc-300 transition-colors hover:!text-white" href="#projects">Projects</a>
+                <a class="!text-zinc-300 transition-colors hover:!text-white" href="#education">Education</a>
+                <div class="ml-3 flex items-center gap-5">
+                    <a href="https://casper-cv.vercel.app/view-cv" target="_blank" rel="noopener" class="whitespace-nowrap !text-zinc-300 transition-colors hover:!text-white">Download CV</a>
+                    <a href="#contact" class="inline-flex items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-medium !text-black transition-colors hover:bg-zinc-200">Hire me <i class="ri-arrow-right-up-line ml-2" aria-hidden="true"></i></a>
+                </div>
+            </nav>
+
+            <button id="cv-mobile-menu-button" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-zinc-900 !text-white lg:hidden" aria-label="Toggle navigation" aria-controls="cv-mobile-nav" aria-expanded="false" onclick="const menu=document.getElementById('cv-mobile-nav');const expanded=this.getAttribute('aria-expanded')==='true';menu.classList.toggle('hidden',expanded);this.setAttribute('aria-expanded',String(!expanded));">
+                <i class="ri-menu-3-line text-xl" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <nav id="cv-mobile-nav" class="hidden bg-black px-5 pb-6 pt-2 lg:hidden" aria-label="Mobile CV sections">
+            <div class="mx-auto flex w-full max-w-[1180px] flex-col gap-1 sm:px-3">
+                <a class="py-2.5 !text-zinc-200" href="#top" onclick="document.getElementById('cv-mobile-nav').classList.add('hidden');document.getElementById('cv-mobile-menu-button').setAttribute('aria-expanded','false')">Home</a>
+                <a class="py-2.5 !text-zinc-200" href="#about" onclick="document.getElementById('cv-mobile-nav').classList.add('hidden');document.getElementById('cv-mobile-menu-button').setAttribute('aria-expanded','false')">About</a>
+                <a class="py-2.5 !text-zinc-200" href="#skills" onclick="document.getElementById('cv-mobile-nav').classList.add('hidden');document.getElementById('cv-mobile-menu-button').setAttribute('aria-expanded','false')">Skills</a>
+                <a class="py-2.5 !text-zinc-200" href="#experience" onclick="document.getElementById('cv-mobile-nav').classList.add('hidden');document.getElementById('cv-mobile-menu-button').setAttribute('aria-expanded','false')">Experience</a>
+                <a class="py-2.5 !text-zinc-200" href="#projects" onclick="document.getElementById('cv-mobile-nav').classList.add('hidden');document.getElementById('cv-mobile-menu-button').setAttribute('aria-expanded','false')">Projects</a>
+                <a class="py-2.5 !text-zinc-200" href="#education" onclick="document.getElementById('cv-mobile-nav').classList.add('hidden');document.getElementById('cv-mobile-menu-button').setAttribute('aria-expanded','false')">Education</a>
+                <div class="mt-3 flex flex-wrap items-center gap-3">
+                    <a href="https://casper-cv.vercel.app/view-cv" target="_blank" rel="noopener" class="rounded-full bg-zinc-900 px-5 py-3 !text-zinc-100">Download CV</a>
+                    <a href="#contact" class="rounded-full bg-white px-5 py-3 font-medium !text-black" onclick="document.getElementById('cv-mobile-nav').classList.add('hidden');document.getElementById('cv-mobile-menu-button').setAttribute('aria-expanded','false')">Hire me <i class="ri-arrow-right-up-line ml-1" aria-hidden="true"></i></a>
+                </div>
+            </div>
         </nav>
     </header>
+
     <main>@yield('content')</main>
-    <footer class="site-footer cv-footer">
-        <div class="footer-links">
-            <div class="footer-brand-top"><a class="brand footer-mark" href="#top" aria-label="Back to top"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>CN<span class="brand-ink">’drih</span></span></a><p>Full-stack development.<br>Infrastructure that works.</p><a class="footer-status" href="#contact"><i class="status-dot"></i> Open to opportunities <i class="ri-arrow-right-up-line cv-link-icon" aria-hidden="true"></i></a></div>
-            <div class="footer-col"><h4>EXPLORE</h4><a href="#about">About me</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a></div>
-            <div class="footer-col"><h4>SELECTED WORK</h4><a href="#projects">ANERP</a><a href="#projects">Bira Consultants</a><a href="#projects">Grogreen</a><a href="#projects">MyGuide</a><a href="#android">Android apps</a></div>
-            <div class="footer-col"><h4>CONNECT</h4><a href="https://wa.me/81939152" target="_blank" rel="noopener">WhatsApp <i class="ri-whatsapp-line cv-link-icon" aria-hidden="true"></i></a><a href="https://www.linkedin.com/in/c-ndrih" target="_blank" rel="noopener">LinkedIn <i class="ri-linkedin-box-line cv-link-icon" aria-hidden="true"></i></a><a href="https://github.com/casndrih" target="_blank" rel="noopener">GitHub <i class="ri-github-line cv-link-icon" aria-hidden="true"></i></a><a href="https://x.com/cndrih5" target="_blank" rel="noopener">X <i class="ri-twitter-x-line cv-link-icon" aria-hidden="true"></i></a><a href="https://casper-cv.vercel.app/view-cv" target="_blank" rel="noopener">Download CV <i class="ri-download-line cv-link-icon" aria-hidden="true"></i></a></div>
+
+    <footer class="bg-black text-white">
+        <div class="mx-auto w-full max-w-[1180px] px-5 pb-7 pt-14 sm:px-8 sm:pt-16 lg:pt-20">
+            <div class="grid grid-cols-2 gap-x-8 gap-y-11 md:grid-cols-2 lg:grid-cols-[1.45fr_0.8fr_1.15fr_0.9fr] lg:gap-x-12">
+                <div class="col-span-2 flex flex-col items-start lg:col-span-1">
+                    <a class="inline-flex items-center gap-3 !text-white" href="#top" aria-label="Back to top">
+                        <span class="flex h-6 w-6 items-end gap-[3px]" aria-hidden="true">
+                            <span class="block h-3 w-[5px] rounded-full bg-white"></span>
+                            <span class="block h-6 w-[5px] rounded-full bg-white"></span>
+                            <span class="block h-4 w-[5px] rounded-full bg-white"></span>
+                        </span>
+                        <span class="text-[20px] font-medium tracking-tight">CN<span class="text-zinc-400">’drih</span></span>
+                    </a>
+                    <p class="mt-5 max-w-xs text-sm leading-7 text-zinc-400">Full-stack development.<br>Infrastructure that works.</p>
+                    <a class="mt-6 inline-flex items-center gap-2 !text-zinc-300 transition-colors hover:!text-white" href="#contact">
+                        <span class="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                        <span class="text-sm">Open to opportunities</span>
+                        <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <div class="flex flex-col items-start gap-4">
+                    <h2 class="mb-1 text-xs font-medium tracking-wide text-white">EXPLORE</h2>
+                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#about">About me</a>
+                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#skills">Skills</a>
+                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#experience">Experience</a>
+                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#education">Education</a>
+                </div>
+
+                <div class="flex flex-col items-start gap-4">
+                    <h2 class="mb-1 text-xs font-medium tracking-wide text-white">SELECTED WORK</h2>
+                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#projects">ANERP</a>
+                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#projects">Bira Consultants</a>
+                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#projects">Grogreen</a>
+                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#projects">MyGuide</a>
+                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#android">Android apps</a>
+                </div>
+
+                <div class="col-span-2 flex flex-col items-start gap-4 lg:col-span-1">
+                    <h2 class="mb-1 text-xs font-medium tracking-wide text-white">CONNECT</h2>
+                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="https://wa.me/81939152" target="_blank" rel="noopener">WhatsApp <i class="ri-whatsapp-line ml-1" aria-hidden="true"></i></a>
+                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="https://www.linkedin.com/in/c-ndrih" target="_blank" rel="noopener">LinkedIn <i class="ri-linkedin-box-line ml-1" aria-hidden="true"></i></a>
+                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="https://github.com/casndrih" target="_blank" rel="noopener">GitHub <i class="ri-github-line ml-1" aria-hidden="true"></i></a>
+                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="https://x.com/cndrih5" target="_blank" rel="noopener">X <i class="ri-twitter-x-line ml-1" aria-hidden="true"></i></a>
+                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="https://casper-cv.vercel.app/view-cv" target="_blank" rel="noopener">Download CV <i class="ri-download-line ml-1" aria-hidden="true"></i></a>
+                </div>
+            </div>
+
+            <div class="mt-14 flex flex-col gap-4 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+                <span>© {{ date('Y') }} Casper N’drih · Papua New Guinea</span>
+                <a href="#top" class="inline-flex items-center gap-2 !text-zinc-300 transition-colors hover:!text-white">Back to top <i class="ri-arrow-up-line" aria-hidden="true"></i></a>
+            </div>
         </div>
-        <div class="footer-bottom"><span class="footer-legal">© {{ date('Y') }} Casper N’drih · Papua New Guinea</span><a href="#top" class="footer-back-top">Back to top <i class="ri-arrow-up-line cv-link-icon" aria-hidden="true"></i></a></div>
     </footer>
+
     @stack('scripts')
 </body>
 </html>
