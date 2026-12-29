@@ -1,0 +1,5 @@
+@extends('cloneit.layout')
+@section('content')
+<section class="article-hero"><div class="container"><a class="breadcrumb" href="/blog">← Back to the journal</a><div class="eyebrow"><span class="eyebrow-line"></span>{{ $category }} / {{ $date }}</div><h1>{{ $title }}</h1><p class="article-deck">{{ $intro }}</p><div class="article-author"><span>C</span><div><b>The CloneIT team</b><small>Thoughtfully, from our corner of the internet</small></div><span class="article-read">A GOOD READ · 5 MIN</span></div></div></section>
+<section class="article-body"><div class="article-cover"><div class="article-cover-ring"></div><span>CLONEIT JOURNAL</span><b>Keep the<br>good parts<br><em>moving.</em></b><i>✳</i></div><article class="article-copy"><p class="article-opening">{{ $intro }}</p>@foreach($sections as $section)<h2>{{ $section['heading'] }}</h2><p>{{ $section['body'] }}</p>@endforeach<div class="article-end-note"><span>✳</span><b>Thanks for spending a little time with us.</b><small>Make room for good work.</small></div></article><a class="article-back" href="/blog">← More notes from CloneIT</a></section>
+@endsection
