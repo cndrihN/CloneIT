@@ -537,3 +537,23 @@ body.cv-site .cv-job-tags span {
     padding: 6px 10px;
   }
 }
+
+/* Android project cards: remove the outer outline while preserving the icon tiles. */
+body.cv-site .cv-android-card {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: #131719;
+}
+
+body.cv-site .cv-android-card:hover {
+  border-color: transparent !important;
+}
+
+@media (max-width: 760px) {
+  body.cv-site .cv-android-card {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+  }
+}
