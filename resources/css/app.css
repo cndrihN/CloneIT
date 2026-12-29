@@ -391,3 +391,149 @@ body.cv-site .cv-education-list p {
     line-height: 1.7;
   }
 }
+
+/* Experience section: larger supporting text and employer identity marks. */
+body.cv-site .cv-experience-section .cv-section-top > p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+body.cv-site .cv-job-date span {
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 1.05px;
+}
+
+body.cv-site .cv-job-heading h3 {
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+body.cv-site .cv-job-heading .cv-job-company {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #c0c8c4;
+}
+
+body.cv-site .cv-company-logo {
+  display: block;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 32px;
+  object-fit: contain;
+}
+
+body.cv-site .cv-company-logo-svs {
+  width: 38px;
+}
+
+body.cv-site .cv-company-logo-jti {
+  width: 38px;
+}
+
+body.cv-site .cv-job-heading .cv-company-label {
+  color: #c0c8c4;
+}
+
+body.cv-site .cv-job-heading .cv-company-label small {
+  color: #8f9995;
+  font-size: .9em;
+}
+
+body.cv-site .cv-job-type {
+  font-size: 8px;
+  line-height: 1.4;
+  letter-spacing: .75px;
+  padding: 7px 10px;
+}
+
+body.cv-site .cv-job-copy {
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+body.cv-site .cv-job-tags {
+  gap: 8px;
+}
+
+body.cv-site .cv-job-tags span {
+  font-size: 10px;
+  line-height: 1.5;
+  padding: 6px 10px;
+}
+
+@media (max-width: 760px) {
+  body.cv-site .cv-experience-section .cv-section-top > p {
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  body.cv-site .cv-job {
+    gap: 11px;
+    padding: 22px 0 25px;
+  }
+
+  body.cv-site .cv-job-date {
+    padding-left: 17px;
+  }
+
+  body.cv-site .cv-job-date span {
+    font-size: 9px;
+    line-height: 1.65;
+    letter-spacing: .95px;
+  }
+
+  body.cv-site .cv-job-heading {
+    align-items: center;
+    gap: 10px;
+  }
+
+  body.cv-site .cv-job-heading h3 {
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  body.cv-site .cv-job-heading .cv-job-company {
+    gap: 8px;
+    margin-top: 9px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  body.cv-site .cv-company-logo {
+    width: 34px;
+    height: 30px;
+  }
+
+  body.cv-site .cv-company-logo-svs,
+  body.cv-site .cv-company-logo-jti {
+    width: 36px;
+  }
+
+  body.cv-site .cv-job-type {
+    font-size: 7px;
+    line-height: 1.45;
+    letter-spacing: .55px;
+    padding: 6px 8px;
+  }
+
+  body.cv-site .cv-job-copy {
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 13px 0 15px;
+  }
+
+  body.cv-site .cv-job-tags {
+    gap: 8px;
+  }
+
+  body.cv-site .cv-job-tags span {
+    font-size: 10px;
+    line-height: 1.55;
+    padding: 6px 10px;
+  }
+}
