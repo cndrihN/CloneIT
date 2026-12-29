@@ -14,7 +14,7 @@
     @vite(['resources/css/app.css','resources/js/app.js'])
 </head>
 <body class="cloneit cv-site">
-    <div class="bg-black text-white">
+    <div class="bg-black font-sans text-white">
         <div class="mx-auto flex min-h-9 w-full max-w-[1180px] items-center gap-2 px-5 text-[11px] sm:px-8">
             <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-400" aria-hidden="true"></span>
             <span class="min-w-0 truncate text-zinc-300">Casper N’drih <span class="px-1 text-zinc-600">·</span> Full-Stack Developer &amp; IT Infrastructure</span>
@@ -24,7 +24,7 @@
         </div>
     </div>
 
-    <header class="bg-black text-white">
+    <header class="bg-black font-sans text-white">
         <div class="mx-auto flex h-[76px] w-full max-w-[1180px] items-center justify-between gap-5 px-5 sm:px-8">
             <a class="inline-flex shrink-0 items-center gap-3 !text-white" href="#top" aria-label="Casper N’drih home">
                 <span class="flex h-6 w-6 items-end gap-[3px]" aria-hidden="true">
@@ -71,7 +71,7 @@
 
     <main>@yield('content')</main>
 
-    <footer class="bg-black text-white">
+    <footer class="bg-black font-sans text-white">
         <div class="mx-auto w-full max-w-[1180px] px-5 pb-7 pt-14 sm:px-8 sm:pt-16 lg:pt-20">
             <div class="grid grid-cols-2 gap-x-8 gap-y-11 md:grid-cols-2 lg:grid-cols-[1.45fr_0.8fr_1.15fr_0.9fr] lg:gap-x-12">
                 <div class="col-span-2 flex flex-col items-start lg:col-span-1">
