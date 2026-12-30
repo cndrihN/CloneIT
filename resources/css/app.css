@@ -3696,3 +3696,35 @@ body.cv-site :is(a, button, [tabindex]):focus-visible {
     stroke: currentColor;
   }
 }
+
+
+/* Footer social links: explicit black in light mode, muted only in dark mode. */
+@media (prefers-color-scheme: light) {
+  body.cv-site > footer .cv-footer-social-link,
+  body.cv-site > footer .cv-footer-social-link * {
+    color: #000000 !important;
+    opacity: 1 !important;
+  }
+
+  body.cv-site > footer .cv-footer-social-link:hover,
+  body.cv-site > footer .cv-footer-social-link:focus-visible,
+  body.cv-site > footer .cv-footer-social-link:hover *,
+  body.cv-site > footer .cv-footer-social-link:focus-visible * {
+    color: #000000 !important;
+    opacity: 1 !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body.cv-site > footer .cv-footer-social-link,
+  body.cv-site > footer .cv-footer-social-link * {
+    color: var(--cv-muted) !important;
+  }
+
+  body.cv-site > footer .cv-footer-social-link:hover,
+  body.cv-site > footer .cv-footer-social-link:focus-visible,
+  body.cv-site > footer .cv-footer-social-link:hover *,
+  body.cv-site > footer .cv-footer-social-link:focus-visible * {
+    color: var(--cv-heading) !important;
+  }
+}
