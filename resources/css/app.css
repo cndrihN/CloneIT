@@ -5344,3 +5344,31 @@ body.cv-site .cv-android-card .android-app-copy > a {
     box-shadow: none !important;
   }
 }
+
+
+/* Final navigation drawer and footer hover refinements. */
+body.cv-site .cv-nav-drawer-link:hover,
+body.cv-site .cv-nav-drawer-link:focus-visible,
+body.cv-site .cv-nav-drawer-link:active {
+  border-radius: 999px !important;
+}
+
+body.cv-site .cv-nav-drawer-kicker {
+  color: #84cc16 !important;
+  -webkit-text-fill-color: #84cc16 !important;
+}
+
+body.cv-site > footer a:hover,
+body.cv-site > footer a:focus-visible,
+body.cv-site > footer a:hover *,
+body.cv-site > footer a:focus-visible * {
+  color: #84cc16 !important;
+  -webkit-text-fill-color: #84cc16 !important;
+}
+
+body.cv-site > footer a:hover svg,
+body.cv-site > footer a:focus-visible svg {
+  color: #84cc16 !important;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}
