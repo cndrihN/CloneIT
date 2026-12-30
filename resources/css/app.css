@@ -5188,3 +5188,25 @@ body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-logo {
     letter-spacing: .8px;
   }
 }
+
+
+/* Tighten the technology carousel section's vertical footprint. */
+body.cv-site .cv-skills-section.cv-tech-strip {
+  padding-top: 62px !important;
+  padding-bottom: 64px !important;
+}
+
+body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-heading {
+  margin-bottom: 18px !important;
+}
+
+@media (max-width: 760px) {
+  body.cv-site .cv-skills-section.cv-tech-strip {
+    padding-top: 44px !important;
+    padding-bottom: 46px !important;
+  }
+
+  body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-heading {
+    margin-bottom: 14px !important;
+  }
+}
