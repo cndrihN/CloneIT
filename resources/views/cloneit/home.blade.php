@@ -36,7 +36,7 @@
             <span class="cv-book-brand cv-book-brand--anerp"><img src="https://raw.githubusercontent.com/cndrihX/ANERP-WEB/main/public/anerplogo.svg" alt="" loading="lazy"></span>
             <span class="cv-book-title">ANERP</span>
             <span class="cv-book-subtitle">BUSINESS RESOURCE PLATFORM</span>
-            <span class="cv-book-author"><small>AUTHOR / DEVELOPER</small><b>CNdrih</b></span>
+            
             <span class="cv-book-imprint">FINANCE · OPERATIONS · CONTROL</span>
           </span>
           <span class="cv-book-back" aria-hidden="true"><b>ANERP</b><small>CNdrih · Project Series</small></span>
@@ -67,7 +67,7 @@
             <span class="cv-book-brand cv-book-brand--bira"><img src="{{ asset('images/projects/bira-logo.svg') }}" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
             <span class="cv-book-title">Bira</span>
             <span class="cv-book-subtitle">TALENT MEETS OPPORTUNITY</span>
-            <span class="cv-book-author"><small>AUTHOR / DEVELOPER</small><b>CNdrih</b></span>
+            
             <span class="cv-book-imprint">PEOPLE · RECRUITMENT · GROWTH</span>
           </span>
           <span class="cv-book-back" aria-hidden="true"><b>Bira</b><small>CNdrih · Project Series</small></span>
@@ -99,7 +99,7 @@
             <span class="cv-book-brand cv-book-brand--grogreen"><img src="{{ asset('images/projects/growgreen-logo.svg') }}" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
             <span class="cv-book-title">Grogreen</span>
             <span class="cv-book-subtitle">GROW LOCAL, GROW TOGETHER</span>
-            <span class="cv-book-author"><small>AUTHOR / DEVELOPER</small><b>CNdrih</b></span>
+            
             <span class="cv-book-imprint">AGRICULTURE · MARKETPLACE · COMMUNITY</span>
           </span>
           <span class="cv-book-back" aria-hidden="true"><b>Grogreen</b><small>CNdrih · Project Series</small></span>
@@ -131,7 +131,7 @@
             <span class="cv-book-brand cv-book-brand--myguide"><img src="https://raw.githubusercontent.com/casndrih/MyGuide/main/ic_launcher-web.png" alt="" loading="lazy"></span>
             <span class="cv-book-title">MyGuide</span>
             <span class="cv-book-subtitle">FIND YOUR WAY THROUGH PNG</span>
-            <span class="cv-book-author"><small>AUTHOR / DEVELOPER</small><b>CNdrih</b></span>
+            
             <span class="cv-book-imprint">DESTINATIONS · DISCOVERY · TRAVEL</span>
           </span>
           <span class="cv-book-back" aria-hidden="true"><b>MyGuide</b><small>CNdrih · Project Series</small></span>
@@ -165,7 +165,7 @@
             <span class="cv-book-brand cv-book-brand--oreshnik"><img src="https://raw.githubusercontent.com/cndrihN/Oreshnik/main/branding/oreshnik-icon.svg" alt="" loading="lazy"></span>
             <span class="cv-book-title">Oreshnik</span>
             <span class="cv-book-subtitle">AI ASSISTANT & AGENT WORKSPACE</span>
-            <span class="cv-book-author"><small>AUTHOR / DEVELOPER</small><b>CNdrih</b></span>
+            
             <span class="cv-book-imprint">ANDROID · AUTOMATION · INTELLIGENCE</span>
           </span>
           <span class="cv-book-back" aria-hidden="true"><b>Oreshnik</b><small>CNdrih · Project Series</small></span>
@@ -195,7 +195,7 @@
             <span class="cv-book-brand cv-book-brand--cnai"><img src="{{ asset('images/projects/cnai-logo.svg') }}" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
             <span class="cv-book-title">CNAI</span>
             <span class="cv-book-subtitle">ANDROID AI AGENT &amp; LINUX WORKSTATION</span>
-            <span class="cv-book-author"><small>AUTHOR / DEVELOPER</small><b>CNdrih</b></span>
+            
             <span class="cv-book-imprint">ANDROID · AGENTS · LINUX</span>
           </span>
           <span class="cv-book-back" aria-hidden="true"><b>CNAI</b><small>CNdrih · Project Series</small></span>
