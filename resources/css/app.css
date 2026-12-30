@@ -4798,3 +4798,278 @@ body.cv-site .cv-book.is-page-open .cv-book-inner-pages--anerp {
     transform: translateZ(12px) rotateY(-148deg) !important;
   }
 }
+
+
+/* Shared interior-page styling for every project book in the carousel. */
+body.cv-site .cv-book-inner-pages--intro {
+  overflow: hidden !important;
+  background: linear-gradient(90deg, #c8c8bb 0, #fffef7 7%, #f7f5ec 100%) !important;
+  transform: translateZ(4px) !important;
+}
+
+body.cv-site .cv-book-inner-pages--intro .cv-book-intro-page {
+  position: absolute !important;
+  z-index: 3 !important;
+  inset: 14px 10px 11px 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+  overflow: hidden !important;
+  color: #263329 !important;
+  transform: translateZ(1px);
+  white-space: normal !important;
+}
+
+body.cv-site .cv-book-inner-pages--intro .cv-book-intro-kicker {
+  display: block !important;
+  color: #66816b !important;
+  font-size: 5px !important;
+  font-weight: 750 !important;
+  letter-spacing: .8px !important;
+  line-height: 1.2 !important;
+}
+
+body.cv-site .cv-book-inner-pages--intro .cv-book-intro-page > strong {
+  display: block !important;
+  color: #17251c !important;
+  font-size: 18px !important;
+  font-weight: 750 !important;
+  letter-spacing: -.6px !important;
+  line-height: 1 !important;
+}
+
+body.cv-site .cv-book-inner-pages--intro .cv-book-intro-summary {
+  display: block !important;
+  color: #314c38 !important;
+  font-size: 7px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+}
+
+body.cv-site .cv-book-inner-pages--intro .cv-book-intro-copy {
+  display: block !important;
+  color: #536158 !important;
+  font-size: 6px !important;
+  font-weight: 450 !important;
+  line-height: 1.45 !important;
+}
+
+body.cv-site .cv-book-inner-pages--intro .cv-book-intro-shots {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  width: 100% !important;
+  margin-top: auto !important;
+}
+
+body.cv-site .cv-book-inner-pages--intro .cv-book-intro-shots img {
+  display: block !important;
+  width: 100% !important;
+  height: 54px !important;
+  min-width: 0 !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+  border: 1px solid #d7ded6 !important;
+  border-radius: 3px !important;
+  background: #ffffff !important;
+}
+
+body.cv-site .cv-book-inner-pages--intro .cv-book-intro-shots--single {
+  grid-template-columns: 1fr !important;
+}
+
+body.cv-site .cv-book-inner-pages--intro .cv-book-intro-shots--single img {
+  height: 67px !important;
+  object-fit: contain !important;
+  background: #ffffff !important;
+}
+
+body.cv-site .cv-book-inner-pages--intro .cv-book-intro-foot {
+  display: block !important;
+  margin-top: 2px !important;
+  color: #738178 !important;
+  font-size: 4.3px !important;
+  font-weight: 700 !important;
+  letter-spacing: .45px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+body.cv-site .cv-book-inner-pages--intro .cv-book-intro-tags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 3px !important;
+  margin-top: auto !important;
+}
+
+body.cv-site .cv-book-inner-pages--intro .cv-book-intro-tags i {
+  display: inline-block !important;
+  padding: 3px 4px !important;
+  border-radius: 3px !important;
+  background: #e9efe8 !important;
+  color: #3d6044 !important;
+  font-size: 4px !important;
+  font-style: normal !important;
+  line-height: 1.2 !important;
+}
+
+/* Small Oreshnik interface preview, built locally because the repo has no screenshots. */
+body.cv-site .cv-book-intro-mock {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  width: 100% !important;
+  margin-top: auto !important;
+  padding: 6px !important;
+  border: 1px solid #d9dfdc !important;
+  border-radius: 4px !important;
+  background: #f7f9f8 !important;
+  box-shadow: 0 2px 7px rgba(22,35,27,.08) !important;
+}
+
+body.cv-site .cv-book-mock-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding-bottom: 4px !important;
+  border-bottom: 1px solid #e1e6e2 !important;
+}
+
+body.cv-site .cv-book-mock-top b {
+  color: #23372a !important;
+  font-size: 5px !important;
+  letter-spacing: .6px !important;
+}
+
+body.cv-site .cv-book-mock-top i {
+  color: #5c9366 !important;
+  font-size: 4px !important;
+  font-style: normal !important;
+}
+
+body.cv-site .cv-book-mock-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+
+body.cv-site .cv-book-mock-row > i {
+  display: grid !important;
+  width: 15px !important;
+  height: 15px !important;
+  place-items: center !important;
+  border-radius: 4px !important;
+  background: #e8eee8 !important;
+  color: #557b5b !important;
+  font-size: 8px !important;
+  font-style: normal !important;
+}
+
+body.cv-site .cv-book-mock-row b {
+  color: #35483a !important;
+  font-size: 5px !important;
+}
+
+body.cv-site .cv-book-mock-message {
+  align-self: flex-end !important;
+  width: 78% !important;
+  padding: 5px !important;
+  border-radius: 4px 4px 1px 4px !important;
+  background: #e8efe7 !important;
+  color: #526454 !important;
+  font-size: 4.5px !important;
+  line-height: 1.4 !important;
+}
+
+body.cv-site .cv-book-mock-tool {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 5px !important;
+  border: 1px solid #e0e6e0 !important;
+  border-radius: 3px !important;
+  background: #ffffff !important;
+}
+
+body.cv-site .cv-book-mock-tool > i {
+  color: #5b7e61 !important;
+  font-size: 8px !important;
+  font-style: normal !important;
+}
+
+body.cv-site .cv-book-mock-tool span {
+  display: flex !important;
+  flex: 1 !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+body.cv-site .cv-book-mock-tool b {
+  color: #34483a !important;
+  font-size: 4.5px !important;
+}
+
+body.cv-site .cv-book-mock-tool small {
+  color: #7a877d !important;
+  font-size: 3.6px !important;
+}
+
+body.cv-site .cv-book-mock-tool em {
+  color: #598360 !important;
+  font-size: 3.5px !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+}
+
+body.cv-site .cv-book-mock-bottom {
+  display: flex !important;
+  gap: 3px !important;
+}
+
+body.cv-site .cv-book-mock-bottom i {
+  display: block !important;
+  width: 12px !important;
+  height: 3px !important;
+  border-radius: 3px !important;
+  background: #d8e0d9 !important;
+}
+
+body.cv-site .cv-book.is-page-open .cv-book-front {
+  transform: translateZ(12px) rotateY(-148deg) !important;
+}
+
+@media (max-width: 760px) {
+  body.cv-site .cv-book-inner-pages--intro .cv-book-intro-page {
+    inset: 12px 8px 9px 13px !important;
+    gap: 5px !important;
+  }
+
+  body.cv-site .cv-book-inner-pages--intro .cv-book-intro-kicker {
+    font-size: 4.2px !important;
+  }
+
+  body.cv-site .cv-book-inner-pages--intro .cv-book-intro-page > strong {
+    font-size: 15px !important;
+  }
+
+  body.cv-site .cv-book-inner-pages--intro .cv-book-intro-summary {
+    font-size: 6px !important;
+  }
+
+  body.cv-site .cv-book-inner-pages--intro .cv-book-intro-copy {
+    font-size: 5.2px !important;
+  }
+
+  body.cv-site .cv-book-inner-pages--intro .cv-book-intro-shots img {
+    height: 43px !important;
+  }
+
+  body.cv-site .cv-book-inner-pages--intro .cv-book-intro-shots--single img {
+    height: 55px !important;
+  }
+
+  body.cv-site .cv-book-inner-pages--intro .cv-book-intro-foot {
+    font-size: 3.7px !important;
+  }
+}
