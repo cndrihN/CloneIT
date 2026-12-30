@@ -4130,3 +4130,56 @@ body.cv-site .cv-job-tags span {
     padding: 6px 9px !important;
   }
 }
+
+
+/* Closing contact actions use paired lime-500 buttons in both themes. */
+body.cv-site .cv-contact-section .cv-contact-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 14px !important;
+  margin-top: 24px !important;
+}
+
+body.cv-site .cv-contact-section .cv-contact-actions > a,
+body.cv-site .cv-contact-section .cv-contact-actions > a:hover,
+body.cv-site .cv-contact-section .cv-contact-actions > a:focus-visible {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 46px !important;
+  margin: 0 !important;
+  padding: 13px 20px !important;
+  border: 0 !important;
+  border-radius: 9999px !important;
+  color: #17210f !important;
+  -webkit-text-fill-color: #17210f !important;
+  background: #84cc16 !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: background-color .2s ease, transform .2s ease !important;
+}
+
+body.cv-site .cv-contact-section .cv-contact-actions > a:hover,
+body.cv-site .cv-contact-section .cv-contact-actions > a:focus-visible {
+  background: #a3e635 !important;
+  transform: translateY(-2px);
+}
+
+body.cv-site .cv-contact-section .cv-contact-actions > a span {
+  color: #17210f !important;
+  -webkit-text-fill-color: #17210f !important;
+}
+
+@media (max-width: 760px) {
+  body.cv-site .cv-contact-section .cv-contact-actions {
+    gap: 12px !important;
+    margin-top: 21px !important;
+  }
+
+  body.cv-site .cv-contact-section .cv-contact-actions > a {
+    min-height: 44px !important;
+    padding: 12px 17px !important;
+    font-size: 12px !important;
+  }
+}
