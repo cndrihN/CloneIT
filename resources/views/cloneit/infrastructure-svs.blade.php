@@ -185,6 +185,81 @@ body.cv-site .infra-page .infra-map-fallback a{
 
 
 #infra-3d-fallback{position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px;pointer-events:none}#infra-3d-fallback[hidden]{display:none!important}#infra-3d-fallback svg{width:100%;height:100%;object-fit:contain}#infra-3d-fallback span{position:absolute;bottom:10px;padding:6px 10px;background:#263b2d;color:#fff;border-radius:99px;font-size:8px}#infra-model-canvas{position:relative;z-index:1}.infra-webgl-note{position:absolute;z-index:4;left:12px;right:12px;bottom:10px;padding:9px 12px;background:#263b2d;color:#fff;border-radius:7px;font-size:10px}
+/* Final SVS page polish: larger supporting type and borderless surfaces. */
+body.cv-site .infra-page .infra-crumb{font-size:11px!important}
+body.cv-site .infra-page .infra-hero-copy{font-size:16px!important}
+body.cv-site .infra-page .infra-light-btn,body.cv-site .infra-page .infra-quiet-btn{font-size:13px!important}
+body.cv-site .infra-page .infra-metric span{font-size:10px!important}
+body.cv-site .infra-page .infra-kicker{font-size:11px!important}
+body.cv-site .infra-page .infra-section-head p{font-size:14px!important}
+body.cv-site .infra-page .infra-stage-top b{font-size:13px!important}
+body.cv-site .infra-page .infra-stage-top span{font-size:10px!important}
+body.cv-site .infra-page .infra-site-switch button,body.cv-site .infra-page .infra-map-controls button{font-size:11px!important}
+body.cv-site .infra-page .infra-float-callout,body.cv-site .infra-page .infra-float-callout b{font-size:10px!important}
+body.cv-site .infra-page .infra-float-callout small{font-size:9px!important}
+body.cv-site .infra-page .infra-model-controls button{font-size:11px!important}
+body.cv-site .infra-page .infra-model-controls span{font-size:10px!important}
+body.cv-site .infra-page .infra-live-label{font-size:10px!important}
+body.cv-site .infra-page .infra-site-kind{font-size:12px!important}
+body.cv-site .infra-page .infra-site-description{font-size:13px!important}
+body.cv-site .infra-page .infra-data-row span{font-size:11px!important}
+body.cv-site .infra-page .infra-data-row b{font-size:12px!important}
+body.cv-site .infra-page .infra-map-actions a{font-size:11px!important}
+body.cv-site .infra-page .infra-note{font-size:10px!important}
+body.cv-site .infra-page .infra-map-header b{font-size:13px!important}
+body.cv-site .infra-page .infra-map-header span{font-size:10px!important}
+body.cv-site .infra-page .infra-map-attribution{font-size:10px!important}
+body.cv-site .infra-page .infra-map-status{font-size:11px!important}
+body.cv-site .infra-page .infra-map-marker{font-size:12px!important}
+body.cv-site .infra-page .infra-topology-foot{font-size:11px!important}
+body.cv-site .infra-page .infra-info-card .infra-card-number{font-size:10px!important}
+body.cv-site .infra-page .infra-info-card h3{font-size:17px!important}
+body.cv-site .infra-page .infra-info-card p{font-size:12px!important}
+body.cv-site .infra-page .infra-subnet-card span{font-size:10px!important}
+body.cv-site .infra-page .infra-subnet-card small{font-size:11px!important}
+body.cv-site .infra-page .infra-bottom-note{font-size:11px!important}
+body.cv-site .infra-page .infra-back-row{font-size:12px!important}
+body.cv-site .infra-page .infra-3d-caption{font-size:11px!important}
+body.cv-site .infra-page .infra-exterior-hint{font-size:10px!important}
+body.cv-site .infra-page .infra-map-fallback b{font-size:17px!important}
+body.cv-site .infra-page .infra-map-fallback span{font-size:13px!important}
+body.cv-site .infra-page .infra-map-fallback a{font-size:12px!important}
+body.cv-site .infra-page #infra-3d-fallback span{font-size:10px!important}
+body.cv-site .infra-page .infra-webgl-note{font-size:12px!important}
+body.cv-site .infra-page :is(.infra-stage-panel,.infra-site-panel,.infra-map-panel,.infra-topology-panel,.infra-info-card,.infra-subnet-card,.infra-float-callout){
+ border:0!important;background:var(--infra-surface)!important;
+ box-shadow:var(--infra-shadow,0 12px 32px rgba(30,45,32,.09))!important;border-radius:16px!important;
+}
+body.cv-site .infra-page .infra-subnet-card{background:var(--infra-surface-soft)!important}
+body.cv-site .infra-page .infra-bottom-note{
+ border:0!important;border-left:0!important;border-radius:14px!important;
+ background:var(--infra-surface-soft)!important;box-shadow:var(--infra-shadow,0 8px 22px rgba(30,45,32,.07));
+}
+body.cv-site .infra-page .infra-map-panel{background:var(--infra-surface)!important}
+body.cv-site .infra-page #infra-map{border-radius:12px!important}
+/* High-contrast pill actions: no borders, with distinct inactive and active fills. */
+body.cv-site .infra-page :is(.infra-light-btn,.infra-quiet-btn,.infra-site-switch button,.infra-map-controls button,.infra-model-controls button,.infra-map-actions a,.infra-map-fallback a){
+ border:0!important;border-radius:999px!important;min-height:40px;padding:10px 16px;
+ font-weight:650;box-shadow:0 3px 10px rgba(23,39,27,.09);text-decoration:none;
+}
+body.cv-site .infra-page .infra-light-btn,body.cv-site .infra-page .infra-map-actions a:not(.secondary),body.cv-site .infra-page .infra-map-fallback a{color:#fff!important;background:var(--infra-accent-strong)!important}
+body.cv-site .infra-page .infra-quiet-btn,body.cv-site .infra-page .infra-map-actions a.secondary{color:var(--infra-chip-text)!important;background:var(--infra-chip)!important}
+body.cv-site .infra-page :is(.infra-site-switch button,.infra-map-controls button,.infra-model-controls button){color:var(--infra-chip-text)!important;background:var(--infra-chip)!important}
+body.cv-site .infra-page :is(.infra-site-switch button[aria-pressed=true],.infra-map-controls button.active,.infra-model-controls button.active){color:#fff!important;background:var(--infra-accent-strong)!important}
+body.cv-site .infra-page .infra-model-controls{border-top:0!important}
+body.cv-site .infra-page :is(.infra-site-switch,.infra-map-controls,.infra-model-controls){gap:9px}
+body.cv-site .infra-page :is(.infra-light-btn,.infra-quiet-btn,.infra-site-switch button,.infra-map-controls button,.infra-model-controls button,.infra-map-actions a):focus-visible{outline:2px solid var(--infra-accent)!important;outline-offset:3px}
+body.cv-site .infra-page .infra-map-marker{border:0!important;border-radius:50%!important;box-shadow:0 0 0 2px var(--infra-surface),0 4px 14px rgba(0,0,0,.35)!important}
+body.cv-site .infra-page .maplibregl-ctrl-group{border:0!important;border-radius:999px!important;overflow:hidden;background:var(--infra-surface)!important}
+body.cv-site .infra-page .maplibregl-ctrl-group button{border:0!important;border-radius:999px!important;background:var(--infra-surface-soft)!important}
+body.cv-site .infra-page .maplibregl-ctrl-group button+button{border-top:0!important}
+/* Clear, borderless project disclosure. */
+body.cv-site .infra-page .infra-disclosure{display:flex;align-items:flex-start;gap:14px;margin-top:22px;margin-bottom:10px;padding:18px 20px;border:0!important;border-radius:16px;color:var(--infra-text)!important;background:var(--infra-surface)!important;box-shadow:var(--infra-shadow,0 10px 28px rgba(30,45,32,.08))}
+body.cv-site .infra-page .infra-disclosure-icon{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:var(--infra-chip-text);background:var(--infra-chip);font-size:19px}
+body.cv-site .infra-page .infra-disclosure h2{margin:0 0 5px;font-size:14px!important;font-weight:750;color:var(--infra-heading)!important}
+body.cv-site .infra-page .infra-disclosure p{margin:0;font-size:14px!important;line-height:1.65;color:var(--infra-muted)!important}
+@media(max-width:620px){body.cv-site .infra-page .infra-disclosure{gap:10px;padding:15px 14px;margin-top:16px}body.cv-site .infra-page .infra-disclosure-icon{flex-basis:34px;width:34px;height:34px}body.cv-site .infra-page .infra-disclosure p{font-size:13px!important}}
+
 </style>
 @endpush
 
@@ -208,6 +283,11 @@ body.cv-site .infra-page .infra-map-fallback a{
       </div>
     </div>
   </section>
+
+  <aside class="infra-container infra-disclosure" aria-label="Project illustration and confidentiality notice">
+    <span class="infra-disclosure-icon" aria-hidden="true"><i class="ri-shield-check-line"></i></span>
+    <div><h2>Illustrative project overview</h2><p>This page presents an example illustration of the real infrastructure project I implemented across SVS Kokopo, Hagen and Lae Head Office. It does not reproduce the original live configuration or contain original operational data. All IP addresses, subnet ranges, DNS entries, VPN settings and other network values shown are illustrative placeholders only—not the actual deployed configuration. Confidential and sensitive details have intentionally been withheld.</p></div>
+  </aside>
 
   <section class="infra-section" id="site-preview">
     <div class="infra-container">
@@ -297,12 +377,12 @@ body.cv-site .infra-page .infra-map-fallback a{
   <section class="infra-section" id="network-topology">
     <div class="infra-container">
       <div class="infra-section-head">
-        <div><div class="infra-kicker">03 / Network topology</div><h2>Original SVS network diagram.</h2></div>
-        <p>The supplied high-resolution vector topology is preserved below. It documents the WAN links, branch VPN clients, Lae hub, inter-branch routing, subnet ranges, and reachability design.</p>
+        <div><div class="infra-kicker">03 / Network topology</div><h2>Illustrative SVS network diagram.</h2></div>
+        <p>This simplified example shows the WAN links, branch VPN clients, Lae Head Office hub and routing relationships across the three locations. It does not reproduce the original configuration or confidential operational data; every network value shown is illustrative.</p>
       </div>
       <div class="infra-topology-panel">
         <img src="{{ asset('images/svs_network_topology_monochrome.svg') }}" alt="SVS Kokopo and Hagen Starlink branch networks connected to the Lae Head Office MikroTik WireGuard hub" loading="lazy">
-        <div class="infra-topology-foot"><span>SVS network infrastructure · monochrome SVG · scalable vector diagram</span><a href="{{ asset('images/svs_network_topology_monochrome.svg') }}" download>Download original SVG <i class="ri-download-line" aria-hidden="true"></i></a></div>
+        <div class="infra-topology-foot"><span>Illustrative SVS network topology · sample values only · scalable vector diagram</span><a href="{{ asset('images/svs_network_topology_monochrome.svg') }}" download>Download illustrative SVG <i class="ri-download-line" aria-hidden="true"></i></a></div>
       </div>
     </div>
   </section>
@@ -311,7 +391,7 @@ body.cv-site .infra-page .infra-map-fallback a{
     <div class="infra-container">
       <div class="infra-section-head">
         <div><div class="infra-kicker">04 / Routing and equipment</div><h2>How the sites connect.</h2></div>
-        <p>Both branches form WireGuard client tunnels to the larger MikroTik at Lae Head Office. Branch-to-branch traffic is routed through the central hub.</p>
+        <p>This example shows the routing relationship: Kokopo and Hagen connect to the Lae Head Office hub. It is a conceptual view, not a copy of the original VPN configuration.</p>
       </div>
       <div class="infra-info-grid">
         <article class="infra-info-card"><span class="infra-card-number">01 · BRANCH WAN</span><h3>Starlink in bypass mode</h3><p>Each branch receives internet connectivity from its Starlink dish and Starlink router. The router passes the WAN connection to the branch MikroTik gateway.</p></article>
@@ -323,7 +403,7 @@ body.cv-site .infra-page .infra-map-fallback a{
         <article class="infra-subnet-card"><span>LAE HEAD OFFICE</span><b>192.168.10.0/24</b><small>Servers · plus 192.168.11.0/24 Office and 192.168.12.0/24 Wi-Fi.</small></article>
         <article class="infra-subnet-card"><span>HAGEN LAN</span><b>192.168.30.0/24</b><small>Reachable from all Lae HO subnets.</small></article>
       </div>
-      <div class="infra-bottom-note"><b>Addressing note:</b> These are the example subnets shown in the supplied topology drawing. Replace them with the deployed network ranges if the live configuration differs. The map’s dashed lines illustrate logical WireGuard connectivity, not a physical route.</div>
+      <div class="infra-bottom-note"><b>Illustrative addressing only:</b> Every IP address and subnet range above is a placeholder, not an original deployed range. DNS entries, VPN endpoints, keys and other confidential settings are intentionally omitted. Dashed lines show example logical VPN relationships, not physical routes.</div>
     </div>
   </section>
 
