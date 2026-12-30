@@ -24,6 +24,51 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 
+  // Keep the toolbar's selected section tab in sync with navigation and scrolling.
+  const toolbar = document.querySelector('.cv-toolbar-tabs');
+  if (toolbar) {
+    const sectionTabs = Array.from(toolbar.querySelectorAll('a[href^="#"]'))
+      .map((link) => ({
+        link,
+        section: document.getElementById(link.getAttribute('href').slice(1))
+      }))
+      .filter((item) => item.section);
+
+    if (sectionTabs.length) {
+      const setActiveSectionTab = (activeLink) => {
+        sectionTabs.forEach(({ link }) => {
+          if (link === activeLink) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      };
+
+      const updateActiveSectionTab = () => {
+        const marker = Math.min(window.innerHeight * 0.38, 320);
+        let activeLink = sectionTabs[0].link;
+
+        sectionTabs.forEach(({ link, section }) => {
+          if (section.getBoundingClientRect().top <= marker) {
+            activeLink = link;
+          }
+        });
+
+        setActiveSectionTab(activeLink);
+      };
+
+      sectionTabs.forEach(({ link }) => {
+        link.addEventListener('click', () => setActiveSectionTab(link));
+      });
+
+      window.addEventListener('scroll', updateActiveSectionTab, { passive: true });
+      window.addEventListener('resize', updateActiveSectionTab, { passive: true });
+      updateActiveSectionTab();
+    }
+  }
+
+
   // Interactive 3D project books. Every front-facing book opens on hover.
   document.querySelectorAll('[data-cv-book-carousel]').forEach((scene) => {
     const stage = scene.querySelector('.cv-book-stage');
