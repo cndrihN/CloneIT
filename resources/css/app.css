@@ -5934,3 +5934,10 @@ body.cv-site > footer {
   z-index: 0;
   box-shadow: none !important;
 }
+
+
+/* Footer copyright and Back to top use the original system font. */
+body.cv-site > footer > div > div.mt-14 > span,
+body.cv-site > footer > div > div.mt-14 > a {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
