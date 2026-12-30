@@ -5480,3 +5480,29 @@ body.cv-site > footer a:focus-visible svg {
   fill: #84cc16 !important;
   stroke: #84cc16 !important;
 }
+
+
+/* Discontinued Android projects: retain a multi-column grid on medium and desktop screens. */
+@media (min-width: 761px) and (max-width: 1050px) {
+  body.cv-site .cv-android-section .cv-android-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+  }
+
+  body.cv-site .cv-android-section .cv-android-card {
+    height: 100% !important;
+  }
+}
+
+@media (min-width: 1051px) {
+  body.cv-site .cv-android-section .cv-android-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+  }
+
+  body.cv-site .cv-android-section .cv-android-card {
+    height: 100% !important;
+  }
+}
