@@ -5210,3 +5210,16 @@ body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-heading {
     margin-bottom: 14px !important;
   }
 }
+
+
+/* Experience section chips: black surfaces with white labels in light mode. */
+@media (prefers-color-scheme: light) {
+  body.cv-site .cv-experience-section .cv-job-tags > span,
+  body.cv-site .cv-experience-section .cv-job-type {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: #000000 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}
