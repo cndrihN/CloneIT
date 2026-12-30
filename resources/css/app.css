@@ -5594,3 +5594,39 @@ body.cv-site .cv-book--bira .cv-book-brand img {
   object-fit: contain !important;
   padding: 0 !important;
 }
+
+
+/* Drawer Download CV button: invert its surface between light and dark mode. */
+@media (prefers-color-scheme: light) {
+  body.cv-site .cv-nav-drawer-download,
+  body.cv-site .cv-nav-drawer-download:hover,
+  body.cv-site .cv-nav-drawer-download:focus-visible {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: #000000 !important;
+  }
+
+  body.cv-site .cv-nav-drawer-download i,
+  body.cv-site .cv-nav-drawer-download:hover i,
+  body.cv-site .cv-nav-drawer-download:focus-visible i {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body.cv-site .cv-nav-drawer-download,
+  body.cv-site .cv-nav-drawer-download:hover,
+  body.cv-site .cv-nav-drawer-download:focus-visible {
+    color: #111214 !important;
+    -webkit-text-fill-color: #111214 !important;
+    background: #ffffff !important;
+  }
+
+  body.cv-site .cv-nav-drawer-download i,
+  body.cv-site .cv-nav-drawer-download:hover i,
+  body.cv-site .cv-nav-drawer-download:focus-visible i {
+    color: #111214 !important;
+    -webkit-text-fill-color: #111214 !important;
+  }
+}
