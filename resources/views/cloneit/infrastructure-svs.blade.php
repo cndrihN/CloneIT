@@ -1,6 +1,15 @@
 @extends('cloneit.layout')
 
 @push('styles')
+@endpush
+
+@push('importmaps')
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+@endpush
+
+@push('styles')
 <link href="https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.css" rel="stylesheet">
 <style>
 
@@ -314,9 +323,7 @@ body.cv-site .infra-page .infra-map-fallback a{
 @endsection
 
 @push('scripts')
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
-</script>
+
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';

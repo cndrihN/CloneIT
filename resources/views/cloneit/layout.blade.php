@@ -15,6 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=block" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet">
     @stack('styles')
+    @stack('importmaps')
     @vite(['resources/css/app.css','resources/js/app.js'])
 </head>
 <body class="cloneit cv-site">
