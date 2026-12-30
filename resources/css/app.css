@@ -3660,3 +3660,39 @@ body.cv-site :is(a, button, [tabindex]):focus-visible {
     border: 0 !important;
   }
 }
+
+
+/* Explicit light-mode footer contract: pure white surface and black text. */
+@media (prefers-color-scheme: light) {
+  body.cv-site > footer {
+    --cv-footer-bg: #ffffff;
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+
+  body.cv-site > footer,
+  body.cv-site > footer * {
+    color: #000000 !important;
+  }
+
+  body.cv-site > footer a,
+  body.cv-site > footer a:hover,
+  body.cv-site > footer a:focus-visible {
+    color: #000000 !important;
+    opacity: 1 !important;
+  }
+
+  body.cv-site > footer a[aria-label="Back to top"] > span:first-child span {
+    background: #000000 !important;
+  }
+
+  body.cv-site > footer a[aria-label="Back to top"] > span:last-child span {
+    color: #000000 !important;
+  }
+
+  body.cv-site > footer svg {
+    color: #000000 !important;
+    fill: currentColor;
+    stroke: currentColor;
+  }
+}
