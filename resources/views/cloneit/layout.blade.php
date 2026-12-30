@@ -34,7 +34,7 @@
                 <a class="!text-zinc-300 transition-colors hover:!text-white" href="#education">Education</a>
                 <div class="ml-3 flex items-center gap-5">
                     <a href="https://casper-cv.vercel.app/view-cv" target="_blank" rel="noopener" class="whitespace-nowrap !text-zinc-300 transition-colors hover:!text-white">Download CV</a>
-                    <a href="#contact" class="inline-flex items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-medium !text-black transition-colors hover:bg-zinc-200">Hire me <i class="ri-arrow-right-up-line ml-2" aria-hidden="true"></i></a>
+                    <a href="#contact" class="cv-hire-button inline-flex items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-medium !text-black transition-colors hover:bg-zinc-200">Hire me <i class="ri-arrow-right-up-line ml-2" aria-hidden="true"></i></a>
                 </div>
             </nav>
 
@@ -53,7 +53,7 @@
                 <a class="py-2.5 !text-zinc-200" href="#education" onclick="document.getElementById('cv-mobile-nav').classList.add('hidden');document.getElementById('cv-mobile-menu-button').setAttribute('aria-expanded','false')">Education</a>
                 <div class="mt-3 flex flex-wrap items-center gap-3">
                     <a href="https://casper-cv.vercel.app/view-cv" target="_blank" rel="noopener" class="rounded-full bg-zinc-900 px-5 py-3 !text-zinc-100">Download CV</a>
-                    <a href="#contact" class="rounded-full bg-white px-5 py-3 font-medium !text-black" onclick="document.getElementById('cv-mobile-nav').classList.add('hidden');document.getElementById('cv-mobile-menu-button').setAttribute('aria-expanded','false')">Hire me <i class="ri-arrow-right-up-line ml-1" aria-hidden="true"></i></a>
+                    <a href="#contact" class="cv-hire-button rounded-full bg-white px-5 py-3 font-medium !text-black" onclick="document.getElementById('cv-mobile-nav').classList.add('hidden');document.getElementById('cv-mobile-menu-button').setAttribute('aria-expanded','false')">Hire me <i class="ri-arrow-right-up-line ml-1" aria-hidden="true"></i></a>
                 </div>
             </div>
         </nav>
