@@ -2969,3 +2969,41 @@ body.cv-site > header > div:first-child {
   height: 56px !important;
   min-height: 56px !important;
 }
+
+
+/* Project book cover color correction: Bira = yellow, MyGuide = pink. */
+body.cv-site .cv-book--bira {
+  --book-cover: #e7bd32;
+  --book-light: #ffe47a;
+  --book-deep: #b98a12;
+  --book-accent: #6b4b08;
+  --book-ink: #261d08;
+  --book-muted: #5c4717;
+}
+
+body.cv-site .cv-book--bira .cv-book-brand {
+  background: #f7d65d;
+  box-shadow: 0 7px 18px rgba(75, 55, 12, .18);
+}
+
+body.cv-site .cv-book--bira .cv-book-lettermark {
+  color: #332509;
+}
+
+body.cv-site .cv-book--bira .cv-book-lettermark span {
+  color: #72500a;
+}
+
+body.cv-site .cv-book--myguide {
+  --book-cover: #d95b91;
+  --book-light: #f59dc1;
+  --book-deep: #9f315f;
+  --book-accent: #ffe0ec;
+  --book-ink: #ffffff;
+  --book-muted: #fff0f6;
+}
+
+body.cv-site .cv-book--myguide .cv-book-brand {
+  background: #ffe7f0;
+  box-shadow: 0 7px 18px rgba(93, 26, 57, .18);
+}
