@@ -5795,12 +5795,12 @@ body.cv-site .cv-about-grid .cv-about-more {
 body.cv-site .cv-about-section {
   position: relative;
   z-index: 1;
-  box-shadow: 0 18px 24px -20px rgba(0, 0, 0, .22) !important;
+  box-shadow: 0 -18px 24px -20px rgba(0, 0, 0, .22), 0 18px 24px -20px rgba(0, 0, 0, .22) !important;
 }
 
 @media (prefers-color-scheme: dark) {
   body.cv-site .cv-about-section {
-    box-shadow: 0 18px 26px -18px rgba(0, 0, 0, .72) !important;
+    box-shadow: 0 -18px 26px -18px rgba(0, 0, 0, .72), 0 18px 26px -18px rgba(0, 0, 0, .72) !important;
   }
 }
 
