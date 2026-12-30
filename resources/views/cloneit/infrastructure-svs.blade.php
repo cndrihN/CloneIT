@@ -61,7 +61,7 @@ body.cv-site .infra-page :is(.infra-site-switch button,.infra-map-controls butto
   border-radius:6px!important;
 }
 body.cv-site .infra-page :is(.infra-site-switch button[aria-pressed=true],.infra-map-controls button.active,.infra-model-controls button.active){
-  color:var(--infra-surface)!important;
+  color:var(--infra-bg)!important;
   background:var(--infra-accent-strong)!important;
   border-color:var(--infra-accent-strong)!important;
 }
@@ -242,7 +242,7 @@ body.cv-site .infra-page :is(.infra-light-btn,.infra-quiet-btn,.infra-site-switc
  border:0!important;border-radius:999px!important;min-height:40px;padding:10px 16px;
  font-weight:650;box-shadow:0 3px 10px rgba(23,39,27,.09);text-decoration:none;
 }
-body.cv-site .infra-page .infra-light-btn,body.cv-site .infra-page .infra-map-actions a:not(.secondary),body.cv-site .infra-page .infra-map-fallback a{color:#fff!important;background:var(--infra-accent-strong)!important}
+body.cv-site .infra-page .infra-light-btn,body.cv-site .infra-page .infra-map-actions a:not(.secondary),body.cv-site .infra-page .infra-map-fallback a{color:var(--infra-bg)!important;background:var(--infra-accent-strong)!important}
 body.cv-site .infra-page .infra-quiet-btn,body.cv-site .infra-page .infra-map-actions a.secondary{color:var(--infra-chip-text)!important;background:var(--infra-chip)!important}
 body.cv-site .infra-page :is(.infra-site-switch button,.infra-map-controls button,.infra-model-controls button){color:var(--infra-chip-text)!important;background:var(--infra-chip)!important}
 body.cv-site .infra-page :is(.infra-site-switch button[aria-pressed=true],.infra-map-controls button.active,.infra-model-controls button.active){color:#fff!important;background:var(--infra-accent-strong)!important}
@@ -298,7 +298,6 @@ body.cv-site .infra-page .infra-model-controls .infra-3d-caption span{
   <section class="infra-hero" id="infra-top">
     <div class="infra-container infra-hero-grid">
       <div>
-        <div class="infra-crumb"><a href="/#projects">Portfolio / Projects</a> &nbsp;·&nbsp; SVS Network Infrastructure</div>
         <h1>Infrastructure <span>— SVS</span></h1>
         <p class="infra-hero-copy">A connected-site overview of Super Value Stores’ Starlink WAN installations and WireGuard network. Explore the Kokopo and Hagen branch gateways, the Lae Head Office VPN hub, their installation coordinates, and a navigable 3D site model.</p>
         <div class="infra-hero-actions">
