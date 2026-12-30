@@ -85,6 +85,7 @@ jobs:
           print(f'Exported {len(thumbs)} embedded assets for inspection.')
           PY
           cp /tmp/green-flight-reference.jpg /tmp/green-flight-phase3-review/reference-fighter.jpg
+          cp public/animations/green-flight-landing.json /tmp/green-flight-phase3-review/green-flight-landing.json
 
       - name: Upload reference and source artwork review
         uses: actions/upload-artifact@v4
