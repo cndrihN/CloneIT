@@ -5506,3 +5506,52 @@ body.cv-site > footer a:focus-visible svg {
     height: 100% !important;
   }
 }
+
+
+/* Official Bira and Grogreen marks on the project-book covers and intro pages. */
+body.cv-site .cv-book--bira .cv-book-brand {
+  background: #26382e !important;
+}
+
+body.cv-site .cv-book--bira .cv-book-brand img,
+body.cv-site .cv-book--grogreen .cv-book-brand img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  padding: 0 !important;
+}
+
+body.cv-site .cv-book--grogreen .cv-book-brand {
+  background: #eaffcf !important;
+}
+
+body.cv-site .cv-book-inner-pages--intro .cv-book-intro-page > strong.cv-book-intro-title {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+  min-height: 26px !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+}
+
+body.cv-site .cv-book-intro-title > img {
+  display: block !important;
+  flex: 0 0 24px !important;
+  width: 24px !important;
+  height: 24px !important;
+  object-fit: contain !important;
+  border-radius: 4px !important;
+  padding: 2px !important;
+  background: #26382e !important;
+}
+
+body.cv-site .cv-book-intro-title--grogreen > img {
+  flex-basis: 25px !important;
+  width: 25px !important;
+  height: 25px !important;
+  border-radius: 50% !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
