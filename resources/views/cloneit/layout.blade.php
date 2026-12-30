@@ -19,11 +19,6 @@
 <body class="cloneit cv-site">
     <header class="bg-white font-sans text-zinc-900">
         <div class="mx-auto flex h-[56px] w-full max-w-[1180px] items-center justify-start gap-4 px-5 sm:px-8">
-            <button id="cv-mobile-menu-button" type="button" class="cv-nav-trigger" aria-label="Open navigation drawer" aria-controls="cv-mobile-nav" aria-expanded="false">
-                <svg class="cv-menu-icon cv-menu-icon-bars" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3" aria-hidden="true"><path d="M3,18V16H21v2H3Zm0-5V11H21v2H3ZM3,8V6H21V8H3Z"/></svg>
-                <svg class="cv-menu-icon cv-menu-icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="none" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="#e3e3e3" stroke-width="2" stroke-linecap="round"/></svg>
-            </button>
-
             <a class="cv-header-brand inline-flex shrink-0 items-center gap-2" href="#top" aria-label="CNdrih CV home">
                 <span class="cv-header-brand-name text-[20px] font-medium tracking-tight">CNdrih</span>
                 <span class="cv-header-brand-cv text-[20px] font-semibold tracking-tight">CV</span>
@@ -38,34 +33,6 @@
         </div>
     </header>
 
-    <nav id="cv-mobile-nav" class="cv-nav-drawer" aria-label="Site navigation" aria-hidden="true">
-        <div class="cv-nav-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cv-nav-drawer-title">
-            <div class="cv-nav-drawer-header">
-                <div>
-                    <span class="cv-nav-drawer-kicker">CV MENU</span>
-                    <h2 id="cv-nav-drawer-title">Navigation</h2>
-                </div>
-                <button id="cv-nav-drawer-close" type="button" class="cv-nav-drawer-close" aria-label="Close navigation drawer">
-                    <i class="ri-close-line" aria-hidden="true"></i>
-                </button>
-            </div>
-
-            <div class="cv-nav-drawer-links">
-                <a class="cv-nav-drawer-link" href="#top"><span class="cv-nav-drawer-index">01</span><span class="cv-nav-drawer-label">Home</span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-                <a class="cv-nav-drawer-link" href="#about"><span class="cv-nav-drawer-index">02</span><span class="cv-nav-drawer-label">About</span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-                <a class="cv-nav-drawer-link" href="#skills"><span class="cv-nav-drawer-index">03</span><span class="cv-nav-drawer-label">Skills</span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-                <a class="cv-nav-drawer-link" href="#experience"><span class="cv-nav-drawer-index">04</span><span class="cv-nav-drawer-label">Experience</span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-                <a class="cv-nav-drawer-link" href="#projects"><span class="cv-nav-drawer-index">05</span><span class="cv-nav-drawer-label">Projects</span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-                <a class="cv-nav-drawer-link" href="#education"><span class="cv-nav-drawer-index">06</span><span class="cv-nav-drawer-label">Education</span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-                <a class="cv-nav-drawer-link" href="#contact"><span class="cv-nav-drawer-index">07</span><span class="cv-nav-drawer-label">Contact</span><i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-            </div>
-
-            <div class="cv-nav-drawer-actions">
-                <a href="https://casper-cv.vercel.app/view-cv" target="_blank" rel="noopener" class="cv-nav-drawer-download"><i class="ri-download-line" aria-hidden="true"></i><span>Download CV</span></a>
-                <a href="#contact" class="cv-hire-button cv-nav-drawer-hire">Hire me <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-            </div>
-        </div>
-    </nav>
 
     <main>@yield('content')</main>
 
