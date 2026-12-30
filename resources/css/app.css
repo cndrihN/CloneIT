@@ -5428,3 +5428,9 @@ body.cv-site > footer a:focus-visible svg {
     }
   }
 }
+
+
+/* Remove the navigation drawer's visible right-hand edge. */
+body.cv-site #cv-mobile-nav .cv-nav-drawer-panel {
+  border-right: 0 !important;
+}
