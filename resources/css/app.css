@@ -3883,3 +3883,84 @@ body.cv-site .cv-education-list article > i {
     background: #000000 !important;
   }
 }
+
+
+/* Lime Hire me buttons in both themes and a restrained hero-name shimmer. */
+body.cv-site > header .cv-hire-button,
+body.cv-site > header .cv-hire-button:hover,
+body.cv-site > header .cv-hire-button:focus-visible,
+body.cv-site > header #cv-mobile-nav .cv-hire-button,
+body.cv-site > header #cv-mobile-nav .cv-hire-button:hover,
+body.cv-site > header #cv-mobile-nav .cv-hire-button:focus-visible {
+  color: #17210f !important;
+  -webkit-text-fill-color: #17210f !important;
+  background: #84cc16 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body.cv-site > header .cv-hire-button:hover,
+body.cv-site > header #cv-mobile-nav .cv-hire-button:hover {
+  background: #a3e635 !important;
+}
+
+body.cv-site .cv-hero-copy h1 .cv-hero-name {
+  display: inline-block;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  background-image: linear-gradient(
+    108deg,
+    #17231b 0%,
+    #17231b 39%,
+    #84cc16 47%,
+    #f4ffd9 50%,
+    #84cc16 53%,
+    #17231b 61%,
+    #17231b 100%
+  );
+  background-size: 250% 100%;
+  background-position: 100% 50%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: cv-hero-name-shimmer 4.8s ease-in-out infinite;
+}
+
+@keyframes cv-hero-name-shimmer {
+  0%, 8% {
+    background-position: 100% 50%;
+  }
+  92%, 100% {
+    background-position: -100% 50%;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body.cv-site .cv-hero-copy h1 .cv-hero-name {
+    background-image: linear-gradient(
+      108deg,
+      #f5f6f7 0%,
+      #f5f6f7 39%,
+      #b9f45b 47%,
+      #ffffff 50%,
+      #b9f45b 53%,
+      #f5f6f7 61%,
+      #f5f6f7 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.cv-site .cv-hero-copy h1 .cv-hero-name {
+    animation: none !important;
+    background-image: none !important;
+    color: #17231b !important;
+    -webkit-text-fill-color: #17231b !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark) {
+  body.cv-site .cv-hero-copy h1 .cv-hero-name {
+    color: #f5f6f7 !important;
+    -webkit-text-fill-color: #f5f6f7 !important;
+  }
+}
