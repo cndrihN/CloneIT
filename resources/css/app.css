@@ -5225,37 +5225,17 @@ body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-heading {
 }
 
 
-/* Decorative lime emblem behind the hero content. */
+/* Homepage hero canvas. */
 body.cv-site .cv-hero {
   position: relative !important;
   isolation: isolate !important;
   overflow: hidden;
 }
-
-body.cv-site .cv-hero .cv-hero-watermark {
-  position: absolute !important;
-  z-index: -1 !important;
-  top: 46% !important;
-  right: 7% !important;
-  width: min(480px, 44vw) !important;
-  height: auto !important;
-  display: block !important;
-  opacity: .12 !important;
-  pointer-events: none !important;
-  user-select: none !important;
-  transform: translateY(-50%) !important;
-}
-
 /* Hero composition: keep the introduction left and the project books right. */
 body.cv-site .cv-hero .cv-hero-grid {
   position: relative !important;
   z-index: 1 !important;
 }
-
-body.cv-site .cv-hero .cv-hero-watermark {
-  z-index: 2 !important;
-}
-
 @media (min-width: 761px) {
   body.cv-site .cv-hero .cv-book-scene {
     position: absolute !important;
@@ -5291,15 +5271,7 @@ body.cv-site .cv-hero .cv-hero-watermark {
 }
 
 @media (max-width: 760px) {
-  body.cv-site .cv-hero .cv-hero-watermark {
-    z-index: 0 !important;
-    top: 34% !important;
-    right: -18% !important;
-    width: min(370px, 86vw) !important;
-    opacity: .10 !important;
-  }
-
-  body.cv-site .cv-hero .cv-book-scene {
+body.cv-site .cv-hero .cv-book-scene {
     position: relative !important;
     z-index: 3 !important;
     top: auto !important;
@@ -5702,5 +5674,105 @@ body.cv-site .cv-cnai-shots img {
   body.cv-site .cv-cnai-shots img {
     height: 168px !important;
     border-radius: 5px !important;
+  }
+}
+
+
+/* Homepage cover image continues behind the header and the project-book hero. */
+body.cv-site.cv-home > header,
+body.cv-site.cv-home .cv-hero {
+  background-color: #080b09 !important;
+  background-image:
+    linear-gradient(180deg, rgba(5, 8, 7, .48) 0%, rgba(5, 8, 7, .44) 42%, rgba(5, 8, 7, .68) 100%),
+    url("https://casper-cv.vercel.app/images/cover.webp") !important;
+  background-position: center top !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+body.cv-site.cv-home > header {
+  position: absolute !important;
+  inset: 0 0 auto 0 !important;
+  z-index: 900 !important;
+  width: 100% !important;
+  height: 56px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body.cv-site.cv-home > header > div:first-child {
+  background: transparent !important;
+}
+
+body.cv-site.cv-home .cv-hero {
+  position: relative !important;
+  min-height: 706px !important;
+  border: 0 !important;
+}
+
+body.cv-site.cv-home .cv-hero::before {
+  display: none !important;
+}
+
+body.cv-site.cv-home .cv-hero .cv-hero-grid {
+  min-height: 706px !important;
+  padding-top: 112px !important;
+}
+
+body.cv-site.cv-home > header .cv-header-brand-name {
+  color: #f5f7f5 !important;
+  -webkit-text-fill-color: #f5f7f5 !important;
+}
+
+body.cv-site.cv-home > header .cv-header-brand-cv {
+  color: #a9d18e !important;
+  -webkit-text-fill-color: #a9d18e !important;
+}
+
+body.cv-site.cv-home > header #cv-mobile-menu-button {
+  color: #ffffff !important;
+  background: rgba(5, 8, 7, .22) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+}
+
+body.cv-site.cv-home > header #cv-mobile-menu-button .cv-menu-icon-bars path {
+  fill: #ffffff !important;
+}
+
+body.cv-site.cv-home > header #cv-mobile-menu-button .cv-menu-icon-close path {
+  stroke: #ffffff !important;
+}
+
+body.cv-site.cv-home .cv-hero-copy h1,
+body.cv-site.cv-home .cv-hero-copy h1 em span {
+  color: #f6f8f6 !important;
+}
+
+body.cv-site.cv-home .cv-hero-copy h1 em {
+  color: #c8d7cb !important;
+}
+
+body.cv-site.cv-home .cv-hero-copy .eyebrow,
+body.cv-site.cv-home .cv-hero-copy .eyebrow span {
+  color: #d0d9d2 !important;
+}
+
+body.cv-site.cv-home .cv-hero-copy .cv-role {
+  color: #e3e9e4 !important;
+}
+
+body.cv-site.cv-home .cv-hero-copy .cv-intro {
+  color: #d1dad3 !important;
+}
+
+@media (max-width: 760px) {
+  body.cv-site.cv-home .cv-hero {
+    min-height: 0 !important;
+  }
+
+  body.cv-site.cv-home .cv-hero .cv-hero-grid {
+    min-height: 0 !important;
+    padding-top: 112px !important;
   }
 }
