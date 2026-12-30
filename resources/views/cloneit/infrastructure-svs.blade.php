@@ -260,6 +260,36 @@ body.cv-site .infra-page .infra-disclosure h2{margin:0 0 5px;font-size:14px!impo
 body.cv-site .infra-page .infra-disclosure p{margin:0;font-size:14px!important;line-height:1.65;color:var(--infra-muted)!important}
 @media(max-width:620px){body.cv-site .infra-page .infra-disclosure{gap:10px;padding:15px 14px;margin-top:16px}body.cv-site .infra-page .infra-disclosure-icon{flex-basis:34px;width:34px;height:34px}body.cv-site .infra-page .infra-disclosure p{font-size:13px!important}}
 
+
+/* Keep the satellite telemetry clarification inside the 3D controls card. */
+body.cv-site .infra-page .infra-model-controls .infra-3d-caption{
+  display:flex;flex:0 0 100%;width:100%;max-width:100%;min-width:0;
+  box-sizing:border-box;align-items:flex-start;gap:9px;
+  margin:4px 0 0;padding:11px 13px;
+  border:0;border-radius:12px;
+  background:var(--infra-surface-soft)!important;
+  color:var(--infra-muted)!important;
+  font-size:11px!important;line-height:1.55;
+  white-space:normal;overflow-wrap:anywhere;word-break:normal;
+}
+body.cv-site .infra-page .infra-model-controls .infra-3d-caption i{
+  flex:0 0 auto;margin-top:2px;color:var(--infra-accent)!important;
+}
+body.cv-site .infra-page .infra-model-controls .infra-3d-caption span{
+  display:block;flex:1 1 auto;width:auto;min-width:0;margin:0;
+  color:var(--infra-muted)!important;font-size:11px!important;line-height:1.55;
+  white-space:normal;overflow-wrap:anywhere;word-break:normal;
+}
+@media(max-width:620px){
+  body.cv-site .infra-page .infra-model-controls .infra-3d-caption{
+    flex-basis:100%;width:100%;margin:5px 0 0;padding:10px 12px;
+    font-size:11px!important;line-height:1.5;
+  }
+  body.cv-site .infra-page .infra-model-controls .infra-3d-caption span{
+    font-size:11px!important;line-height:1.5;
+  }
+}
+
 </style>
 @endpush
 
@@ -328,8 +358,11 @@ body.cv-site .infra-page .infra-disclosure p{margin:0;font-size:14px!important;l
             <button type="button" id="infra-explore-interior">Explore interior</button>
             <button type="button" id="infra-reset-view">Reset camera</button>
             <span class="infra-exterior-hint">Tap the building or Explore interior to see the server room.</span>
+            <div class="infra-3d-caption" role="note">
+              <i class="ri-satellite-line" aria-hidden="true"></i>
+              <span>Animated Starlink satellite paths are illustrative, not live satellite telemetry.</span>
+            </div>
           </div>
-          <div class="infra-3d-caption"><i class="ri-satellite-line" aria-hidden="true"></i> Animated Starlink satellite paths are illustrative, not live satellite telemetry.</div>
         </div>
 
         <aside class="infra-site-panel" aria-live="polite">
