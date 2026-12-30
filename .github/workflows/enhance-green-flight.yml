@@ -1,0 +1,50 @@
+name: Enhance Green Flight Lottie
+
+on:
+  push:
+    branches:
+      - vercel-preview
+    paths:
+      - scripts/enhance_green_flight_lottie.py
+      - .github/workflows/enhance-green-flight.yml
+
+permissions:
+  contents: write
+
+jobs:
+  enhance:
+    if: startsWith(github.event.head_commit.message, 'Add Green Flight Lottie enhancement pipeline')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out preview branch
+        uses: actions/checkout@v4
+        with:
+          ref: vercel-preview
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install image processing dependency
+        run: python -m pip install --disable-pip-version-check Pillow
+
+      - name: Enhance embedded WebP frames
+        run: |
+          python scripts/enhance_green_flight_lottie.py \
+            --input public/animations/green-flight-landing.json \
+            --scale 2
+
+      - name: Commit enhanced Lottie
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/animations/green-flight-landing.json
+          if git diff --cached --quiet; then
+            echo "No frame changes were required."
+            exit 0
+          fi
+          git commit -m "Enhance Green Flight Lottie frame clarity"
+          git push origin HEAD:vercel-preview
