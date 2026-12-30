@@ -4559,3 +4559,25 @@ body.cv-site > header #cv-mobile-menu-button.cv-nav-trigger.is-open .cv-menu-ico
     transition: none !important;
   }
 }
+
+
+/* Drawer toggle icon uses high-contrast monochrome colors in each theme. */
+@media (prefers-color-scheme: light) {
+  body.cv-site > header #cv-mobile-menu-button.cv-nav-trigger .cv-menu-icon-bars path {
+    fill: #000000 !important;
+  }
+
+  body.cv-site > header #cv-mobile-menu-button.cv-nav-trigger .cv-menu-icon-close path {
+    stroke: #000000 !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body.cv-site > header #cv-mobile-menu-button.cv-nav-trigger .cv-menu-icon-bars path {
+    fill: #ffffff !important;
+  }
+
+  body.cv-site > header #cv-mobile-menu-button.cv-nav-trigger .cv-menu-icon-close path {
+    stroke: #ffffff !important;
+  }
+}
