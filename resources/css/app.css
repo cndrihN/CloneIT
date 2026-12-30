@@ -3872,15 +3872,15 @@ body.cv-site .cv-education-list article > i {
 }
 
 
-/* Fully black header in dark mode, including the expanded mobile navigation. */
+/* Dark charcoal header and drawer surface in dark mode. */
 @media (prefers-color-scheme: dark) {
   body.cv-site {
-    --cv-header-bg: #000000;
+    --cv-header-bg: #1a1c20;
   }
 
   body.cv-site > header,
   body.cv-site > header #cv-mobile-nav {
-    background: #000000 !important;
+    background: #1a1c20 !important;
   }
 }
 
@@ -4665,5 +4665,136 @@ body.cv-site .cv-skills-section .cv-skill-group .cv-chips > span:hover {
     color: #84cc16 !important;
     -webkit-text-fill-color: #84cc16 !important;
     opacity: 1 !important;
+  }
+}
+
+
+/* ANERP book opens to a readable project introduction page. */
+body.cv-site .cv-book--anerp .cv-book-inner-pages--anerp::before,
+body.cv-site .cv-book--anerp .cv-book-inner-pages--anerp > i {
+  display: none !important;
+}
+
+body.cv-site .cv-book--anerp .cv-book-intro-page {
+  position: absolute !important;
+  z-index: 3 !important;
+  inset: 14px 10px 11px 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+  overflow: hidden !important;
+  color: #263329 !important;
+  transform: translateZ(1px);
+  white-space: normal !important;
+}
+
+body.cv-site .cv-book--anerp .cv-book-intro-kicker {
+  display: block !important;
+  color: #66816b !important;
+  font-size: 5px !important;
+  font-weight: 750 !important;
+  letter-spacing: .8px !important;
+  line-height: 1.2 !important;
+}
+
+body.cv-site .cv-book--anerp .cv-book-intro-page > strong {
+  display: block !important;
+  color: #17251c !important;
+  font-size: 18px !important;
+  font-weight: 750 !important;
+  letter-spacing: -.6px !important;
+  line-height: 1 !important;
+}
+
+body.cv-site .cv-book--anerp .cv-book-intro-summary {
+  display: block !important;
+  color: #314c38 !important;
+  font-size: 7px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+}
+
+body.cv-site .cv-book--anerp .cv-book-intro-copy {
+  display: block !important;
+  color: #536158 !important;
+  font-size: 6px !important;
+  font-weight: 450 !important;
+  line-height: 1.45 !important;
+}
+
+body.cv-site .cv-book--anerp .cv-book-intro-shots {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 4px !important;
+  width: 100% !important;
+  margin-top: auto !important;
+}
+
+body.cv-site .cv-book--anerp .cv-book-intro-shots img {
+  display: block !important;
+  width: 100% !important;
+  height: 54px !important;
+  min-width: 0 !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+  border: 1px solid #d7ded6 !important;
+  border-radius: 3px !important;
+  background: #ffffff !important;
+}
+
+body.cv-site .cv-book--anerp .cv-book-intro-foot {
+  display: block !important;
+  margin-top: 2px !important;
+  color: #738178 !important;
+  font-size: 4.3px !important;
+  font-weight: 700 !important;
+  letter-spacing: .45px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+body.cv-site .cv-book.is-page-open .cv-book-front {
+  transform: translateZ(12px) rotateY(-148deg) !important;
+}
+
+body.cv-site .cv-book.is-page-open .cv-book-inner-pages--anerp {
+  box-shadow: 0 5px 18px rgba(0,0,0,.22), inset 0 0 0 1px rgba(255,255,255,.45) !important;
+}
+
+@media (max-width: 760px) {
+  body.cv-site .cv-book--anerp .cv-book-intro-page {
+    inset: 12px 8px 9px 13px !important;
+    gap: 5px !important;
+  }
+
+  body.cv-site .cv-book--anerp .cv-book-intro-kicker {
+    font-size: 4.2px !important;
+  }
+
+  body.cv-site .cv-book--anerp .cv-book-intro-page > strong {
+    font-size: 15px !important;
+  }
+
+  body.cv-site .cv-book--anerp .cv-book-intro-summary {
+    font-size: 6px !important;
+  }
+
+  body.cv-site .cv-book--anerp .cv-book-intro-copy {
+    font-size: 5.2px !important;
+  }
+
+  body.cv-site .cv-book--anerp .cv-book-intro-shots img {
+    height: 43px !important;
+  }
+
+  body.cv-site .cv-book--anerp .cv-book-intro-foot {
+    font-size: 3.7px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.cv-site .cv-book.is-page-open .cv-book-front {
+    transform: translateZ(12px) rotateY(-148deg) !important;
   }
 }
