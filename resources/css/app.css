@@ -5450,3 +5450,33 @@ body.cv-site .cv-nav-drawer-actions .cv-nav-drawer-hire {
   flex: 0 1 auto !important;
   white-space: nowrap !important;
 }
+
+
+/* Enforce Lime-500 for every footer hyperlink on hover and keyboard focus in both themes. */
+body.cv-site > footer a:hover,
+body.cv-site > footer a:focus-visible,
+body.cv-site > footer a:hover *,
+body.cv-site > footer a:focus-visible *,
+body.cv-site > footer .grid > div > a:hover,
+body.cv-site > footer .grid > div > a:focus-visible,
+body.cv-site > footer .grid > div > a:hover *,
+body.cv-site > footer .grid > div > a:focus-visible *,
+body.cv-site > footer .mt-14 > a:hover,
+body.cv-site > footer .mt-14 > a:focus-visible,
+body.cv-site > footer .mt-14 > a:hover *,
+body.cv-site > footer .mt-14 > a:focus-visible *,
+body.cv-site > footer .cv-footer-social-link:hover,
+body.cv-site > footer .cv-footer-social-link:focus-visible,
+body.cv-site > footer .cv-footer-social-link:hover *,
+body.cv-site > footer .cv-footer-social-link:focus-visible * {
+  color: #84cc16 !important;
+  -webkit-text-fill-color: #84cc16 !important;
+  opacity: 1 !important;
+}
+
+body.cv-site > footer a:hover svg,
+body.cv-site > footer a:focus-visible svg {
+  color: #84cc16 !important;
+  fill: #84cc16 !important;
+  stroke: #84cc16 !important;
+}
