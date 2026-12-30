@@ -4,9 +4,8 @@
   
   <div class="container cv-hero-grid">
     <div class="cv-hero-copy">
-      <div class="eyebrow"><span class="eyebrow-line"></span>IT INFRASTRUCTURE & SOFTWARE DEVELOPMENT</div>
       <h1><span class="cv-hero-name">Casper<br>N’drih.</span></h1>
-      <p class="cv-role">Full-Stack Developer <i>·</i> IT Infrastructure</p>
+      <p class="cv-role">IT INFRASTRUCTURE &amp; SOFTWARE DEVELOPMENT</p>
       <p class="cv-intro">I build practical web and mobile software, and help keep the systems behind it running reliably. Self-taught, hands-on, and always learning.</p>
     </div>
     <div class="cv-hero-visual"><div class="cv-portrait-orbit orbit-one"></div><div class="cv-portrait-orbit orbit-two"></div><div class="cv-monogram">C<span>.</span></div><div class="cv-availability"><i></i><span><b>Open to opportunities</b><small>Software · infrastructure · support</small></span></div><div class="cv-location">PAPUA NEW GUINEA <i class="ri-arrow-right-up-line cv-link-icon" aria-hidden="true"></i></div><div class="cv-stat-card"><span>8+</span><small>YEARS BUILDING<br>SOFTWARE</small></div></div>
