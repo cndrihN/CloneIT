@@ -279,6 +279,27 @@
     </div>
 
     <div class="cv-project-grid cv-project-grid--showcase">
+      <article class="cv-project-card project-svs svs-project-card">
+        <a class="svs-card-link" href="/projects/infrastructure-svs" aria-label="Explore Infrastructure - SVS project">
+          <div class="cv-project-art cv-project-preview svs-art">
+            <div class="svs-art-top"><span>SVS / NETWORK INFRASTRUCTURE</span><span>2025 — 2026</span></div>
+            <div class="svs-art-network">
+              <span class="svs-art-node svs-art-kokopo"><i></i><b>KOKOPO</b><small>STARLINK</small></span>
+              <span class="svs-art-node svs-art-lae"><i></i><b>LAE HO</b><small>RB1100AHx4</small></span>
+              <span class="svs-art-node svs-art-hagen"><i></i><b>HAGEN</b><small>STARLINK</small></span>
+              <span class="svs-art-link svs-link-one"></span><span class="svs-art-link svs-link-two"></span><span class="svs-art-pulse"></span>
+            </div>
+            <div class="svs-art-foot"><span>WIREGUARD VPN</span><span>3 CONNECTED SITES</span></div>
+          </div>
+        </a>
+        <div class="cv-project-body">
+          <div class="cv-project-meta"><span>IT INFRASTRUCTURE</span><span>NETWORK DESIGN</span></div>
+          <h3 class="cv-project-title">Infrastructure - SVS</h3>
+          <p>Starlink WAN and WireGuard VPN connecting Kokopo and Hagen branches with Lae Head Office through a central MikroTik RB1100AHx4 hub. Explore installation coordinates, interactive 3D site models, rooftop Starlink equipment, satellite map and network topology.</p>
+          <div class="cv-project-links"><a href="/projects/infrastructure-svs">Explore 3D topology <i class="ri-arrow-right-up-line cv-link-icon" aria-hidden="true"></i></a><span>STARLINK · MIKROTIK · WIREGUARD</span></div>
+        </div>
+      </article>
+
       <article class="cv-project-card cv-project-featured project-anerp">
         <div class="cv-project-art cv-project-preview cv-project-preview--anerp">
           <div class="cv-browser-bar"><span class="cv-browser-dots"><i></i><i></i><i></i></span><span>anerp-web.vercel.app</span><a href="https://anerp-web.vercel.app" target="_blank" rel="noopener" aria-label="Open ANERP website">↗</a></div>

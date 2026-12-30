@@ -17,6 +17,13 @@ class CloneItController extends Controller
             ]);
         }
 
+        if ($path === 'projects/infrastructure-svs') {
+            return view('cloneit.infrastructure-svs', [
+                'pageTitle' => 'Infrastructure - SVS | Casper N’drih',
+                'pageDescription' => 'Interactive 3D preview and network topology for SVS Kokopo, Hagen, and Lae Head Office installations.',
+            ]);
+        }
+
         if ($path === 'view-cv') {
             return redirect()->away('https://casper-cv.vercel.app/view-cv');
         }
