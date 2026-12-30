@@ -286,7 +286,7 @@
         </div>
         <div class="cv-project-body">
           <div class="cv-project-meta"><span>WEB DEVELOPMENT CONTRACT</span><span>RECRUITMENT</span></div>
-          <h3 class="cv-project-title"><span class="cv-project-logo cv-project-logo--bira" aria-hidden="true">B<span>↗</span></span>Bira Consultants</h3>
+          <h3 class="cv-project-title"><span class="cv-project-logo cv-project-logo--bira"><img src="{{ asset('images/projects/bira-logo.svg') }}" alt="Bira Consultants logo" loading="lazy" decoding="async"></span>Bira Consultants</h3>
           <p>A recruitment platform built to connect job seekers with opportunities and help employers find the right people for their teams.</p>
           <div class="cv-project-links"><a href="https://www.biraconsultants.com" target="_blank" rel="noopener">Open website <i class="ri-arrow-right-up-line cv-link-icon" aria-hidden="true"></i></a></div>
         </div>
@@ -306,7 +306,7 @@
         </div>
         <div class="cv-project-body">
           <div class="cv-project-meta"><span>OPEN SOURCE</span><span>APEC APP CHALLENGE</span></div>
-          <h3 class="cv-project-title"><span class="cv-project-logo cv-project-logo--grogreen" aria-hidden="true">g<span>+</span></span>Grogreen</h3>
+          <h3 class="cv-project-title"><span class="cv-project-logo cv-project-logo--grogreen"><img src="{{ asset('images/projects/growgreen-logo.svg') }}" alt="Grogreen Greenleaf logo" loading="lazy" decoding="async"></span>Grogreen</h3>
           <p>A multi-vendor marketplace concept designed to help local agricultural micro, small, and medium-sized businesses reach a wider digital customer base.</p>
           <p class="cv-project-detail">Laravel · Tailwind CSS. The project is partially complete and was submitted to the 2023 APEC App Challenge.</p>
           <div class="cv-project-links"><a href="https://devpost.com/software/grogreen" target="_blank" rel="noopener">Project story <i class="ri-arrow-right-up-line cv-link-icon" aria-hidden="true"></i></a><a href="https://github.com/casndrih/grogreen" target="_blank" rel="noopener">GitHub <i class="ri-github-line cv-link-icon" aria-hidden="true"></i></a></div>
