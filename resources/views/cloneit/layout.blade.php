@@ -28,6 +28,13 @@
                 <span class="cv-header-brand-name text-[20px] font-medium tracking-tight">CNdrih</span>
                 <span class="cv-header-brand-cv text-[20px] font-semibold tracking-tight">CV</span>
             </a>
+
+            <nav class="cv-toolbar-tabs" aria-label="CV section tabs">
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#education">Education</a>
+                <a href="#about">About</a>
+            </nav>
         </div>
     </header>
 
