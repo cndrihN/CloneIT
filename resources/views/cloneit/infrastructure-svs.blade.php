@@ -245,7 +245,7 @@ body.cv-site .infra-page :is(.infra-light-btn,.infra-quiet-btn,.infra-site-switc
 body.cv-site .infra-page .infra-light-btn,body.cv-site .infra-page .infra-map-actions a:not(.secondary),body.cv-site .infra-page .infra-map-fallback a{color:var(--infra-bg)!important;background:var(--infra-accent-strong)!important}
 body.cv-site .infra-page .infra-quiet-btn,body.cv-site .infra-page .infra-map-actions a.secondary{color:var(--infra-chip-text)!important;background:var(--infra-chip)!important}
 body.cv-site .infra-page :is(.infra-site-switch button,.infra-map-controls button,.infra-model-controls button){color:var(--infra-chip-text)!important;background:var(--infra-chip)!important}
-body.cv-site .infra-page :is(.infra-site-switch button[aria-pressed=true],.infra-map-controls button.active,.infra-model-controls button.active){color:#fff!important;background:var(--infra-accent-strong)!important}
+body.cv-site .infra-page :is(.infra-site-switch button[aria-pressed=true],.infra-map-controls button.active,.infra-model-controls button.active){color:var(--infra-bg)!important;background:var(--infra-accent-strong)!important}
 body.cv-site .infra-page .infra-model-controls{border-top:0!important}
 body.cv-site .infra-page :is(.infra-site-switch,.infra-map-controls,.infra-model-controls){gap:9px}
 body.cv-site .infra-page :is(.infra-light-btn,.infra-quiet-btn,.infra-site-switch button,.infra-map-controls button,.infra-model-controls button,.infra-map-actions a):focus-visible{outline:2px solid var(--infra-accent)!important;outline-offset:3px}
