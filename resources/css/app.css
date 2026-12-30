@@ -5668,3 +5668,13 @@ body.cv-site > header > div:first-child .cv-toolbar-tabs > a:focus-visible {
     font-size: 12px !important;
   }
 }
+
+
+/* The selected CV toolbar tab uses Tailwind lime-500 in both color schemes. */
+body.cv-site > header > div:first-child .cv-toolbar-tabs > a[aria-current="location"],
+body.cv-site > header > div:first-child .cv-toolbar-tabs > a[aria-current="location"]:hover,
+body.cv-site > header > div:first-child .cv-toolbar-tabs > a[aria-current="location"]:focus-visible {
+  background: #84cc16 !important;
+  color: #111827 !important;
+  font-weight: 600 !important;
+}
