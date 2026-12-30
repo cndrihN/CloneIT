@@ -13,7 +13,7 @@
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet">
     @vite(['resources/css/app.css','resources/js/app.js'])
 </head>
-<body class="cloneit cv-site">
+<body class="cloneit cv-site @yield('body-class')">
     <header class="bg-white font-sans text-zinc-900">
         <div class="mx-auto flex h-[56px] w-full max-w-[1180px] items-center justify-start gap-4 px-5 sm:px-8">
             <button id="cv-mobile-menu-button" type="button" class="cv-nav-trigger" aria-label="Open navigation drawer" aria-controls="cv-mobile-nav" aria-expanded="false">
