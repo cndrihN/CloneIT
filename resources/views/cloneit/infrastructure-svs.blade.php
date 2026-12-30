@@ -271,7 +271,7 @@ body.cv-site .infra-page .infra-map-fallback a{
         </div>
         <div id="infra-map" role="application" aria-label="3D satellite map showing SVS Kokopo, Lae Head Office, and Hagen installations"></div>
         <div class="infra-map-status" id="infra-map-status" data-state="loading" role="status" aria-live="polite">Loading satellite imagery, elevation, waterways and 3D building data…</div>
-        <div class="infra-map-attribution">Satellite tiles: <a href="https://www.esri.com/en-us/arcgis/products/arcgis-world-imagery" target="_blank" rel="noopener">Esri World Imagery</a>. Terrain elevation tiles: <a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre demo terrain</a>. VPN lines are illustrative overlays. Select a numbered pin to inspect a site.</div>
+        <div class="infra-map-attribution">Satellite imagery: <a href="https://www.esri.com/en-us/arcgis/products/arcgis-world-imagery" target="_blank" rel="noopener">Esri World Imagery</a>. Elevation: AWS Terrarium terrain tiles. Roads, waterways, place names and building footprints: OpenFreeMap / OpenStreetMap. VPN links are logical overlays. 3D building heights appear only where mapped data exists; these are not photogrammetric building reconstructions.</div>
       </div>
     </div>
   </section>
@@ -703,13 +703,16 @@ function buildInterior(site) {
 function clearModel() {
   if(modelRoot) {
     scene.remove(modelRoot);
+    const sharedMaterials=[wallMat,roofMat,glassMat,trimMat,darkMat,dishMat,groundMat];
     modelRoot.traverse(object=>{
       if(object.geometry)object.geometry.dispose();
       if(object.material) {
         const materials=Array.isArray(object.material)?object.material:[object.material];
         materials.forEach(material=>{
-          if(material.map)material.map.dispose();
-          material.dispose();
+          if(!sharedMaterials.includes(material)) {
+            if(material.map)material.map.dispose();
+            material.dispose();
+          }
         });
       }
     });
@@ -913,7 +916,7 @@ async function initializeSatelliteMap() {
             tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
             tileSize:256,
             maxzoom:19,
-            attribution:'Imagery © Esri, Maxar, Earthstar Geographics and contributors'
+            attribution:'Imagery © Esri, Maxar, Earthstar Geographics; place and building data © OpenStreetMap contributors / OpenFreeMap and contributors'
           },
           terrainSource:{
             type:'raster-dem',
@@ -944,6 +947,25 @@ async function initializeSatelliteMap() {
       // OpenFreeMap vector tiles add mapped towns, waterways, roads and building footprints
       // on top of the Esri satellite layer. Building heights appear where OSM has height data.
       map.addSource('openfreemap',{type:'vector',url:'https://tiles.openfreemap.org/planet'});
+      map.addLayer({
+        id:'svs-place-labels',
+        source:'openfreemap',
+        'source-layer':'place',
+        type:'symbol',
+        minzoom:4,
+        layout:{
+          'text-field':['coalesce',['get','name:en'],['get','name']],
+          'text-font':['Noto Sans Regular'],
+          'text-size':['interpolate',['linear'],['zoom'],4,10,11,14,15,17],
+          'text-max-width':8,
+          'text-padding':3
+        },
+        paint:{
+          'text-color':'#fffef4',
+          'text-halo-color':'rgba(15,24,20,.9)',
+          'text-halo-width':1.6
+        }
+      });
       map.addLayer({
         id:'svs-water-polygons',
         source:'openfreemap',
