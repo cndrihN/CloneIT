@@ -5817,3 +5817,17 @@ body.cv-site .cv-experience-section {
     box-shadow: 0 -10px 16px -12px rgba(0, 0, 0, .52), 0 10px 16px -12px rgba(0, 0, 0, .52) !important;
   }
 }
+
+
+/* Footer section: top-only shadow-md in light and dark themes. */
+body.cv-site > footer {
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 -10px 16px -12px rgba(0, 0, 0, .18) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  body.cv-site > footer {
+    box-shadow: 0 -10px 16px -12px rgba(0, 0, 0, .52) !important;
+  }
+}
