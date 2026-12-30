@@ -3753,3 +3753,23 @@ body.cv-site :is(a, button, [tabindex]):focus-visible {
     opacity: 1 !important;
   }
 }
+
+
+/* Give the hero project-book carousel breathing room below the introduction. */
+@media (min-width: 1051px) {
+  body.cv-site .cv-book-scene {
+    top: calc(50% + 54px);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1050px) {
+  body.cv-site .cv-book-scene {
+    top: calc(50% + 36px);
+  }
+}
+
+@media (max-width: 760px) {
+  body.cv-site .cv-book-scene {
+    margin-top: 12px;
+  }
+}
