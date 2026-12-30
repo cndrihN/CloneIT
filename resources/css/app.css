@@ -3802,3 +3802,9 @@ body.cv-site :is(
 ) {
   color: #84cc16 !important;
 }
+
+
+/* Header wordmark accent follows the lime-500 text accent. */
+body.cv-site > header > div > a[aria-label="Casper N’drih home"] > span:last-child span {
+  color: #84cc16 !important;
+}
