@@ -5603,6 +5603,40 @@ body.cv-site > footer > div > div.mt-14 > a {
 }
 
 
+/* Social profile icons sit between the CV wordmark and section links. */
+body.cv-site > header > div:first-child .cv-toolbar-social {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: clamp(5px, .8vw, 10px) !important;
+  margin-left: clamp(2px, .5vw, 7px) !important;
+}
+
+body.cv-site > header > div:first-child .cv-toolbar-social-link {
+  display: inline-grid !important;
+  width: 26px !important;
+  height: 36px !important;
+  flex: 0 0 26px !important;
+  place-items: center !important;
+  color: var(--cv-muted) !important;
+  background: transparent !important;
+  font-size: 17px !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  transition: color .18s ease !important;
+}
+
+body.cv-site > header > div:first-child .cv-toolbar-social-link:hover {
+  color: #84cc16 !important;
+}
+
+body.cv-site > header > div:first-child .cv-toolbar-social-link:focus-visible {
+  color: #84cc16 !important;
+  outline: 2px solid var(--cv-accent) !important;
+  outline-offset: 2px !important;
+}
+
 /* Section tabs aligned to the right side of the CV toolbar. */
 body.cv-site > header > div:first-child .cv-toolbar-tabs {
   display: flex !important;
