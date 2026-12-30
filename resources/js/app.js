@@ -197,9 +197,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const book = event.target.closest('.cv-book');
       if (!book || event.button !== 0) return;
 
-      pressedBookIndex = books.indexOf(book);
+      const pressedBookIndex = books.indexOf(book);
       if (pressedBookIndex < 0) return;
 
+      clearIntroOpenTimer();
       pointerStartX = event.clientX;
       pointerDeltaX = 0;
       pointerActive = true;
@@ -238,6 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
         step(pointerDeltaX < 0 ? 1 : -1);
       } else {
         activeBook?.style.removeProperty('--book-drag-yaw');
+        if (activeIndex === 0 && !navigationInProgress) scheduleIntroOpen();
       }
 
       try {
