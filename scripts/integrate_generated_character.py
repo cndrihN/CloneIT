@@ -46,10 +46,10 @@ def main() -> None:
     if len(body) != 13:
         raise ValueError(f'Expected 13 late-stage image layers, found {len(body)}.')
 
-    # New 767x800 master is displayed at 125% (958.75x1000), centered and
+    # New 767x800 master is displayed at 150% (958.75x1000), centered and
     # aligned to the lower edge at the end of the entrance, retaining the old
     # 128px upward movement across the original frame intervals.
-    display_scale = 125.0
+    display_scale = 150.0
     final_y = 1080 - height * (display_scale / 100.0)
     center_x = (1080 - width * (display_scale / 100.0)) / 2
     old_final_y = 192
@@ -89,7 +89,7 @@ def main() -> None:
     # Final-pose still for visual verification in the workflow artifact.
     with Image.open(args.character) as im:
         im = im.convert('RGBA').resize(
-            (round(width * 1.25), round(height * 1.25)),
+            (round(width * 1.5), round(height * 1.25)),
             Image.Resampling.LANCZOS
         )
     final = Image.new('RGBA', (1080, 1080), (0, 0, 0, 0))
