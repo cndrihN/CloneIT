@@ -90,16 +90,6 @@
                     <a class="!text-zinc-400 transition-colors hover:!text-white" href="#education">Education</a>
                 </div>
 
-                <div class="flex flex-col items-start gap-4">
-                    <h2 class="mb-1 text-xs font-bold tracking-wide text-white">PROJECTS</h2>
-                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#projects">ANERP</a>
-                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#projects">CNAI</a>
-                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#projects">Bira Consultants</a>
-                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#projects">Grogreen</a>
-                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#projects">MyGuide</a>
-                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#android">Android apps</a>
-                </div>
-
                 <div class="col-span-2 flex flex-col items-start gap-4 lg:col-span-1">
                     <h2 class="mb-1 text-xs font-bold tracking-wide text-white">CONNECT</h2>
                     <a class="cv-footer-social-link inline-flex items-center gap-2 transition-colors" href="https://wa.me/81939152" target="_blank" rel="noopener"><i class="ri-whatsapp-line" aria-hidden="true"></i>WhatsApp</a>
