@@ -5434,3 +5434,19 @@ body.cv-site > footer a:focus-visible svg {
 body.cv-site #cv-mobile-nav .cv-nav-drawer-panel {
   border-right: 0 !important;
 }
+
+
+/* Center the drawer action buttons side by side. */
+body.cv-site .cv-nav-drawer-actions {
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: nowrap !important;
+  gap: 10px !important;
+}
+
+body.cv-site .cv-nav-drawer-actions .cv-nav-drawer-download,
+body.cv-site .cv-nav-drawer-actions .cv-nav-drawer-hire {
+  flex: 0 1 auto !important;
+  white-space: nowrap !important;
+}
