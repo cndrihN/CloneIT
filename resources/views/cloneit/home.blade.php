@@ -4,7 +4,7 @@
   <div class="container cv-hero-grid">
     <div class="cv-hero-copy">
       <div class="eyebrow"><span class="eyebrow-line"></span>IT INFRASTRUCTURE & SOFTWARE DEVELOPMENT</div>
-      <h1>Casper<br><em>N’<span>drih.</span></em></h1>
+      <h1><span class="cv-hero-name">Casper<br>N’drih.</span></h1>
       <p class="cv-role">Full-Stack Developer <i>·</i> IT Infrastructure</p>
       <p class="cv-intro">I build practical web and mobile software, and help keep the systems behind it running reliably. Self-taught, hands-on, and always learning.</p>
     </div>
