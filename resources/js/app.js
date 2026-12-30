@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
 
     if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', dark ? '#0d120f' : '#f5f7f3');
+      themeColorMeta.setAttribute('content', dark ? '#111214' : '#f8faf8');
     }
   };
 
