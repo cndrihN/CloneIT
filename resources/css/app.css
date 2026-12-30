@@ -3837,8 +3837,8 @@ body.cv-site .cv-about-note {
     .cv-job-type,
     .android-app-facts span
   ) {
-    color: #84cc16 !important;
-    background: #35383c !important;
+    color: #3f454b !important;
+    background: #eef0f2 !important;
     border: 0 !important;
     box-shadow: none !important;
   }
