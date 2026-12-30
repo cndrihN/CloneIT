@@ -35,6 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const setDrawerOpen = (open) => {
       drawer.classList.toggle('is-open', open);
+      drawerToggle.classList.toggle('is-open', open);
       drawer.setAttribute('aria-hidden', String(!open));
       drawerToggle.setAttribute('aria-expanded', String(open));
       drawerToggle.setAttribute('aria-label', open ? 'Close navigation drawer' : 'Open navigation drawer');
