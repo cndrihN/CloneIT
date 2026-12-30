@@ -91,6 +91,17 @@ document.addEventListener('DOMContentLoaded', () => {
     let pageOpenTimer = null;
     let navigationInProgress = false;
 
+    const isMobile = () => window.matchMedia('(max-width: 760px)').matches;
+    const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const wrapIndex = (value) => (value + books.length) % books.length;
+    const pageCloseDuration = () => prefersReducedMotion() ? 0 : 430;
+    const clearPageOpenTimer = () => {
+      if (pageOpenTimer !== null) {
+        window.clearTimeout(pageOpenTimer);
+        pageOpenTimer = null;
+      }
+    };
+
     // Keep the controls inert until the full page load, then throw each book into place.
     let entranceStarted = false;
     const entranceAnimations = [];
@@ -191,16 +202,6 @@ document.addEventListener('DOMContentLoaded', () => {
         .then(finishBookEntrance);
     };
 
-    const isMobile = () => window.matchMedia('(max-width: 760px)').matches;
-    const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const wrapIndex = (value) => (value + books.length) % books.length;
-    const pageCloseDuration = () => prefersReducedMotion() ? 0 : 430;
-    const clearPageOpenTimer = () => {
-      if (pageOpenTimer !== null) {
-        window.clearTimeout(pageOpenTimer);
-        pageOpenTimer = null;
-      }
-    };
 
     const setPageOpen = (book, open) => {
       if (!book) return;
