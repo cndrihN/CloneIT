@@ -4225,3 +4225,19 @@ body.cv-site .cv-contact-section .cv-contact-actions > a span {
     background: #e5e7eb !important;
   }
 }
+
+
+/* Technology carousel names: black in light mode and white in dark mode. */
+@media (prefers-color-scheme: light) {
+  body.cv-site .cv-tech-item > span:not(.cv-tech-logo) {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body.cv-site .cv-tech-item > span:not(.cv-tech-logo) {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+}
