@@ -608,3 +608,353 @@ body.cv-site .android-app-icon img {
   object-fit: cover;
   border-radius: inherit;
 }
+
+/* Decorative 3D document stack behind the portfolio hero copy. */
+body.cv-site .cv-hero {
+  isolation: isolate;
+}
+
+body.cv-site .cv-document-scene {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: 1.5%;
+  width: min(57vw, 650px);
+  height: 550px;
+  transform: translateY(-50%);
+  perspective: 1250px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  user-select: none;
+  opacity: .9;
+  -webkit-mask-image: radial-gradient(ellipse at 58% 48%, #000 35%, rgba(0,0,0,.86) 62%, transparent 88%);
+  mask-image: radial-gradient(ellipse at 58% 48%, #000 35%, rgba(0,0,0,.86) 62%, transparent 88%);
+}
+
+body.cv-site .cv-document-scene .cv-doc {
+  position: absolute;
+  overflow: hidden;
+  box-sizing: border-box;
+  color: #e6ece8;
+  border: 1px solid rgba(177, 195, 182, .28);
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(153, 180, 156, .13), transparent 47%),
+    linear-gradient(145deg, rgba(30, 38, 38, .97), rgba(12, 16, 18, .98) 72%);
+  box-shadow: 0 28px 75px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.06);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+  backdrop-filter: blur(9px);
+}
+
+body.cv-site .cv-doc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(193, 210, 197, .15);
+  color: #8f9e95;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.35px;
+}
+
+body.cv-site .cv-doc-toolbar b {
+  padding: 4px 6px;
+  border: 1px solid rgba(181, 199, 184, .24);
+  border-radius: 4px;
+  color: #c1d0c2;
+  font-size: 7px;
+  letter-spacing: .8px;
+}
+
+body.cv-site .cv-doc-kicker {
+  display: block;
+  margin-top: 24px;
+  color: #90a192;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 1.45px;
+}
+
+body.cv-site .cv-doc-primary {
+  z-index: 2;
+  top: 72px;
+  right: 76px;
+  width: 258px;
+  min-height: 362px;
+  padding: 20px 21px 17px;
+  animation: cv-document-float-a 9s ease-in-out infinite;
+}
+
+body.cv-site .cv-doc-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 17px;
+}
+
+body.cv-site .cv-doc-monogram {
+  display: grid;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(187, 207, 189, .3);
+  border-radius: 9px;
+  background: linear-gradient(140deg, #536b58, #26362e);
+  color: #f0f4ef;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+body.cv-site .cv-doc-identity b,
+body.cv-site .cv-doc-identity small {
+  display: block;
+}
+
+body.cv-site .cv-doc-identity b {
+  color: #e8eee9;
+  font-size: 9px;
+  letter-spacing: .4px;
+}
+
+body.cv-site .cv-doc-identity small {
+  margin-top: 3px;
+  color: #8c9991;
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+
+body.cv-site .cv-doc-main-title {
+  margin-top: 10px;
+  color: #f0f3f0;
+  font-size: 25px;
+  font-weight: 550;
+  line-height: 1.08;
+  letter-spacing: -1.2px;
+}
+
+body.cv-site .cv-doc-summary {
+  margin: 10px 0 0;
+  color: #a5b0aa;
+  font-size: 8px;
+  line-height: 1.7;
+}
+
+body.cv-site .cv-doc-rule {
+  height: 1px;
+  margin: 17px 0 13px;
+  background: rgba(190, 207, 193, .16);
+}
+
+body.cv-site .cv-doc-focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+body.cv-site .cv-doc-focus span {
+  padding: 5px 7px;
+  border: 1px solid rgba(183, 202, 186, .17);
+  border-radius: 999px;
+  background: rgba(122, 150, 126, .1);
+  color: #c0cec2;
+  font-size: 7px;
+  letter-spacing: .6px;
+}
+
+body.cv-site .cv-doc-lines {
+  display: grid;
+  gap: 7px;
+  margin-top: 18px;
+}
+
+body.cv-site .cv-doc-lines i {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 10px;
+  background: rgba(174, 189, 178, .17);
+}
+
+body.cv-site .cv-doc-lines i:nth-child(2) { width: 88%; }
+body.cv-site .cv-doc-lines i:nth-child(3) { width: 73%; }
+body.cv-site .cv-doc-lines i:nth-child(4) { width: 94%; }
+body.cv-site .cv-doc-lines i:nth-child(5) { width: 58%; }
+
+body.cv-site .cv-doc-footer {
+  position: absolute;
+  right: 20px;
+  bottom: 16px;
+  left: 20px;
+  display: flex;
+  justify-content: space-between;
+  color: #78877e;
+  font-size: 6px;
+  letter-spacing: 1px;
+}
+
+body.cv-site .cv-doc-footer b {
+  color: #a9b9ac;
+  font-size: 7px;
+}
+
+body.cv-site .cv-doc-back {
+  z-index: 1;
+  top: 137px;
+  left: 34px;
+  width: 235px;
+  height: 300px;
+  padding: 19px;
+  opacity: .72;
+  animation: cv-document-float-b 12s ease-in-out infinite;
+}
+
+body.cv-site .cv-doc-back-title {
+  margin-top: 25px;
+  color: #dce5dc;
+  font-size: 22px;
+  font-weight: 550;
+  line-height: 1.12;
+  letter-spacing: -1px;
+}
+
+body.cv-site .cv-doc-back .cv-doc-lines {
+  margin-top: 22px;
+}
+
+body.cv-site .cv-doc-note {
+  z-index: 3;
+  top: 28px;
+  right: 5px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 185px;
+  min-height: 122px;
+  padding: 16px;
+  border-color: rgba(195, 207, 191, .33);
+  background: linear-gradient(135deg, rgba(48, 61, 53, .97), rgba(19, 25, 25, .98));
+  animation: cv-document-float-c 8s ease-in-out infinite;
+}
+
+body.cv-site .cv-doc-note .cv-doc-kicker {
+  margin: 0 0 7px;
+  font-size: 6px;
+}
+
+body.cv-site .cv-doc-note > div:nth-child(2) b {
+  display: block;
+  color: #edf2ed;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: -.5px;
+}
+
+body.cv-site .cv-doc-note-mark {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 3px;
+  height: 31px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(210, 225, 207, .1);
+}
+
+body.cv-site .cv-doc-note-mark i {
+  display: block;
+  width: 4px;
+  border-radius: 4px;
+  background: #c7d7c4;
+}
+
+body.cv-site .cv-doc-note-mark i:nth-child(1) { height: 13px; }
+body.cv-site .cv-doc-note-mark i:nth-child(2) { height: 25px; }
+body.cv-site .cv-doc-note-mark i:nth-child(3) { height: 18px; }
+
+body.cv-site .cv-doc-note-index {
+  position: absolute;
+  right: 12px;
+  bottom: 9px;
+  color: rgba(205, 220, 204, .45);
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+
+@keyframes cv-document-float-a {
+  0%, 100% { transform: translate3d(0, 0, 28px) rotateX(7deg) rotateY(-16deg) rotateZ(-6deg); }
+  50% { transform: translate3d(-7px, -17px, 44px) rotateX(3deg) rotateY(-10deg) rotateZ(-3deg); }
+}
+
+@keyframes cv-document-float-b {
+  0%, 100% { transform: translate3d(0, 0, -26px) rotateX(10deg) rotateY(17deg) rotateZ(8deg); }
+  50% { transform: translate3d(8px, 13px, -8px) rotateX(6deg) rotateY(11deg) rotateZ(5deg); }
+}
+
+@keyframes cv-document-float-c {
+  0%, 100% { transform: translate3d(0, 0, 54px) rotateX(8deg) rotateY(-13deg) rotateZ(5deg); }
+  50% { transform: translate3d(-10px, -13px, 70px) rotateX(4deg) rotateY(-7deg) rotateZ(1deg); }
+}
+
+@media (max-width: 1050px) {
+  body.cv-site .cv-document-scene {
+    right: -1%;
+    width: 58%;
+    opacity: .72;
+  }
+
+  body.cv-site .cv-doc-primary { right: 34px; }
+  body.cv-site .cv-doc-back { left: 8px; }
+}
+
+@media (max-width: 760px) {
+  body.cv-site .cv-document-scene {
+    top: 86px;
+    right: -166px;
+    width: 430px;
+    height: 440px;
+    transform: scale(.88);
+    transform-origin: top right;
+    opacity: .55;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.45) 20%, #000 48%, #000 100%);
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.45) 20%, #000 48%, #000 100%);
+  }
+
+  body.cv-site .cv-doc-primary {
+    top: 75px;
+    right: 35px;
+    width: 238px;
+    min-height: 336px;
+    padding: 17px 18px 15px;
+  }
+
+  body.cv-site .cv-doc-back {
+    top: 135px;
+    left: 18px;
+    width: 215px;
+    height: 280px;
+  }
+
+  body.cv-site .cv-doc-note {
+    top: 22px;
+    right: 0;
+    width: 170px;
+    min-height: 110px;
+    padding: 13px;
+  }
+
+  body.cv-site .cv-doc-main-title { font-size: 23px; }
+  body.cv-site .cv-doc-back-title { font-size: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.cv-site .cv-document-scene .cv-doc {
+    animation: none !important;
+    will-change: auto;
+  }
+}
