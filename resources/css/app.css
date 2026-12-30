@@ -2685,7 +2685,7 @@ body.cv-site > footer {
 
 body.cv-site > footer a,
 body.cv-site > footer a,
-body.cv-site > footer .!text-white {
+body.cv-site > footer [class~="!text-white"] {
   color: var(--cv-muted) !important;
 }
 
