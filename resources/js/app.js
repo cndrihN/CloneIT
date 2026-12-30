@@ -1,5 +1,29 @@
 // Small interactions for the independently branded CloneIT experience.
 document.addEventListener('DOMContentLoaded', () => {
+
+  // Follow the device appearance preference without a manual theme toggle.
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+  const applySystemTheme = (event) => {
+    const dark = event.matches;
+    document.documentElement.dataset.colorScheme = dark ? 'dark' : 'light';
+    document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', dark ? '#0d120f' : '#f5f7f3');
+    }
+  };
+
+  applySystemTheme(systemTheme);
+  if (typeof systemTheme.addEventListener === 'function') {
+    systemTheme.addEventListener('change', applySystemTheme);
+  } else if (typeof systemTheme.addListener === 'function') {
+    // Older Android WebView compatibility.
+    systemTheme.addListener(applySystemTheme);
+  }
+
+
   const menu = document.querySelector('.menu-toggle');
   menu?.addEventListener('click', () => {
     const open = document.body.classList.contains('menu-open');
