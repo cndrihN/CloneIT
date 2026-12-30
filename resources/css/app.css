@@ -5831,3 +5831,13 @@ body.cv-site > footer {
     box-shadow: 0 -10px 16px -12px rgba(0, 0, 0, .52) !important;
   }
 }
+
+
+/* Experience section chips: white labels in dark mode. */
+@media (prefers-color-scheme: dark) {
+  body.cv-site .cv-experience-section .cv-job-tags > span,
+  body.cv-site .cv-experience-section .cv-job-type {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+}
