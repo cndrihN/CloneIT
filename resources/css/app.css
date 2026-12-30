@@ -5555,3 +5555,42 @@ body.cv-site .cv-book-intro-title--grogreen > img {
   padding: 0 !important;
   background: transparent !important;
 }
+
+
+/* Use the official vector marks in the Projects cards. */
+body.cv-site .cv-project-logo--bira {
+  background: #26382e !important;
+}
+
+body.cv-site .cv-project-logo--bira img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  padding: 0 !important;
+}
+
+body.cv-site .cv-project-logo--grogreen {
+  background: #eaffcf !important;
+}
+
+body.cv-site .cv-project-logo--grogreen img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  padding: 0 !important;
+}
+
+/* Give the Bira cover mark more room while keeping the cover layout balanced. */
+body.cv-site .cv-book--bira .cv-book-brand {
+  width: 84px !important;
+  height: 84px !important;
+  margin: 13px auto 9px !important;
+  background: #26382e !important;
+}
+
+body.cv-site .cv-book--bira .cv-book-brand img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  padding: 0 !important;
+}
