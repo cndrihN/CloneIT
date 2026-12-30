@@ -5926,3 +5926,9 @@ body.cv-site button.cv-book .cv-book-back *,
 body.cv-site button.cv-book .cv-book-spine {
   font-family: "Ubuntu", sans-serif !important;
 }
+
+
+/* Keep the hero role line in the original system font, not Ubuntu. */
+body.cv-site .cv-hero-copy .cv-role {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
