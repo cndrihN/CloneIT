@@ -15,7 +15,7 @@
 </head>
 <body class="cloneit cv-site">
     <header class="bg-white font-sans text-zinc-900">
-        <div class="mx-auto flex h-[76px] w-full max-w-[1180px] items-center justify-between gap-5 px-5 sm:px-8">
+        <div class="mx-auto flex h-[56px] w-full max-w-[1180px] items-center justify-between gap-5 px-5 sm:px-8">
             <a class="inline-flex shrink-0 items-center gap-3 !text-white" href="#top" aria-label="Casper N’drih home">
                 <span class="flex h-6 w-6 items-end gap-[3px]" aria-hidden="true">
                     <span class="block h-3 w-[5px] rounded-full bg-white"></span>
