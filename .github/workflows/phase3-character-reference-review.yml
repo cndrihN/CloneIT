@@ -1,0 +1,95 @@
+name: Phase 3 Character Reference Review
+
+on:
+  push:
+    branches:
+      - vercel-preview
+    paths:
+      - .github/workflows/phase3-character-reference-review.yml
+      - public/animations/green-flight-landing.json
+
+permissions:
+  contents: read
+
+jobs:
+  export-reference-and-layers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out preview branch
+        uses: actions/checkout@v4
+        with:
+          ref: vercel-preview
+          lfs: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install image tools
+        run: python -m pip install --disable-pip-version-check Pillow
+
+      - name: Download the supplied fighter reference
+        run: |
+          curl --location --fail --retry 4 --retry-delay 2 \
+            'https://drive.usercontent.google.com/download?id=1M6ZclvCWJkbggnhg1N8CV4NZO175Ci-V&export=download' \
+            --output /tmp/green-flight-reference.jpg
+          python - <<'PY'
+          from PIL import Image
+          image = Image.open('/tmp/green-flight-reference.jpg')
+          image.verify()
+          print(f'Reference verified: {image.format}, {image.size}')
+          PY
+
+      - name: Export embedded Lottie artwork for visual review
+        run: |
+          python - <<'PY'
+          import base64, io, json
+          from pathlib import Path
+          from PIL import Image, ImageDraw
+          src = Path('public/animations/green-flight-landing.json')
+          out = Path('/tmp/green-flight-phase3-review')
+          assets_dir = out / 'embedded-assets'
+          assets_dir.mkdir(parents=True, exist_ok=True)
+          doc = json.loads(src.read_text())
+          assets = doc.get('assets', [])
+          thumbs = []
+          for i, asset in enumerate(assets):
+              payload = asset.get('p', '')
+              if not isinstance(payload, str) or not payload.startswith('data:image/webp;base64,'):
+                  continue
+              header, encoded = payload.split(',', 1)
+              raw = base64.b64decode(encoded, validate=True)
+              image = Image.open(io.BytesIO(raw)).convert('RGBA')
+              image.save(assets_dir / f"{asset.get('id', f'asset_{i:02d}')}.png")
+              thumbs.append((asset.get('id', f'asset_{i:02d}'), image.copy()))
+          cols, cw, ch = 4, 320, 260
+          rows = (len(thumbs) + cols - 1) // cols
+          sheet = Image.new('RGB', (cols*cw, max(1, rows)*ch), (18,18,18))
+          draw = ImageDraw.Draw(sheet)
+          for i, (name, im) in enumerate(thumbs):
+              x, y = (i%cols)*cw, (i//cols)*ch
+              draw.text((x+8,y+8),name,fill='white')
+              im.thumbnail((cw-24,ch-44),Image.Resampling.LANCZOS)
+              px=x+(cw-im.width)//2; py=y+30+(ch-44-im.height)//2
+              sheet.paste(im,(px,py),im)
+          sheet.save(out/'embedded-assets-contact-sheet.png')
+          (out/'animation-manifest.json').write_text(json.dumps({
+              'name':doc.get('nm'),'width':doc.get('w'),'height':doc.get('h'),
+              'fps':doc.get('fr'),'in_point':doc.get('ip'),'out_point':doc.get('op'),
+              'frame_count':doc.get('op',0)-doc.get('ip',0),
+              'embedded_webp_assets':len(thumbs),
+              'source_lottie_bytes':src.stat().st_size
+          },indent=2))
+          print(f'Exported {len(thumbs)} embedded assets for inspection.')
+          PY
+          cp /tmp/green-flight-reference.jpg /tmp/green-flight-phase3-review/reference-fighter.jpg
+
+      - name: Upload reference and source artwork review
+        uses: actions/upload-artifact@v4
+        with:
+          name: green-flight-phase3-reference-and-source-art
+          path: /tmp/green-flight-phase3-review/
+          if-no-files-found: error
+          retention-days: 14
