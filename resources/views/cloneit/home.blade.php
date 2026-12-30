@@ -53,7 +53,7 @@
             <i aria-hidden="true"></i><i aria-hidden="true"></i>
             <span class="cv-book-intro-page">
               <span class="cv-book-intro-kicker">PROJECT 02 / INTRODUCTION</span>
-              <strong>Bira</strong>
+              <strong class="cv-book-intro-title"><img src="{{ asset('images/projects/bira-logo.svg') }}" alt="" aria-hidden="true" loading="lazy" decoding="async"><span>Bira</span></strong>
               <span class="cv-book-intro-summary">Talent meets opportunity.</span>
               <span class="cv-book-intro-copy">A recruitment platform for connecting job seekers with opportunities and helping employers discover, register, and manage candidates.</span>
               
@@ -67,7 +67,7 @@
           <span class="cv-book-spine" aria-hidden="true"></span>
           <span class="cv-book-front">
             <span class="cv-book-overline"><span>CNDRIH / SELECTED WORK</span><b>02</b></span>
-            <span class="cv-book-brand cv-book-brand--bira"><span class="cv-book-lettermark cv-book-lettermark--bira" aria-hidden="true">B<span>↗</span></span></span>
+            <span class="cv-book-brand cv-book-brand--bira"><img src="{{ asset('images/projects/bira-logo.svg') }}" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
             <span class="cv-book-title">Bira</span>
             <span class="cv-book-subtitle">TALENT MEETS OPPORTUNITY</span>
             <span class="cv-book-author"><small>AUTHOR / DEVELOPER</small><b>CNdrih</b></span>
@@ -84,7 +84,7 @@
             <i aria-hidden="true"></i><i aria-hidden="true"></i>
             <span class="cv-book-intro-page">
               <span class="cv-book-intro-kicker">PROJECT 03 / INTRODUCTION</span>
-              <strong>Grogreen</strong>
+              <strong class="cv-book-intro-title"><img src="{{ asset('images/projects/growgreen-logo.svg') }}" alt="" aria-hidden="true" loading="lazy" decoding="async"><span>Grogreen</span></strong>
               <span class="cv-book-intro-summary">Grow local, grow together.</span>
               <span class="cv-book-intro-copy">A multi-vendor agriculture marketplace concept helping local farmers and small businesses present products, manage orders, and reach more customers.</span>
               
@@ -99,7 +99,7 @@
           <span class="cv-book-spine" aria-hidden="true"></span>
           <span class="cv-book-front">
             <span class="cv-book-overline"><span>CNDRIH / SELECTED WORK</span><b>03</b></span>
-            <span class="cv-book-brand cv-book-brand--grogreen"><span class="cv-book-lettermark cv-book-lettermark--grogreen" aria-hidden="true">g<span>+</span></span></span>
+            <span class="cv-book-brand cv-book-brand--grogreen"><img src="{{ asset('images/projects/growgreen-logo.svg') }}" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
             <span class="cv-book-title">Grogreen</span>
             <span class="cv-book-subtitle">GROW LOCAL, GROW TOGETHER</span>
             <span class="cv-book-author"><small>AUTHOR / DEVELOPER</small><b>CNdrih</b></span>
