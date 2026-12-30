@@ -2231,3 +2231,29 @@ body.cv-site .cv-bira-preview-fallback img {
   object-fit: contain;
   padding: 14px;
 }
+
+body.cv-site > header .bg-white,
+body.cv-site > footer .bg-white {
+  background: #294b35 !important;
+}
+
+body.cv-site .cv-book {
+  touch-action: pan-y;
+}
+
+body.cv-site .cv-book--bira {
+  --book-cover: #41413d;
+  --book-light: #686c63;
+  --book-deep: #252724;
+  --book-accent: #a4b29f;
+  --book-ink: #f7f8f5;
+  --book-muted: #d9dedb;
+}
+
+body.cv-site .cv-book--bira .cv-book-brand {
+  background: #292623;
+}
+
+body.cv-site .cv-bira-preview-fallback img {
+  max-height: 176px;
+}
