@@ -90,6 +90,7 @@
                 <div class="flex flex-col items-start gap-4">
                     <h2 class="mb-1 text-xs font-bold tracking-wide text-white">PROJECTS</h2>
                     <a class="!text-zinc-400 transition-colors hover:!text-white" href="#projects">ANERP</a>
+                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#projects">CNAI</a>
                     <a class="!text-zinc-400 transition-colors hover:!text-white" href="#projects">Bira Consultants</a>
                     <a class="!text-zinc-400 transition-colors hover:!text-white" href="#projects">Grogreen</a>
                     <a class="!text-zinc-400 transition-colors hover:!text-white" href="#projects">MyGuide</a>
