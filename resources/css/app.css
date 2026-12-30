@@ -3179,3 +3179,27 @@ body.cv-site .cv-tech-logo img {
     mask-image: none;
   }
 }
+
+
+/* Grogreen project book cover — lime brand palette. */
+body.cv-site .cv-book--grogreen {
+  --book-cover: #78a92f;
+  --book-light: #b4e35b;
+  --book-deep: #426d1d;
+  --book-accent: #e7ffad;
+  --book-ink: #17230d;
+  --book-muted: #304b18;
+}
+
+body.cv-site .cv-book--grogreen .cv-book-brand {
+  background: #eaffcf;
+  box-shadow: 0 7px 18px rgba(38, 70, 12, .2);
+}
+
+body.cv-site .cv-book--grogreen .cv-book-lettermark {
+  color: #3a651a;
+}
+
+body.cv-site .cv-book--grogreen .cv-book-lettermark span {
+  color: #8ebc36;
+}
