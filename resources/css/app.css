@@ -3870,3 +3870,16 @@ body.cv-site .cv-education-list article > i {
   border: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* Fully black header in dark mode, including the expanded mobile navigation. */
+@media (prefers-color-scheme: dark) {
+  body.cv-site {
+    --cv-header-bg: #000000;
+  }
+
+  body.cv-site > header,
+  body.cv-site > header #cv-mobile-nav {
+    background: #000000 !important;
+  }
+}
