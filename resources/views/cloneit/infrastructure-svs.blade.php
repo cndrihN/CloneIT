@@ -910,6 +910,7 @@ async function initializeSatelliteMap() {
       attributionControl:{compact:true},
       style:{
         version:8,
+        glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
         sources:{
           satellite:{
             type:'raster',
