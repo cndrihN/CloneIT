@@ -5646,7 +5646,7 @@ body.cv-site > header > div:first-child .cv-toolbar-tabs > a {
 
 
 body.cv-site > header > div:first-child .cv-toolbar-tabs > a:hover {
-  color: var(--cv-heading) !important;
+  color: #84cc16 !important;
   background: transparent !important;
 }
 
