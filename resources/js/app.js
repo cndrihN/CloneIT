@@ -91,6 +91,106 @@ document.addEventListener('DOMContentLoaded', () => {
     let pageOpenTimer = null;
     let navigationInProgress = false;
 
+    // Keep the controls inert until the full page load, then throw each book into place.
+    let entranceStarted = false;
+    const entranceAnimations = [];
+    const canRunEntrance = !prefersReducedMotion() && typeof books[0].animate === 'function';
+
+    if (canRunEntrance) {
+      scene.classList.add('is-book-intro-pending');
+      stage.inert = true;
+    }
+
+    const finishBookEntrance = () => {
+      entranceAnimations.forEach((animation) => animation.cancel());
+      scene.classList.remove('is-book-intro-pending', 'is-book-intro-running');
+      stage.inert = false;
+      renderBooks();
+
+      if (hoveredBookIndex === activeIndex && ['mouse', 'pen'].includes(hoverPointerType)) {
+        schedulePageOpen(activeIndex);
+      }
+    };
+
+    const startBookEntrance = () => {
+      if (entranceStarted) return;
+      entranceStarted = true;
+
+      if (prefersReducedMotion() || typeof books[0].animate !== 'function') {
+        scene.classList.remove('is-book-intro-pending', 'is-book-intro-running');
+        stage.inert = false;
+        return;
+      }
+
+      scene.classList.remove('is-book-intro-pending');
+      scene.classList.add('is-book-intro-running');
+      if (live) live.textContent = 'Project books arriving...';
+
+      const entryPaths = [
+        { x: -520, y: 245, z: 620, pitch: -14, yaw: 25, roll: -25 },
+        { x: 510, y: -255, z: 590, pitch: 15, yaw: -26, roll: 23 },
+        { x: -455, y: -300, z: 640, pitch: -17, yaw: 19, roll: 22 },
+        { x: 475, y: 285, z: 610, pitch: 16, yaw: -22, roll: -23 },
+        { x: -190, y: 365, z: 670, pitch: -15, yaw: 27, roll: -17 },
+        { x: 205, y: -365, z: 650, pitch: 17, yaw: -28, roll: 18 }
+      ];
+
+      books.forEach((book, index) => {
+        const path = entryPaths[index % entryPaths.length];
+        const target = window.getComputedStyle(book);
+        const targetTransform = target.transform;
+        const targetOpacity = target.opacity;
+        const targetFilter = target.filter;
+
+        const launchTransform = [
+          `translate3d(calc(-50% + var(--book-x, 0px) + ${path.x}px), calc(-50% + ${path.y}px), calc(var(--book-z, 0px) - ${path.z}px))`,
+          `rotateX(${path.pitch}deg)`,
+          `rotateY(calc(var(--book-yaw, 0deg) + ${path.yaw}deg))`,
+          `rotateZ(calc(var(--book-roll, 0deg) + ${path.roll}deg))`,
+          'scale(.72)'
+        ].join(' ');
+
+        const overshootTransform = [
+          `translate3d(calc(-50% + var(--book-x, 0px) + ${-Math.round(path.x * .045)}px), calc(-50% - 13px), calc(var(--book-z, 0px) + 38px))`,
+          `rotateX(${-path.pitch * .12}deg)`,
+          `rotateY(calc(var(--book-yaw, 0deg) - ${Math.round(path.yaw * .18)}deg))`,
+          `rotateZ(calc(var(--book-roll, 0deg) - ${Math.round(path.roll * .18)}deg))`,
+          'scale(1.045)'
+        ].join(' ');
+
+        const animation = book.animate([
+          {
+            transform: launchTransform,
+            opacity: 0,
+            filter: 'blur(12px) brightness(1.35)',
+            offset: 0
+          },
+          {
+            transform: overshootTransform,
+            opacity: 1,
+            filter: 'blur(.4px) brightness(1.08)',
+            offset: .72
+          },
+          {
+            transform: targetTransform,
+            opacity: targetOpacity,
+            filter: targetFilter,
+            offset: 1
+          }
+        ], {
+          duration: 1040,
+          delay: index * 275,
+          easing: 'cubic-bezier(.16,.9,.22,1)',
+          fill: 'both'
+        });
+
+        entranceAnimations.push(animation);
+      });
+
+      Promise.all(entranceAnimations.map((animation) => animation.finished.catch(() => undefined)))
+        .then(finishBookEntrance);
+    };
+
     const isMobile = () => window.matchMedia('(max-width: 760px)').matches;
     const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const wrapIndex = (value) => (value + books.length) % books.length;
@@ -322,6 +422,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('resize', renderBooks, { passive: true });
     renderBooks();
+
+    if (canRunEntrance) {
+      if (document.readyState === 'complete') {
+        window.requestAnimationFrame(startBookEntrance);
+      } else {
+        window.addEventListener('load', startBookEntrance, { once: true });
+      }
+    }
   });
 
 });
