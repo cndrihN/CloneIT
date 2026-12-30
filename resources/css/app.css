@@ -665,7 +665,7 @@ body.cv-site .cv-book {
   transform-style: preserve-3d;
   transform:
     translate3d(calc(-50% + var(--book-x, 0px)), -50%, var(--book-z, 0px))
-    rotateY(var(--book-yaw, 0deg))
+    rotateY(calc(var(--book-yaw, 0deg) + var(--book-drag-yaw, 0deg)))
     rotateZ(var(--book-roll, 0deg))
     scale(var(--book-scale, 1));
   opacity: var(--book-opacity, 1);
@@ -1289,7 +1289,7 @@ body.cv-site > footer a:hover {
 
 body.cv-site > footer h2,
 body.cv-site > footer .text-white,
-body.cv-site > footer .!text-white {
+body.cv-site > footer [class~="!text-white"] {
   color: #18251d !important;
 }
 
@@ -1865,7 +1865,7 @@ body.cv-site .cv-contact-section a.button {
 body.cv-site .cv-book {
   transform:
     translate3d(calc(-50% + var(--book-x, 0px)), -50%, var(--book-z, 0px))
-    rotateY(var(--book-yaw, 0deg))
+    rotateY(calc(var(--book-yaw, 0deg) + var(--book-drag-yaw, 0deg)))
     rotateZ(calc(var(--book-roll, 0deg) - 5deg))
     scale(var(--book-scale, 1));
   filter: saturate(1.04);
@@ -2200,7 +2200,7 @@ body.cv-site .cv-book-back small {
   body.cv-site .cv-book {
     transform:
       translate3d(calc(-50% + var(--book-x, 0px)), -50%, var(--book-z, 0px))
-      rotateY(var(--book-yaw, 0deg))
+      rotateY(calc(var(--book-yaw, 0deg) + var(--book-drag-yaw, 0deg)))
       rotateZ(calc(var(--book-roll, 0deg) - 4deg))
       scale(var(--book-scale, 1));
   }
@@ -2222,4 +2222,12 @@ body.cv-site .cv-book-back small {
     animation: none !important;
     transform: none !important;
   }
+}
+
+body.cv-site .cv-bira-preview-fallback img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 14px;
 }
