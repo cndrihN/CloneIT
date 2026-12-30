@@ -15,7 +15,7 @@
       <button class="cv-book cv-book--anerp" type="button" data-book-index="0" aria-label="ANERP project book — author and developer CNdrih" aria-pressed="true" aria-expanded="false">
         <span class="cv-book-object">
           <span class="cv-book-pages" aria-hidden="true"></span>
-          <span class="cv-book-inner-pages cv-book-inner-pages--anerp" role="group" aria-label="ANERP project introduction page">
+          <span class="cv-book-inner-pages cv-book-inner-pages--intro cv-book-inner-pages--anerp" role="group" aria-label="ANERP project introduction page">
             <i aria-hidden="true"></i><i aria-hidden="true"></i>
             <span class="cv-book-intro-page">
               <span class="cv-book-intro-kicker">PROJECT 01 / INTRODUCTION</span>
@@ -45,7 +45,22 @@
       <button class="cv-book cv-book--bira" type="button" data-book-index="1" aria-label="Bira — author and developer CNdrih" aria-pressed="false">
         <span class="cv-book-object">
           <span class="cv-book-pages" aria-hidden="true"></span>
-          <span class="cv-book-inner-pages" aria-hidden="true"><i></i><i></i></span>
+          
+          <span class="cv-book-inner-pages cv-book-inner-pages--intro cv-book-inner-pages--bira" role="group" aria-label="Bira project introduction page">
+            <i aria-hidden="true"></i><i aria-hidden="true"></i>
+            <span class="cv-book-intro-page">
+              <span class="cv-book-intro-kicker">PROJECT 02 / INTRODUCTION</span>
+              <strong>Bira</strong>
+              <span class="cv-book-intro-summary">Talent meets opportunity.</span>
+              <span class="cv-book-intro-copy">A recruitment platform for connecting job seekers with opportunities and helping employers discover, register, and manage candidates.</span>
+              
+    <span class="cv-book-intro-shots cv-book-intro-shots--single">
+      <img src="https://raw.githubusercontent.com/casndrih/BiraConsultant/main/public/images/cover.svg" alt="Bira Consultants recruitment platform artwork" loading="lazy" decoding="async">
+    </span>
+    <span class="cv-book-intro-tags"><i>Candidate registration</i><i>Employer workflows</i><i>Recruitment</i></span>
+              <span class="cv-book-intro-foot">LARAVEL · PHP · TAILWIND CSS</span>
+            </span>
+          </span>
           <span class="cv-book-spine" aria-hidden="true"></span>
           <span class="cv-book-front">
             <span class="cv-book-overline"><span>CNDRIH / SELECTED WORK</span><b>02</b></span>
@@ -61,7 +76,23 @@
       <button class="cv-book cv-book--grogreen" type="button" data-book-index="2" aria-label="Grogreen — author and developer CNdrih" aria-pressed="false">
         <span class="cv-book-object">
           <span class="cv-book-pages" aria-hidden="true"></span>
-          <span class="cv-book-inner-pages" aria-hidden="true"><i></i><i></i></span>
+          
+          <span class="cv-book-inner-pages cv-book-inner-pages--intro cv-book-inner-pages--grogreen" role="group" aria-label="Grogreen project introduction page">
+            <i aria-hidden="true"></i><i aria-hidden="true"></i>
+            <span class="cv-book-intro-page">
+              <span class="cv-book-intro-kicker">PROJECT 03 / INTRODUCTION</span>
+              <strong>Grogreen</strong>
+              <span class="cv-book-intro-summary">Grow local, grow together.</span>
+              <span class="cv-book-intro-copy">A multi-vendor agriculture marketplace concept helping local farmers and small businesses present products, manage orders, and reach more customers.</span>
+              
+    <span class="cv-book-intro-shots">
+      <img src="https://d112y698adiu2z.cloudfront.net/photos/production/software_photos/002/493/074/datas/original.PNG" alt="Grogreen marketplace homepage" loading="lazy" decoding="async">
+      <img src="https://d112y698adiu2z.cloudfront.net/photos/production/software_photos/002/493/075/datas/original.PNG" alt="Grogreen vendor orders screen" loading="lazy" decoding="async">
+      <img src="https://d112y698adiu2z.cloudfront.net/photos/production/software_photos/002/493/073/datas/original.PNG" alt="Grogreen vendor products screen" loading="lazy" decoding="async">
+    </span>
+              <span class="cv-book-intro-foot">LARAVEL · TAILWIND CSS · MARKETPLACE</span>
+            </span>
+          </span>
           <span class="cv-book-spine" aria-hidden="true"></span>
           <span class="cv-book-front">
             <span class="cv-book-overline"><span>CNDRIH / SELECTED WORK</span><b>03</b></span>
@@ -77,7 +108,23 @@
       <button class="cv-book cv-book--myguide" type="button" data-book-index="3" aria-label="MyGuide — author and developer CNdrih" aria-pressed="false">
         <span class="cv-book-object">
           <span class="cv-book-pages" aria-hidden="true"></span>
-          <span class="cv-book-inner-pages" aria-hidden="true"><i></i><i></i></span>
+          
+          <span class="cv-book-inner-pages cv-book-inner-pages--intro cv-book-inner-pages--myguide" role="group" aria-label="MyGuide project introduction page">
+            <i aria-hidden="true"></i><i aria-hidden="true"></i>
+            <span class="cv-book-intro-page">
+              <span class="cv-book-intro-kicker">PROJECT 04 / INTRODUCTION</span>
+              <strong>MyGuide</strong>
+              <span class="cv-book-intro-summary">Find your way through PNG.</span>
+              <span class="cv-book-intro-copy">A destination and tour guide for local explorers and visitors, bringing places, descriptions, travel information, and local discovery together.</span>
+              
+    <span class="cv-book-intro-shots">
+      <img src="https://raw.githubusercontent.com/casndrih/MyGuide/main/screenshot1.jpg" alt="MyGuide destination overview" loading="lazy" decoding="async">
+      <img src="https://raw.githubusercontent.com/casndrih/MyGuide/main/screenshot2.jpg" alt="MyGuide travel information" loading="lazy" decoding="async">
+      <img src="https://raw.githubusercontent.com/casndrih/MyGuide/main/screenshot3.jpg" alt="MyGuide place details" loading="lazy" decoding="async">
+    </span>
+              <span class="cv-book-intro-foot">ANDROID · DESTINATIONS · TRAVEL</span>
+            </span>
+          </span>
           <span class="cv-book-spine" aria-hidden="true"></span>
           <span class="cv-book-front">
             <span class="cv-book-overline"><span>CNDRIH / SELECTED WORK</span><b>04</b></span>
@@ -93,7 +140,25 @@
       <button class="cv-book cv-book--oreshnik" type="button" data-book-index="4" aria-label="Oreshnik — author and developer CNdrih" aria-pressed="false">
         <span class="cv-book-object">
           <span class="cv-book-pages" aria-hidden="true"></span>
-          <span class="cv-book-inner-pages" aria-hidden="true"><i></i><i></i></span>
+          
+          <span class="cv-book-inner-pages cv-book-inner-pages--intro cv-book-inner-pages--oreshnik" role="group" aria-label="Oreshnik project introduction page">
+            <i aria-hidden="true"></i><i aria-hidden="true"></i>
+            <span class="cv-book-intro-page">
+              <span class="cv-book-intro-kicker">PROJECT 05 / INTRODUCTION</span>
+              <strong>Oreshnik</strong>
+              <span class="cv-book-intro-summary">An AI workspace built to act.</span>
+              <span class="cv-book-intro-copy">An Android assistant workspace bringing AI conversations, project context, tools, and persistent memory together for practical agent workflows.</span>
+              
+    <span class="cv-book-intro-mock" aria-label="Oreshnik assistant interface preview">
+      <span class="cv-book-mock-top"><b>ORESHNIK</b><i>● ONLINE</i></span>
+      <span class="cv-book-mock-row"><i>✳</i><b>How can I help today?</b></span>
+      <span class="cv-book-mock-message">Review project files and plan the next steps.</span>
+      <span class="cv-book-mock-tool"><i>⌘</i><span><b>Tool execution</b><small>Workspace · Files · Memory</small></span><em>READY</em></span>
+      <span class="cv-book-mock-bottom"><i></i><i></i><i></i><i></i></span>
+    </span>
+              <span class="cv-book-intro-foot">ANDROID · AI · TOOLS · MEMORY</span>
+            </span>
+          </span>
           <span class="cv-book-spine" aria-hidden="true"></span>
           <span class="cv-book-front">
             <span class="cv-book-overline"><span>CNDRIH / SELECTED WORK</span><b>05</b></span>
