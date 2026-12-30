@@ -5819,21 +5819,6 @@ body.cv-site .cv-experience-section {
   }
 }
 
-
-/* Footer section: top-only shadow-md in light and dark themes. */
-body.cv-site > footer {
-  position: relative;
-  z-index: 1;
-  box-shadow: 0 -10px 16px -12px rgba(0, 0, 0, .18) !important;
-}
-
-@media (prefers-color-scheme: dark) {
-  body.cv-site > footer {
-    box-shadow: 0 -10px 16px -12px rgba(0, 0, 0, .52) !important;
-  }
-}
-
-
 /* Experience section chips: white labels in dark mode. */
 @media (prefers-color-scheme: dark) {
   body.cv-site .cv-experience-section .cv-job-tags > span,
@@ -5931,4 +5916,21 @@ body.cv-site button.cv-book .cv-book-spine {
 /* Keep the hero role line in the original system font, not Ubuntu. */
 body.cv-site .cv-hero-copy .cv-role {
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+
+
+/* Shadow-md along the bottom edge of the LET'S TALK section. */
+body.cv-site .cv-contact-section {
+  position: relative;
+  z-index: 1;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, .10),
+    0 2px 4px -2px rgba(0, 0, 0, .10) !important;
+}
+
+/* The footer sits below the CTA shadow without adding a top shadow of its own. */
+body.cv-site > footer {
+  position: relative;
+  z-index: 0;
+  box-shadow: none !important;
 }
