@@ -35,7 +35,7 @@
         <div class="cv-nav-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cv-nav-drawer-title">
             <div class="cv-nav-drawer-header">
                 <div>
-                    <span class="cv-nav-drawer-kicker">CNDRIH / MENU</span>
+                    <span class="cv-nav-drawer-kicker">CV MENU</span>
                     <h2 id="cv-nav-drawer-title">Navigation</h2>
                 </div>
                 <button id="cv-nav-drawer-close" type="button" class="cv-nav-drawer-close" aria-label="Close navigation drawer">
