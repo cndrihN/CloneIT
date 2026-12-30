@@ -22,7 +22,6 @@
             </button>
 
             <a class="inline-flex shrink-0 items-center gap-0 !text-white" href="#top" aria-label="Casper N’drih home">
-                </span>
                 <span class="text-[20px] font-medium tracking-tight">CN<span class="text-zinc-400">’drih</span></span>
             </a>
         </div>
