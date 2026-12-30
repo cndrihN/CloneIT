@@ -5383,21 +5383,22 @@ body.cv-site > footer a:focus-visible svg {
 }
 
 
-/* Dark-mode header floats transparently over the hero while preserving layout. */
+/* Dark-mode header: opaque charcoal surface above the hero. */
 @media (prefers-color-scheme: dark) {
   body.cv-site > header {
     position: absolute !important;
     inset: 0 0 auto 0 !important;
     z-index: 900 !important;
     width: 100% !important;
-    background: transparent !important;
-    background-color: transparent !important;
+    background: #1a1c20 !important;
+    background-color: #1a1c20 !important;
     border: 0 !important;
     box-shadow: none !important;
   }
 
   body.cv-site > header > div:first-child {
-    background: transparent !important;
+    background: #1a1c20 !important;
+    background-color: #1a1c20 !important;
   }
 
   @media (min-width: 1051px) {
