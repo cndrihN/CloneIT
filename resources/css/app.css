@@ -5846,6 +5846,6 @@ body.cv-site > footer {
 /* Dark mode only: charcoal hero canvas; retain the original green radial gradient. */
 @media (prefers-color-scheme: dark) {
   body.cv-site .cv-hero {
-    background: #292c2f !important;
+    background: #1a1c20 !important;
   }
 }
