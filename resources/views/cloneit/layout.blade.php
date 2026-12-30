@@ -24,8 +24,8 @@
                 <svg class="cv-menu-icon cv-menu-icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="none" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="#e3e3e3" stroke-width="2" stroke-linecap="round"/></svg>
             </button>
 
-            <a class="cv-header-brand inline-flex shrink-0 items-center gap-2" href="#top" aria-label="CN'drih CV home">
-                <span class="cv-header-brand-name text-[20px] font-medium tracking-tight">CN'drih</span>
+            <a class="cv-header-brand inline-flex shrink-0 items-center gap-2" href="#top" aria-label="CNdrih CV home">
+                <span class="cv-header-brand-name text-[20px] font-medium tracking-tight">CNdrih</span>
                 <span class="cv-header-brand-cv text-[20px] font-semibold tracking-tight">CV</span>
             </a>
         </div>
@@ -72,7 +72,7 @@
                             <span class="block h-6 w-[5px] rounded-full bg-white"></span>
                             <span class="block h-4 w-[5px] rounded-full bg-white"></span>
                         </span>
-                        <span class="text-[20px] font-medium tracking-tight">CN<span class="text-zinc-400">’drih</span></span>
+                        <span class="text-[20px] font-medium tracking-tight">CNdrih <span class="font-semibold">CV</span></span>
                     </a>
                     <p class="mt-5 max-w-xs text-sm leading-7 text-zinc-400">Full-stack development.<br>Infrastructure that works.</p>
                     <a class="mt-6 inline-flex items-center gap-2 !text-zinc-300 transition-colors hover:!text-white" href="#contact">
