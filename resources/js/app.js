@@ -57,7 +57,18 @@ document.addEventListener('DOMContentLoaded', () => {
       if (live) live.textContent = `${books[activeIndex].getAttribute('aria-label')}. Book ${activeIndex + 1} of ${books.length}.`;
     };
 
+    const flipBook = (book) => {
+      if (!book) return;
+      book.classList.remove('is-page-flipping');
+      window.setTimeout(() => book.classList.add('is-page-flipping'), 12);
+      window.setTimeout(() => book.classList.remove('is-page-flipping'), 390);
+    };
+
     const step = (direction) => {
+      // Swipe left = turn the current book forward, then bring the next cover
+      // into the foreground. The cover closes automatically after the flip.
+      const turningBook = books[activeIndex];
+      flipBook(turningBook);
       activeIndex = wrapIndex(activeIndex + direction);
       renderBooks();
     };
