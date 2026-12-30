@@ -5750,3 +5750,23 @@ body.cv-site .cv-account-note p {
   }
 }
 
+
+
+/* About Me biography readability — desktop and mobile. */
+body.cv-site .cv-about-grid .section-lede {
+  font-size: 16px !important;
+}
+
+body.cv-site .cv-about-more {
+  font-size: 14px !important;
+}
+
+@media (max-width: 760px) {
+  body.cv-site .cv-about-grid .section-lede {
+    font-size: 14px !important;
+  }
+
+  body.cv-site .cv-about-more {
+    font-size: 12px !important;
+  }
+}
