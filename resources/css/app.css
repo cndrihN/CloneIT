@@ -4652,3 +4652,18 @@ body.cv-site .cv-skills-section .cv-skill-group .cv-chips > span:hover {
     background: #35383c !important;
   }
 }
+
+
+/* Give the Web Development & Mobile Apps icon strong contrast in light mode. */
+@media (prefers-color-scheme: light) {
+  body.cv-site .cv-skills-section .cv-skill-icon--web-mobile {
+    color: #84cc16 !important;
+    background: #000000 !important;
+  }
+
+  body.cv-site .cv-skills-section .cv-skill-icon--web-mobile i {
+    color: #84cc16 !important;
+    -webkit-text-fill-color: #84cc16 !important;
+    opacity: 1 !important;
+  }
+}
