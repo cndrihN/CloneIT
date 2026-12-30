@@ -4530,6 +4530,7 @@ body.cv-site > header #cv-mobile-menu-button.cv-nav-trigger .cv-menu-icon {
 }
 
 body.cv-site > header #cv-mobile-menu-button.cv-nav-trigger .cv-menu-icon-bars {
+  width: 28px !important;
   opacity: 1 !important;
   transform: translate(-50%, -50%) rotate(0deg) scale(1) !important;
 }
