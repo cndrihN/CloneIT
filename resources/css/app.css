@@ -5223,3 +5223,40 @@ body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-heading {
     box-shadow: none !important;
   }
 }
+
+
+/* Decorative lime emblem behind the hero content. */
+body.cv-site .cv-hero {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden;
+}
+
+body.cv-site .cv-hero .cv-hero-watermark {
+  position: absolute !important;
+  z-index: -1 !important;
+  top: 46% !important;
+  right: 7% !important;
+  width: min(640px, 58vw) !important;
+  height: auto !important;
+  display: block !important;
+  opacity: .13 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  transform: translateY(-50%) !important;
+}
+
+body.cv-site .cv-hero .cv-hero-grid,
+body.cv-site .cv-hero .cv-book-scene {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 760px) {
+  body.cv-site .cv-hero .cv-hero-watermark {
+    top: 34% !important;
+    right: -18% !important;
+    width: min(500px, 112vw) !important;
+    opacity: .10 !important;
+  }
+}
