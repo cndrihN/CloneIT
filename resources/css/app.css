@@ -4530,7 +4530,7 @@ body.cv-site > header #cv-mobile-menu-button.cv-nav-trigger .cv-menu-icon {
 }
 
 body.cv-site > header #cv-mobile-menu-button.cv-nav-trigger .cv-menu-icon-bars {
-  width: 28px !important;
+  width: 24px !important;
   opacity: 1 !important;
   transform: translate(-50%, -50%) rotate(0deg) scale(1) !important;
 }
@@ -4538,10 +4538,6 @@ body.cv-site > header #cv-mobile-menu-button.cv-nav-trigger .cv-menu-icon-bars {
 body.cv-site > header #cv-mobile-menu-button.cv-nav-trigger .cv-menu-icon-close {
   opacity: 0 !important;
   transform: translate(-50%, -50%) rotate(-90deg) scale(.65) !important;
-}
-
-body.cv-site > header #cv-mobile-menu-button.cv-nav-trigger .cv-menu-icon-bars path {
-  fill: var(--cv-heading) !important;
 }
 
 body.cv-site > header #cv-mobile-menu-button.cv-nav-trigger .cv-menu-icon-close path {
