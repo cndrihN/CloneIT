@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Swipeable, keyboard-accessible 3D project book carousel.
+  // Interactive 3D project books. The ANERP book opens its intro page after a short pause.
   document.querySelectorAll('[data-cv-book-carousel]').forEach((scene) => {
     const stage = scene.querySelector('.cv-book-stage');
     const books = Array.from(scene.querySelectorAll('.cv-book'));
@@ -87,9 +87,47 @@ document.addEventListener('DOMContentLoaded', () => {
     let suppressNextClick = false;
     let pressedBookIndex = 0;
     let activeBook = books[0];
+    let introOpenTimer = null;
+    let navigationInProgress = false;
 
     const isMobile = () => window.matchMedia('(max-width: 760px)').matches;
+    const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const wrapIndex = (value) => (value + books.length) % books.length;
+    const pageCloseDuration = () => prefersReducedMotion() ? 0 : 430;
+
+    const clearIntroOpenTimer = () => {
+      if (introOpenTimer !== null) {
+        window.clearTimeout(introOpenTimer);
+        introOpenTimer = null;
+      }
+    };
+
+    const setPageOpen = (book, open) => {
+      if (!book) return;
+      book.classList.toggle('is-page-open', open);
+      book.setAttribute('aria-expanded', String(open));
+    };
+
+    const scheduleIntroOpen = () => {
+      clearIntroOpenTimer();
+      const firstBook = books[0];
+
+      if (
+        activeIndex !== 0 ||
+        navigationInProgress ||
+        firstBook.classList.contains('is-page-open')
+      ) return;
+
+      introOpenTimer = window.setTimeout(() => {
+        introOpenTimer = null;
+        if (activeIndex !== 0 || navigationInProgress) return;
+
+        setPageOpen(firstBook, true);
+        if (live) {
+          live.textContent = 'ANERP introduction page opened. Swipe or drag to close the book and continue.';
+        }
+      }, 1000);
+    };
 
     const renderBooks = () => {
       const spread = isMobile() ? 91 : 151;
@@ -118,34 +156,49 @@ document.addEventListener('DOMContentLoaded', () => {
 
       activeBook = books[activeIndex];
       if (count) count.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(books.length).padStart(2, '0')}`;
-      if (live) live.textContent = `${books[activeIndex].getAttribute('aria-label')}. Book ${activeIndex + 1} of ${books.length}.`;
+      if (live) {
+        live.textContent = `${books[activeIndex].getAttribute('aria-label')}. Book ${activeIndex + 1} of ${books.length}.`;
+      }
+
+      if (activeIndex === 0) scheduleIntroOpen();
+      else clearIntroOpenTimer();
     };
 
-    const flipBook = (book) => {
-      if (!book) return;
-      book.classList.remove('is-page-flipping');
-      window.setTimeout(() => book.classList.add('is-page-flipping'), 12);
-      window.setTimeout(() => book.classList.remove('is-page-flipping'), 390);
+    const navigateToIndex = (requestedIndex) => {
+      const nextIndex = wrapIndex(requestedIndex);
+      if (navigationInProgress || nextIndex === activeIndex) return;
+
+      clearIntroOpenTimer();
+      navigationInProgress = true;
+
+      const currentBook = books[activeIndex];
+      const mustClosePage = currentBook.classList.contains('is-page-open');
+
+      const finishNavigation = () => {
+        activeIndex = nextIndex;
+        navigationInProgress = false;
+        renderBooks();
+      };
+
+      if (mustClosePage) {
+        // Let the front cover close fully before moving the book carousel.
+        setPageOpen(currentBook, false);
+        if (live) live.textContent = 'Closing the ANERP book before turning to the next project.';
+        window.setTimeout(finishNavigation, pageCloseDuration());
+      } else {
+        finishNavigation();
+      }
     };
 
-    const step = (direction) => {
-      // Swipe left = turn the current book forward, then bring the next cover
-      // into the foreground. The cover closes automatically after the flip.
-      const turningBook = books[activeIndex];
-      flipBook(turningBook);
-      activeIndex = wrapIndex(activeIndex + direction);
-      renderBooks();
-    };
+    const step = (direction) => navigateToIndex(activeIndex + direction);
 
     stage.addEventListener('pointerdown', (event) => {
+      if (navigationInProgress) return;
       const book = event.target.closest('.cv-book');
       if (!book || event.button !== 0) return;
 
       pressedBookIndex = books.indexOf(book);
       if (pressedBookIndex < 0) return;
-
-      activeIndex = pressedBookIndex;
-      renderBooks();
 
       pointerStartX = event.clientX;
       pointerDeltaX = 0;
@@ -167,7 +220,8 @@ document.addEventListener('DOMContentLoaded', () => {
       pointerDeltaX = event.clientX - pointerStartX;
       if (Math.abs(pointerDeltaX) > 5) dragged = true;
 
-      if (dragged) {
+      // When the ANERP cover is open, keep the book steady while the page closes.
+      if (dragged && !activeBook?.classList.contains('is-page-open')) {
         const yaw = Math.max(-54, Math.min(54, pointerDeltaX * .65));
         activeBook.style.setProperty('--book-drag-yaw', `${yaw}deg`);
       }
@@ -183,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
         suppressNextClick = true;
         step(pointerDeltaX < 0 ? 1 : -1);
       } else {
-        activeBook.style.removeProperty('--book-drag-yaw');
+        activeBook?.style.removeProperty('--book-drag-yaw');
       }
 
       try {
@@ -211,10 +265,7 @@ document.addEventListener('DOMContentLoaded', () => {
           event.preventDefault();
           return;
         }
-        if (index !== activeIndex) {
-          activeIndex = index;
-          renderBooks();
-        }
+        navigateToIndex(index);
       });
     });
 
@@ -227,12 +278,10 @@ document.addEventListener('DOMContentLoaded', () => {
         step(-1);
       } else if (event.key === 'Home') {
         event.preventDefault();
-        activeIndex = 0;
-        renderBooks();
+        navigateToIndex(0);
       } else if (event.key === 'End') {
         event.preventDefault();
-        activeIndex = books.length - 1;
-        renderBooks();
+        navigateToIndex(books.length - 1);
       }
     });
 
