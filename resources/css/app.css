@@ -5630,3 +5630,77 @@ body.cv-site .cv-book--bira .cv-book-brand img {
     -webkit-text-fill-color: #111214 !important;
   }
 }
+
+
+/* CNAI: native project identity and matching 3D book design. */
+body.cv-site .cv-project-logo--cnai,
+body.cv-site .cv-book--cnai .cv-book-brand {
+  background: #10c99a !important;
+}
+
+body.cv-site .cv-project-logo--cnai img,
+body.cv-site .cv-book--cnai .cv-book-brand img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  padding: 0 !important;
+}
+
+body.cv-site .cv-book--cnai {
+  --book-cover: #087d68;
+  --book-light: #13c99a;
+  --book-deep: #073c37;
+  --book-accent: #baf6dd;
+  --book-ink: #f6fffb;
+  --book-muted: #d5f8e9;
+}
+
+body.cv-site .cv-book-intro-title--cnai > img {
+  flex-basis: 25px !important;
+  width: 25px !important;
+  height: 25px !important;
+  border-radius: 6px !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+body.cv-site .cv-project-preview--cnai {
+  background: #eef8f4 !important;
+}
+
+body.cv-site .cv-cnai-shots {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: center !important;
+  gap: 9px !important;
+  flex: 1 1 auto !important;
+  min-height: 190px !important;
+  padding: 12px 13px !important;
+  background: #eef8f4 !important;
+}
+
+body.cv-site .cv-cnai-shots img {
+  display: block !important;
+  width: 100% !important;
+  height: 190px !important;
+  min-width: 0 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  border: 1px solid #d9e9e2 !important;
+  border-radius: 7px !important;
+  background: #ffffff !important;
+}
+
+@media (max-width: 760px) {
+  body.cv-site .cv-cnai-shots {
+    gap: 6px !important;
+    padding: 10px 8px !important;
+    min-height: 168px !important;
+  }
+
+  body.cv-site .cv-cnai-shots img {
+    height: 168px !important;
+    border-radius: 5px !important;
+  }
+}
