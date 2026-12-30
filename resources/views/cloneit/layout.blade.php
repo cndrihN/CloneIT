@@ -100,10 +100,10 @@
 
                 <div class="col-span-2 flex flex-col items-start gap-4 lg:col-span-1">
                     <h2 class="mb-1 text-xs font-medium tracking-wide text-white">CONNECT</h2>
-                    <a class="inline-flex items-center gap-2 !text-zinc-400 transition-colors hover:!text-white" href="https://wa.me/81939152" target="_blank" rel="noopener"><i class="ri-whatsapp-line" aria-hidden="true"></i>WhatsApp</a>
-                    <a class="inline-flex items-center gap-2 !text-zinc-400 transition-colors hover:!text-white" href="https://www.linkedin.com/in/c-ndrih" target="_blank" rel="noopener"><i class="ri-linkedin-box-line" aria-hidden="true"></i>LinkedIn</a>
-                    <a class="inline-flex items-center gap-2 !text-zinc-400 transition-colors hover:!text-white" href="https://github.com/casndrih" target="_blank" rel="noopener"><i class="ri-github-line" aria-hidden="true"></i>GitHub</a>
-                    <a class="inline-flex items-center gap-2 !text-zinc-400 transition-colors hover:!text-white" href="https://x.com/cndrih5" target="_blank" rel="noopener"><i class="ri-twitter-x-line" aria-hidden="true"></i>X</a>
+                    <a class="cv-footer-social-link inline-flex items-center gap-2 transition-colors" href="https://wa.me/81939152" target="_blank" rel="noopener"><i class="ri-whatsapp-line" aria-hidden="true"></i>WhatsApp</a>
+                    <a class="cv-footer-social-link inline-flex items-center gap-2 transition-colors" href="https://www.linkedin.com/in/c-ndrih" target="_blank" rel="noopener"><i class="ri-linkedin-box-line" aria-hidden="true"></i>LinkedIn</a>
+                    <a class="cv-footer-social-link inline-flex items-center gap-2 transition-colors" href="https://github.com/casndrih" target="_blank" rel="noopener"><i class="ri-github-line" aria-hidden="true"></i>GitHub</a>
+                    <a class="cv-footer-social-link inline-flex items-center gap-2 transition-colors" href="https://x.com/cndrih5" target="_blank" rel="noopener"><i class="ri-twitter-x-line" aria-hidden="true"></i>X</a>
                     <a class="inline-flex items-center gap-2 !text-zinc-400 transition-colors hover:!text-white" href="https://casper-cv.vercel.app/view-cv" target="_blank" rel="noopener"><i class="ri-download-line" aria-hidden="true"></i>Download CV</a>
                 </div>
             </div>
