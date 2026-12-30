@@ -5704,3 +5704,25 @@ body.cv-site .cv-cnai-shots img {
     border-radius: 5px !important;
   }
 }
+
+
+/* Staggered 3D book arrival; the established float and carousel controls resume afterwards. */
+body.cv-site .cv-book-scene.is-book-intro-pending .cv-book {
+  visibility: hidden !important;
+}
+
+body.cv-site .cv-book-scene.is-book-intro-pending .cv-book-object,
+body.cv-site .cv-book-scene.is-book-intro-running .cv-book-object {
+  animation-play-state: paused !important;
+}
+
+body.cv-site .cv-book-scene.is-book-intro-running .cv-book {
+  pointer-events: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.cv-site .cv-book-scene.is-book-intro-pending .cv-book {
+    visibility: visible !important;
+  }
+}
