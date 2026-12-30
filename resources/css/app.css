@@ -3007,3 +3007,175 @@ body.cv-site .cv-book--myguide .cv-book-brand {
   background: #ffe7f0;
   box-shadow: 0 7px 18px rgba(93, 26, 57, .18);
 }
+
+
+/* Continuous left-moving technology logo carousel. */
+body.cv-site .cv-tech-strip {
+  padding: 23px 0 25px !important;
+  overflow: hidden;
+}
+
+body.cv-site .cv-tech-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 17px;
+}
+
+body.cv-site .cv-tech-heading .cv-strip-label {
+  color: var(--cv-subtle, #738176) !important;
+  font-size: 10px !important;
+  font-weight: 650;
+  letter-spacing: 1.7px;
+}
+
+body.cv-site .cv-tech-hint {
+  color: var(--cv-subtle, #738176);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+body.cv-site .cv-tech-marquee {
+  width: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+
+body.cv-site .cv-tech-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 0;
+  animation: cv-tech-move-left 52s linear infinite;
+  will-change: transform;
+}
+
+body.cv-site .cv-tech-marquee:hover .cv-tech-track,
+body.cv-site .cv-tech-marquee:focus-within .cv-tech-track {
+  animation-play-state: paused;
+}
+
+body.cv-site .cv-tech-set {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 13px;
+  padding-right: 13px;
+}
+
+body.cv-site .cv-tech-item {
+  display: inline-flex;
+  flex: 0 0 auto;
+  min-width: 142px;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 15px 9px 9px;
+  border: 0 !important;
+  border-radius: 999px;
+  background: var(--cv-surface, #fff);
+  color: var(--cv-text, #334238);
+  box-shadow: 0 4px 16px rgba(28, 44, 32, .045);
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -.1px;
+}
+
+body.cv-site .cv-tech-logo {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  flex: 0 0 35px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--cv-surface-soft, #e9efe8);
+}
+
+body.cv-site .cv-tech-logo img {
+  display: block;
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+}
+
+@keyframes cv-tech-move-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-color-scheme: dark) {
+  body.cv-site .cv-tech-item {
+    color: #e5e7e9;
+    background: #242629;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .22);
+  }
+
+  body.cv-site .cv-tech-logo {
+    background: #35383c;
+  }
+
+  body.cv-site .cv-tech-heading .cv-strip-label,
+  body.cv-site .cv-tech-hint {
+    color: #a0a6ac !important;
+  }
+}
+
+@media (max-width: 760px) {
+  body.cv-site .cv-tech-strip {
+    padding: 18px 0 20px !important;
+  }
+
+  body.cv-site .cv-tech-heading {
+    margin-bottom: 13px;
+  }
+
+  body.cv-site .cv-tech-hint {
+    font-size: 7px;
+    letter-spacing: .7px;
+  }
+
+  body.cv-site .cv-tech-set {
+    gap: 9px;
+    padding-right: 9px;
+  }
+
+  body.cv-site .cv-tech-item {
+    min-width: 128px;
+    gap: 8px;
+    padding: 7px 12px 7px 7px;
+    font-size: 11px;
+  }
+
+  body.cv-site .cv-tech-logo {
+    width: 31px;
+    height: 31px;
+    flex-basis: 31px;
+  }
+
+  body.cv-site .cv-tech-logo img {
+    width: 21px;
+    height: 21px;
+  }
+
+  body.cv-site .cv-tech-track {
+    animation-duration: 46s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.cv-site .cv-tech-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  body.cv-site .cv-tech-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
