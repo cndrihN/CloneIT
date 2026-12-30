@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#f5f7f3">
     <title>{{ $pageTitle ?? 'Casper N’drih | CV & Portfolio' }}</title>
     <meta name="description" content="{{ $pageDescription ?? 'Casper N’drih — Full-stack developer and IT infrastructure professional in Papua New Guinea.' }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/cloneit-mark.svg') }}">
@@ -14,17 +14,7 @@
     @vite(['resources/css/app.css','resources/js/app.js'])
 </head>
 <body class="cloneit cv-site">
-    <div class="bg-black font-sans text-white">
-        <div class="mx-auto flex min-h-9 w-full max-w-[1180px] items-center gap-2 px-5 text-[11px] sm:px-8">
-            <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-400" aria-hidden="true"></span>
-            <span class="min-w-0 truncate text-zinc-300">Casper N’drih <span class="px-1 text-zinc-600">·</span> Full-Stack Developer &amp; IT Infrastructure</span>
-            <a href="#contact" class="ml-auto hidden shrink-0 items-center gap-1 !text-zinc-200 transition-colors hover:!text-white sm:inline-flex">
-                Available for opportunities <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
-            </a>
-        </div>
-    </div>
-
-    <header class="bg-black font-sans text-white">
+    <header class="bg-white font-sans text-zinc-900">
         <div class="mx-auto flex h-[76px] w-full max-w-[1180px] items-center justify-between gap-5 px-5 sm:px-8">
             <a class="inline-flex shrink-0 items-center gap-3 !text-white" href="#top" aria-label="Casper N’drih home">
                 <span class="flex h-6 w-6 items-end gap-[3px]" aria-hidden="true">
@@ -53,7 +43,7 @@
             </button>
         </div>
 
-        <nav id="cv-mobile-nav" class="hidden bg-black px-5 pb-6 pt-2 lg:hidden" aria-label="Mobile CV sections">
+        <nav id="cv-mobile-nav" class="hidden bg-white px-5 pb-6 pt-2 lg:hidden" aria-label="Mobile CV sections">
             <div class="mx-auto flex w-full max-w-[1180px] flex-col gap-1 sm:px-3">
                 <a class="py-2.5 !text-zinc-200" href="#top" onclick="document.getElementById('cv-mobile-nav').classList.add('hidden');document.getElementById('cv-mobile-menu-button').setAttribute('aria-expanded','false')">Home</a>
                 <a class="py-2.5 !text-zinc-200" href="#about" onclick="document.getElementById('cv-mobile-nav').classList.add('hidden');document.getElementById('cv-mobile-menu-button').setAttribute('aria-expanded','false')">About</a>
@@ -71,7 +61,7 @@
 
     <main>@yield('content')</main>
 
-    <footer class="bg-black font-sans text-white">
+    <footer class="bg-[#edf1eb] font-sans text-zinc-900">
         <div class="mx-auto w-full max-w-[1180px] px-5 pb-7 pt-14 sm:px-8 sm:pt-16 lg:pt-20">
             <div class="grid grid-cols-2 gap-x-8 gap-y-11 md:grid-cols-2 lg:grid-cols-[1.45fr_0.8fr_1.15fr_0.9fr] lg:gap-x-12">
                 <div class="col-span-2 flex flex-col items-start lg:col-span-1">
