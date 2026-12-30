@@ -3773,3 +3773,32 @@ body.cv-site :is(a, button, [tabindex]):focus-visible {
     margin-top: 12px;
   }
 }
+
+
+/* Standardize green text accents to Tailwind lime-500. */
+body.cv-site :is(
+  .cv-hero-copy h1 em,
+  .cv-hero-copy h1 em span,
+  .cv-hero-copy .eyebrow,
+  .cv-hero-copy .eyebrow span,
+  .cv-hero-copy .cv-role,
+  .cv-hero-copy .cv-role i,
+  .cv-about-grid h2 em,
+  .cv-section-top h2 em,
+  .cv-education-grid h2 em,
+  .cv-skills-section .section-heading h2 em,
+  .cv-job-type,
+  .cv-job-tags span,
+  .cv-chips span,
+  .android-app-facts span,
+  .cv-project-meta span + span,
+  .cv-project-links a,
+  .cv-account-note > span,
+  .cv-education-note > span,
+  .cv-book-caption b,
+  .cv-book-count,
+  .cv-skill-strip .cv-strip-label,
+  .cv-skill-strip .cv-skill-marquee span
+) {
+  color: #84cc16 !important;
+}
