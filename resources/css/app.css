@@ -5372,3 +5372,12 @@ body.cv-site > footer a:focus-visible svg {
   fill: currentColor !important;
   stroke: currentColor !important;
 }
+
+
+/* Dark-mode navigation drawer uses a true black panel. */
+@media (prefers-color-scheme: dark) {
+  body.cv-site #cv-mobile-nav .cv-nav-drawer-panel {
+    background: #000000 !important;
+    background-color: #000000 !important;
+  }
+}
