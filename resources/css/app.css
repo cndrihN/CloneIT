@@ -5631,9 +5631,9 @@ body.cv-site > header > div:first-child .cv-toolbar-tabs > a {
   align-items: center !important;
   justify-content: center !important;
   min-height: 36px !important;
-  padding: 8px 12px !important;
+  padding: 0 2px !important;
   border: 0 !important;
-  border-radius: 9999px !important;
+  border-radius: 0 !important;
   color: var(--cv-muted) !important;
   background: transparent !important;
   box-shadow: none !important;
@@ -5641,18 +5641,20 @@ body.cv-site > header > div:first-child .cv-toolbar-tabs > a {
   font-weight: 500 !important;
   line-height: 1 !important;
   text-decoration: none !important;
-  transition: color .18s ease, background-color .18s ease !important;
+  transition: color .18s ease !important;
 }
 
-body.cv-site > header > div:first-child .cv-toolbar-tabs > a:hover,
+
+body.cv-site > header > div:first-child .cv-toolbar-tabs > a:hover {
+  color: var(--cv-heading) !important;
+  background: transparent !important;
+}
+
 body.cv-site > header > div:first-child .cv-toolbar-tabs > a:focus-visible {
   color: var(--cv-heading) !important;
-  background: var(--cv-surface-soft) !important;
-}
-
-body.cv-site > header > div:first-child .cv-toolbar-tabs > a:focus-visible {
   outline: 2px solid var(--cv-accent) !important;
-  outline-offset: 2px !important;
+  outline-offset: 4px !important;
+  background: transparent !important;
 }
 
 @media (max-width: 760px) {
@@ -5667,14 +5669,4 @@ body.cv-site > header > div:first-child .cv-toolbar-tabs > a:focus-visible {
     padding: 8px 9px !important;
     font-size: 12px !important;
   }
-}
-
-
-/* The selected CV toolbar tab uses Tailwind lime-500 in both color schemes. */
-body.cv-site > header > div:first-child .cv-toolbar-tabs > a[aria-current="location"],
-body.cv-site > header > div:first-child .cv-toolbar-tabs > a[aria-current="location"]:hover,
-body.cv-site > header > div:first-child .cv-toolbar-tabs > a[aria-current="location"]:focus-visible {
-  background: #84cc16 !important;
-  color: #111827 !important;
-  font-weight: 600 !important;
 }
