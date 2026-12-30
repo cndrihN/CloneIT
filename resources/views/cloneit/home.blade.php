@@ -12,10 +12,24 @@
   </div>
   <div class="cv-book-scene" data-cv-book-carousel>
     <div class="cv-book-stage" role="region" aria-label="Project book collection. Swipe or drag left and right to rotate the books. Use arrow keys when focused." tabindex="0">
-      <button class="cv-book cv-book--anerp" type="button" data-book-index="0" aria-label="ANERP — author and developer CNdrih" aria-pressed="true">
+      <button class="cv-book cv-book--anerp" type="button" data-book-index="0" aria-label="ANERP project book — author and developer CNdrih" aria-pressed="true" aria-expanded="false">
         <span class="cv-book-object">
           <span class="cv-book-pages" aria-hidden="true"></span>
-          <span class="cv-book-inner-pages" aria-hidden="true"><i></i><i></i></span>
+          <span class="cv-book-inner-pages cv-book-inner-pages--anerp" role="group" aria-label="ANERP project introduction page">
+            <i aria-hidden="true"></i><i aria-hidden="true"></i>
+            <span class="cv-book-intro-page">
+              <span class="cv-book-intro-kicker">PROJECT 01 / INTRODUCTION</span>
+              <strong>ANERP</strong>
+              <span class="cv-book-intro-summary">Enterprise tools, brought together.</span>
+              <span class="cv-book-intro-copy">A multi-company platform for Papua New Guinea businesses, connecting finance, inventory, procurement, and people operations in one workspace.</span>
+              <span class="cv-book-intro-shots">
+                <img src="https://raw.githubusercontent.com/cndrihX/ANERP-WEB/main/public/platform-previews/finance-light.svg" alt="ANERP finance dashboard preview" loading="lazy" decoding="async">
+                <img src="https://raw.githubusercontent.com/cndrihX/ANERP-WEB/main/public/platform-previews/inventory-light.svg" alt="ANERP inventory dashboard preview" loading="lazy" decoding="async">
+                <img src="https://raw.githubusercontent.com/cndrihX/ANERP-WEB/main/public/platform-previews/people-light.svg" alt="ANERP people workspace preview" loading="lazy" decoding="async">
+              </span>
+              <span class="cv-book-intro-foot">LARAVEL · POSTGRESQL · REDIS</span>
+            </span>
+          </span>
           <span class="cv-book-spine" aria-hidden="true"></span>
           <span class="cv-book-front">
             <span class="cv-book-overline"><span>CNDRIH / SELECTED WORK</span><b>01</b></span>
