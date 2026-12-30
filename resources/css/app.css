@@ -5237,7 +5237,7 @@ body.cv-site .cv-hero .cv-hero-watermark {
   z-index: -1 !important;
   top: 46% !important;
   right: 7% !important;
-  width: min(520px, 48vw) !important;
+  width: min(480px, 44vw) !important;
   height: auto !important;
   display: block !important;
   opacity: .12 !important;
@@ -5295,7 +5295,7 @@ body.cv-site .cv-hero .cv-hero-watermark {
     z-index: 0 !important;
     top: 34% !important;
     right: -18% !important;
-    width: min(400px, 92vw) !important;
+    width: min(370px, 86vw) !important;
     opacity: .10 !important;
   }
 
