@@ -4581,3 +4581,46 @@ body.cv-site > header #cv-mobile-menu-button.cv-nav-trigger.is-open .cv-menu-ico
     stroke: #ffffff !important;
   }
 }
+
+
+/* Header wordmark: transparent in every state, theme-aware name and lime CV. */
+body.cv-site > header > div > a.cv-header-brand,
+body.cv-site > header > div > a.cv-header-brand:hover,
+body.cv-site > header > div > a.cv-header-brand:focus,
+body.cv-site > header > div > a.cv-header-brand:focus-visible,
+body.cv-site > header > div > a.cv-header-brand:active {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+body.cv-site > header > div > a.cv-header-brand .cv-header-brand-name,
+body.cv-site > header > div > a.cv-header-brand:hover .cv-header-brand-name,
+body.cv-site > header > div > a.cv-header-brand:focus-visible .cv-header-brand-name {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+body.cv-site > header > div > a.cv-header-brand .cv-header-brand-cv,
+body.cv-site > header > div > a.cv-header-brand:hover .cv-header-brand-cv,
+body.cv-site > header > div > a.cv-header-brand:focus-visible .cv-header-brand-cv {
+  color: #84cc16 !important;
+  -webkit-text-fill-color: #84cc16 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  body.cv-site > header > div > a.cv-header-brand .cv-header-brand-name,
+  body.cv-site > header > div > a.cv-header-brand:hover .cv-header-brand-name,
+  body.cv-site > header > div > a.cv-header-brand:focus-visible .cv-header-brand-name {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+}
