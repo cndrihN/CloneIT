@@ -3808,3 +3808,38 @@ body.cv-site :is(
 body.cv-site > header > div > a[aria-label="Casper N’drih home"] > span:last-child span {
   color: #84cc16 !important;
 }
+
+
+/* Final card cleanup: flat surfaces and charcoal light-mode chips. */
+body.cv-site :is(
+  .cv-about-note,
+  .cv-skill-group,
+  .cv-project-card,
+  .cv-project-body,
+  .cv-android-card,
+  .cv-account-note,
+  .cv-education-note,
+  .cv-tech-item
+) {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+body.cv-site .cv-about-note {
+  border-left: 0 !important;
+}
+
+@media (prefers-color-scheme: light) {
+  body.cv-site :is(
+    .cv-chips span,
+    .cv-job-tags span,
+    .cv-job-type,
+    .android-app-facts span
+  ) {
+    color: #84cc16 !important;
+    background: #35383c !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}
