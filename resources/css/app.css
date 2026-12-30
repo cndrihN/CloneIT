@@ -5704,3 +5704,48 @@ body.cv-site .cv-cnai-shots img {
     border-radius: 5px !important;
   }
 }
+
+
+/* Decorative Lottie background for the portfolio hero. */
+body.cv-site .cv-hero .cv-hero-lottie {
+  position: absolute !important;
+  z-index: 0 !important;
+  top: 48% !important;
+  right: 0 !important;
+  width: min(68vw, 790px) !important;
+  aspect-ratio: 1 / 1;
+  height: auto !important;
+  transform: translateY(-50%) !important;
+  overflow: hidden !important;
+  opacity: .42;
+  pointer-events: none !important;
+  user-select: none !important;
+  contain: layout paint;
+}
+
+body.cv-site .cv-hero .cv-hero-lottie svg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@media (prefers-color-scheme: light) {
+  body.cv-site .cv-hero .cv-hero-lottie { opacity: .29; }
+}
+
+@media (prefers-color-scheme: dark) {
+  body.cv-site .cv-hero .cv-hero-lottie { opacity: .46; }
+}
+
+@media (max-width: 760px) {
+  body.cv-site .cv-hero .cv-hero-lottie {
+    top: 44% !important;
+    right: -17% !important;
+    width: min(112vw, 590px) !important;
+    opacity: .27;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.cv-site .cv-hero .cv-hero-lottie { visibility: hidden !important; }
+}
