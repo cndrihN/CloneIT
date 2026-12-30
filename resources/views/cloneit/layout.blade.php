@@ -17,7 +17,8 @@
     <header class="bg-white font-sans text-zinc-900">
         <div class="mx-auto flex h-[56px] w-full max-w-[1180px] items-center justify-start gap-4 px-5 sm:px-8">
             <button id="cv-mobile-menu-button" type="button" class="cv-nav-trigger" aria-label="Open navigation drawer" aria-controls="cv-mobile-nav" aria-expanded="false">
-                <i class="ri-menu-line" aria-hidden="true"></i>
+                <svg class="cv-menu-icon cv-menu-icon-bars" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3" aria-hidden="true"><path d="M3,18V16H21v2H3Zm0-5V11H21v2H3ZM3,8V6H21V8H3Z"/></svg>
+                <svg class="cv-menu-icon cv-menu-icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="none" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="#e3e3e3" stroke-width="2" stroke-linecap="round"/></svg>
             </button>
 
             <a class="inline-flex shrink-0 items-center gap-3 !text-white" href="#top" aria-label="Casper N’drih home">
