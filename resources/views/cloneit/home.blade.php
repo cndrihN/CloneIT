@@ -1,6 +1,37 @@
 @extends('cloneit.layout')
 @section('content')
 <section class="cv-hero" id="top">
+  <div class="cv-document-scene" aria-hidden="true">
+    <div class="cv-doc cv-doc-back">
+      <div class="cv-doc-toolbar"><span>PROJECT / 02</span><b>PDF</b></div>
+      <span class="cv-doc-kicker">SYSTEMS &amp; SOFTWARE</span>
+      <div class="cv-doc-back-title">Ideas into<br>working tools.</div>
+      <div class="cv-doc-rule"></div>
+      <div class="cv-doc-lines"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="cv-doc-footer"><span>PROJECT NOTES</span><b>02 / 04</b></div>
+    </div>
+
+    <div class="cv-doc cv-doc-primary">
+      <div class="cv-doc-toolbar"><span>PROFILE / 2026</span><b>PDF</b></div>
+      <div class="cv-doc-identity">
+        <span class="cv-doc-monogram">CN</span>
+        <span><b>CASPER N’DRIH</b><small>PAPUA NEW GUINEA</small></span>
+      </div>
+      <span class="cv-doc-kicker">DEVELOPER &amp; IT INFRASTRUCTURE</span>
+      <div class="cv-doc-main-title">Building things<br>that work.</div>
+      <p class="cv-doc-summary">Practical software, dependable systems, and thoughtful solutions.</p>
+      <div class="cv-doc-rule"></div>
+      <div class="cv-doc-focus"><span>WEB</span><span>MOBILE</span><span>NETWORKS</span></div>
+      <div class="cv-doc-lines"><i></i><i></i><i></i></div>
+      <div class="cv-doc-footer"><span>CURRICULUM VITAE</span><b>01 / 04</b></div>
+    </div>
+
+    <div class="cv-doc cv-doc-note">
+      <div class="cv-doc-note-mark"><i></i><i></i><i></i></div>
+      <div><span class="cv-doc-kicker">IN THE WORKS</span><b>Design. Build.<br>Improve.</b></div>
+      <span class="cv-doc-note-index">03</span>
+    </div>
+  </div>
   <div class="container cv-hero-grid">
     <div class="cv-hero-copy">
       <div class="eyebrow"><span class="eyebrow-line"></span>IT INFRASTRUCTURE & SOFTWARE DEVELOPMENT</div>
