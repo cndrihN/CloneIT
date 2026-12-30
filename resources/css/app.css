@@ -5903,3 +5903,15 @@ body.cv-site .cv-experience-section .cv-job-main,
 body.cv-site .cv-experience-section .cv-job-main * {
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
 }
+
+
+/* Ensure the footer and interactive project books use Ubuntu too.
+   Books are button elements for accessibility, but they are not UI button labels. */
+body.cv-site > footer {
+  font-family: "Ubuntu", sans-serif !important;
+}
+
+body.cv-site .cv-book,
+body.cv-site .cv-book * {
+  font-family: "Ubuntu", sans-serif !important;
+}
