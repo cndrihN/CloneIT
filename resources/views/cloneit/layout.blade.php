@@ -21,11 +21,7 @@
                 <svg class="cv-menu-icon cv-menu-icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="none" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" stroke="#e3e3e3" stroke-width="2" stroke-linecap="round"/></svg>
             </button>
 
-            <a class="inline-flex shrink-0 items-center gap-3 !text-white" href="#top" aria-label="Casper N’drih home">
-                <span class="flex h-6 w-6 items-end gap-[3px]" aria-hidden="true">
-                    <span class="block h-3 w-[5px] rounded-full bg-white"></span>
-                    <span class="block h-6 w-[5px] rounded-full bg-white"></span>
-                    <span class="block h-4 w-[5px] rounded-full bg-white"></span>
+            <a class="inline-flex shrink-0 items-center gap-0 !text-white" href="#top" aria-label="Casper N’drih home">
                 </span>
                 <span class="text-[20px] font-medium tracking-tight">CN<span class="text-zinc-400">’drih</span></span>
             </a>
