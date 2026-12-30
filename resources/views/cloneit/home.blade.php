@@ -141,7 +141,7 @@
           <div class="cv-browser-bar"><span class="cv-browser-dots"><i></i><i></i><i></i></span><span>biraconsultants.com</span><a href="https://www.biraconsultants.com" target="_blank" rel="noopener" aria-label="Open Bira Consultants website">↗</a></div>
           <div class="cv-preview-screen cv-preview-screen--bira">
             <iframe title="Bira Consultants live website preview" src="https://www.biraconsultants.com/" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-forms allow-same-origin allow-popups"></iframe>
-            <div class="cv-bira-preview-fallback" aria-hidden="true"><span>B</span><small>TALENT MEETS OPPORTUNITY</small></div>
+            <div class="cv-bira-preview-fallback" aria-hidden="true"><img src="https://raw.githubusercontent.com/casndrih/BiraConsultant/main/public/images/cover.svg" alt="" loading="lazy"><small>TALENT MEETS OPPORTUNITY</small></div>
           </div>
         </div>
         <div class="cv-project-body">
