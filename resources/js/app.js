@@ -5,4 +5,163 @@ document.addEventListener('DOMContentLoaded', () => {
     const open = document.body.classList.contains('menu-open');
     menu.setAttribute('aria-expanded', String(open));
   });
+
+  // Swipeable, keyboard-accessible 3D project book carousel.
+  document.querySelectorAll('[data-cv-book-carousel]').forEach((scene) => {
+    const stage = scene.querySelector('.cv-book-stage');
+    const books = Array.from(scene.querySelectorAll('.cv-book'));
+    const count = scene.querySelector('[data-book-count]');
+    const live = scene.querySelector('[data-book-live]');
+
+    if (!stage || books.length < 2) return;
+
+    let activeIndex = 0;
+    let pointerStartX = 0;
+    let pointerDeltaX = 0;
+    let pointerActive = false;
+    let dragged = false;
+    let suppressNextClick = false;
+    let pressedBookIndex = 0;
+    let activeBook = books[0];
+
+    const isMobile = () => window.matchMedia('(max-width: 760px)').matches;
+    const wrapIndex = (value) => (value + books.length) % books.length;
+
+    const renderBooks = () => {
+      const spread = isMobile() ? 91 : 151;
+
+      books.forEach((book, index) => {
+        let offset = (index - activeIndex + books.length) % books.length;
+        if (offset > Math.floor(books.length / 2)) offset -= books.length;
+
+        const distance = Math.abs(offset);
+        const scale = distance === 0 ? 1 : distance === 1 ? (isMobile() ? .83 : .86) : .70;
+        const depth = distance === 0 ? 72 : distance === 1 ? -12 : -112;
+        const opacity = distance === 0 ? 1 : distance === 1 ? .88 : .58;
+
+        book.style.setProperty('--book-x', `${offset * spread}px`);
+        book.style.setProperty('--book-z', `${depth}px`);
+        book.style.setProperty('--book-yaw', `${-offset * 34}deg`);
+        book.style.setProperty('--book-roll', `${offset * 3.5}deg`);
+        book.style.setProperty('--book-scale', String(scale));
+        book.style.setProperty('--book-opacity', String(opacity));
+        book.style.setProperty('--book-layer', String(10 - distance));
+        book.style.setProperty('--float-delay', `${index * -0.9}s`);
+        book.setAttribute('aria-pressed', String(distance === 0));
+        book.classList.toggle('is-active', distance === 0);
+        book.style.removeProperty('--book-drag-yaw');
+      });
+
+      activeBook = books[activeIndex];
+      if (count) count.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(books.length).padStart(2, '0')}`;
+      if (live) live.textContent = `${books[activeIndex].getAttribute('aria-label')}. Book ${activeIndex + 1} of ${books.length}.`;
+    };
+
+    const step = (direction) => {
+      activeIndex = wrapIndex(activeIndex + direction);
+      renderBooks();
+    };
+
+    stage.addEventListener('pointerdown', (event) => {
+      const book = event.target.closest('.cv-book');
+      if (!book || event.button !== 0) return;
+
+      pressedBookIndex = books.indexOf(book);
+      if (pressedBookIndex < 0) return;
+
+      activeIndex = pressedBookIndex;
+      renderBooks();
+
+      pointerStartX = event.clientX;
+      pointerDeltaX = 0;
+      pointerActive = true;
+      dragged = false;
+      activeBook = books[activeIndex];
+      stage.classList.add('is-dragging');
+
+      try {
+        stage.setPointerCapture(event.pointerId);
+      } catch (_) {
+        // Pointer capture is an enhancement; normal click and touch still work.
+      }
+    });
+
+    stage.addEventListener('pointermove', (event) => {
+      if (!pointerActive) return;
+
+      pointerDeltaX = event.clientX - pointerStartX;
+      if (Math.abs(pointerDeltaX) > 5) dragged = true;
+
+      if (dragged) {
+        const yaw = Math.max(-54, Math.min(54, pointerDeltaX * .65));
+        activeBook.style.setProperty('--book-drag-yaw', `${yaw}deg`);
+      }
+    });
+
+    const finishPointer = (event) => {
+      if (!pointerActive) return;
+
+      pointerActive = false;
+      stage.classList.remove('is-dragging');
+
+      if (dragged && Math.abs(pointerDeltaX) > 34) {
+        suppressNextClick = true;
+        step(pointerDeltaX < 0 ? 1 : -1);
+      } else {
+        activeBook.style.removeProperty('--book-drag-yaw');
+      }
+
+      try {
+        if (stage.hasPointerCapture(event.pointerId)) stage.releasePointerCapture(event.pointerId);
+      } catch (_) {
+        // Ignore browsers that do not expose pointer capture.
+      }
+
+      window.setTimeout(() => {
+        suppressNextClick = false;
+      }, 0);
+    };
+
+    stage.addEventListener('pointerup', finishPointer);
+    stage.addEventListener('pointercancel', finishPointer);
+    stage.addEventListener('lostpointercapture', () => {
+      pointerActive = false;
+      stage.classList.remove('is-dragging');
+      activeBook?.style.removeProperty('--book-drag-yaw');
+    });
+
+    books.forEach((book, index) => {
+      book.addEventListener('click', (event) => {
+        if (suppressNextClick) {
+          event.preventDefault();
+          return;
+        }
+        if (index !== activeIndex) {
+          activeIndex = index;
+          renderBooks();
+        }
+      });
+    });
+
+    stage.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        step(1);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        step(-1);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        activeIndex = 0;
+        renderBooks();
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        activeIndex = books.length - 1;
+        renderBooks();
+      }
+    });
+
+    window.addEventListener('resize', renderBooks, { passive: true });
+    renderBooks();
+  });
 });
