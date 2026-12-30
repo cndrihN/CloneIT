@@ -5915,3 +5915,14 @@ body.cv-site .cv-book,
 body.cv-site .cv-book * {
   font-family: "Ubuntu", sans-serif !important;
 }
+
+
+/* Book cover typography must outrank the generic button-label font reset.
+   The book is a button for accessibility; its cover typography is content, not a button label. */
+body.cv-site button.cv-book .cv-book-front,
+body.cv-site button.cv-book .cv-book-front *,
+body.cv-site button.cv-book .cv-book-back,
+body.cv-site button.cv-book .cv-book-back *,
+body.cv-site button.cv-book .cv-book-spine {
+  font-family: "Ubuntu", sans-serif !important;
+}
