@@ -5773,3 +5773,19 @@ body.cv-site .cv-about-more {
 
 
 /* Site-wide small-text readability pass (+3px). */
+
+
+/* Keep both About Me paragraphs at exactly the same size. */
+body.cv-site .cv-about-grid .section-lede,
+body.cv-site .cv-about-grid .cv-about-more {
+  font-size: 19px !important;
+  line-height: 1.85 !important;
+}
+
+@media (max-width: 760px) {
+  body.cv-site .cv-about-grid .section-lede,
+  body.cv-site .cv-about-grid .cv-about-more {
+    font-size: 17px !important;
+    line-height: 1.8 !important;
+  }
+}
