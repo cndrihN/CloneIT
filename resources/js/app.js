@@ -324,43 +324,4 @@ document.addEventListener('DOMContentLoaded', () => {
     renderBooks();
   });
 
-  // Load the decorative hero animation only when motion is permitted.
-  const heroLottie = document.querySelector('[data-cv-hero-lottie]');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (heroLottie && !reduceMotion) {
-    const mountHeroLottie = () => {
-      if (!window.lottie || heroLottie.dataset.initialized === 'true') return;
-      heroLottie.dataset.initialized = 'true';
-
-      const heroAnimation = window.lottie.loadAnimation({
-        container: heroLottie,
-        renderer: 'svg',
-        loop: true,
-        autoplay: true,
-        path: '/animations/green-flight-landing.json',
-        rendererSettings: {
-          preserveAspectRatio: 'xMidYMid meet',
-          progressiveLoad: true
-        }
-      });
-
-      document.addEventListener('visibilitychange', () => {
-        if (document.hidden) heroAnimation.pause();
-        else heroAnimation.play();
-      }, { passive: true });
-    };
-
-    if (window.lottie) {
-      mountHeroLottie();
-    } else {
-      const lottieScript = document.createElement('script');
-      lottieScript.src = 'https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js';
-      lottieScript.async = true;
-      lottieScript.onload = mountHeroLottie;
-      lottieScript.onerror = () => heroLottie.classList.add('is-unavailable');
-      document.head.appendChild(lottieScript);
-    }
-  }
-
 });
