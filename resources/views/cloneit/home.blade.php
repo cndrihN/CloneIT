@@ -174,8 +174,38 @@
           <span class="cv-book-back" aria-hidden="true"><b>Oreshnik</b><small>CNdrih · Project Series</small></span>
         </span>
       </button>
+      <button class="cv-book cv-book--cnai" type="button" data-book-index="5" aria-label="CNAI — Android AI agent and Linux workstation" aria-pressed="false">
+        <span class="cv-book-object">
+          <span class="cv-book-pages" aria-hidden="true"></span>
+          <span class="cv-book-inner-pages cv-book-inner-pages--intro cv-book-inner-pages--cnai" role="group" aria-label="CNAI project introduction page">
+            <i aria-hidden="true"></i><i aria-hidden="true"></i>
+            <span class="cv-book-intro-page">
+              <span class="cv-book-intro-kicker">PROJECT 06 / INTRODUCTION</span>
+              <strong class="cv-book-intro-title cv-book-intro-title--cnai"><img src="{{ asset('images/projects/cnai-logo.svg') }}" alt="" aria-hidden="true" loading="lazy" decoding="async"><span>CNAI</span></strong>
+              <span class="cv-book-intro-summary">Your Android AI agent and Linux workstation.</span>
+              <span class="cv-book-intro-copy">An open-source Android AI agent connecting language models with device actions, apps, files, browser, terminal and ARM64 Linux environments.</span>
+              <span class="cv-book-intro-shots">
+                <img src="https://raw.githubusercontent.com/cndrihN/cnai/main/docs/Screenshots/chat_breeno_analysis.jpg" alt="CNAI AI conversation interface" loading="lazy" decoding="async">
+                <img src="https://raw.githubusercontent.com/cndrihN/cnai/main/docs/Screenshots/terminal_tui.jpg" alt="CNAI terminal interface" loading="lazy" decoding="async">
+                <img src="https://raw.githubusercontent.com/cndrihN/cnai/main/docs/Screenshots/virtual_display_preview.jpg" alt="CNAI virtual Linux desktop preview" loading="lazy" decoding="async">
+              </span>
+              <span class="cv-book-intro-foot">KOTLIN · ANDROID · ARM64 LINUX</span>
+            </span>
+          </span>
+          <span class="cv-book-spine" aria-hidden="true"></span>
+          <span class="cv-book-front">
+            <span class="cv-book-overline"><span>CNDRIH / SELECTED WORK</span><b>06</b></span>
+            <span class="cv-book-brand cv-book-brand--cnai"><img src="{{ asset('images/projects/cnai-logo.svg') }}" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>
+            <span class="cv-book-title">CNAI</span>
+            <span class="cv-book-subtitle">ANDROID AI AGENT &amp; LINUX WORKSTATION</span>
+            <span class="cv-book-author"><small>AUTHOR / DEVELOPER</small><b>CNdrih</b></span>
+            <span class="cv-book-imprint">ANDROID · AGENTS · LINUX</span>
+          </span>
+          <span class="cv-book-back" aria-hidden="true"><b>CNAI</b><small>CNdrih · Project Series</small></span>
+        </span>
+      </button>
     </div>
-    <div class="cv-book-caption" aria-hidden="true"><span>PROJECT COLLECTION</span><span class="cv-book-count" data-book-count>01 / 05</span><b>SWIPE OR DRAG TO TURN PAGES</b></div>
+    <div class="cv-book-caption" aria-hidden="true"><span>PROJECT COLLECTION</span><span class="cv-book-count" data-book-count>01 / 06</span><b>SWIPE OR DRAG TO TURN PAGES</b></div>
     <span class="cv-book-live" data-book-live aria-live="polite" aria-atomic="true"></span>
   </div>
 </section>
@@ -273,6 +303,24 @@
           <p>Multi-company enterprise resource planning for Papua New Guinea businesses. The implemented foundation brings company and branch workspaces together with inventory and procurement, HR &amp; Payroll, finance, reporting, audit trails, and role-based access controls.</p>
           <p class="cv-project-detail">Laravel 12 · PHP 8.4 · PostgreSQL 17 · Redis · Docker. Designed for self-hosted Ubuntu Server deployment, with a VMware ESXi deployment path. Some procurement, sales, and PNG tax workflows remain under implementation and independent review.</p>
           <div class="cv-project-links"><a href="https://anerp-web.vercel.app" target="_blank" rel="noopener">Open web evaluation <i class="ri-arrow-right-up-line cv-link-icon" aria-hidden="true"></i></a><span>GitHub source: private</span></div>
+        </div>
+      </article>
+
+      <article class="cv-project-card project-cnai">
+        <div class="cv-project-art cv-project-preview cv-project-preview--cnai">
+          <div class="cv-browser-bar"><span class="cv-browser-dots"><i></i><i></i><i></i></span><span>CNAI / ANDROID AI AGENT</span><a href="https://github.com/cndrihN/cnai" target="_blank" rel="noopener" aria-label="Open CNAI GitHub repository">↗</a></div>
+          <div class="cv-cnai-shots">
+            <img src="https://raw.githubusercontent.com/cndrihN/cnai/main/docs/Screenshots/chat_breeno_analysis.jpg" alt="CNAI AI conversation and analysis screen" loading="lazy" decoding="async">
+            <img src="https://raw.githubusercontent.com/cndrihN/cnai/main/docs/Screenshots/terminal_tui.jpg" alt="CNAI terminal and tool workspace" loading="lazy" decoding="async">
+            <img src="https://raw.githubusercontent.com/cndrihN/cnai/main/docs/Screenshots/virtual_display_preview.jpg" alt="CNAI virtual Linux desktop screen" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="cv-project-body">
+          <div class="cv-project-meta"><span>OPEN SOURCE</span><span>ANDROID AI AGENT</span></div>
+          <h3 class="cv-project-title"><span class="cv-project-logo cv-project-logo--cnai"><img src="{{ asset('images/projects/cnai-logo.svg') }}" alt="CNAI app logo" loading="lazy" decoding="async"></span>CNAI</h3>
+          <p>An open-source Android AI agent that connects language models to phone actions, apps, files, browser, terminal and Linux environments. It brings together tool execution, device automation, persistent context, MCP and Skills support, and an ARM64 Linux workstation on Android.</p>
+          <p class="cv-project-detail">Kotlin · Android 11+ · ARM64. Includes an Ubuntu 26.04.1 desktop image, with Debian 13 and Alpine 3.24.1 environments. Optional Root and Accessibility capabilities depend on device support and permissions.</p>
+          <div class="cv-project-links"><a href="https://github.com/cndrihN/cnai" target="_blank" rel="noopener">GitHub <i class="ri-github-line cv-link-icon" aria-hidden="true"></i></a><a href="https://github.com/cndrihN/cnai/releases" target="_blank" rel="noopener">Releases <i class="ri-arrow-right-up-line cv-link-icon" aria-hidden="true"></i></a></div>
         </div>
       </article>
 
