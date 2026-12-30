@@ -4183,3 +4183,45 @@ body.cv-site .cv-contact-section .cv-contact-actions > a span {
     font-size: 12px !important;
   }
 }
+
+
+/* Download CV uses a theme-inverted neutral button; Get in touch stays lime. */
+@media (prefers-color-scheme: light) {
+  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download,
+  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:hover,
+  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:focus-visible {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: #000000 !important;
+  }
+
+  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download span {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+
+  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:hover,
+  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:focus-visible {
+    background: #262626 !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download,
+  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:hover,
+  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:focus-visible {
+    color: #111214 !important;
+    -webkit-text-fill-color: #111214 !important;
+    background: #ffffff !important;
+  }
+
+  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download span {
+    color: #111214 !important;
+    -webkit-text-fill-color: #111214 !important;
+  }
+
+  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:hover,
+  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:focus-visible {
+    background: #e5e7eb !important;
+  }
+}
