@@ -3733,12 +3733,7 @@ body.cv-site :is(a, button, [tabindex]):focus-visible {
 /* Final light-footer link and heading enforcement: Explore, Projects, Connect. */
 @media (prefers-color-scheme: light) {
   body.cv-site > footer,
-  body.cv-site > footer.bg-\\[\\#edf1eb\\] {
-    background-color: #ffffff !important;
-    color: #000000 !important;
-  }
-
-  body.cv-site > footer .grid > div > h2,
+    body.cv-site > footer .grid > div > h2,
   body.cv-site > footer .grid > div > p,
   body.cv-site > footer .grid > div > a,
   body.cv-site > footer .grid > div > a *,
