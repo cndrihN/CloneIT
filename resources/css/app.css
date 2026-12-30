@@ -2827,3 +2827,16 @@ body.cv-site .cv-browser-bar > span {
     font-size: 12px !important;
   }
 }
+
+
+/* Footer category links: true black in light mode, unchanged in dark mode. */
+@media (prefers-color-scheme: light) {
+  body.cv-site > footer .grid > div:not(:first-child) > a {
+    color: #000000 !important;
+  }
+
+  body.cv-site > footer .grid > div:not(:first-child) > a:hover {
+    color: #000000 !important;
+    opacity: .72;
+  }
+}
