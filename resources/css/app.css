@@ -4624,3 +4624,31 @@ body.cv-site > header > div > a.cv-header-brand:focus-visible .cv-header-brand-c
     -webkit-text-fill-color: #ffffff !important;
   }
 }
+
+
+/* Skills section: high-contrast black/white chips with lime-500 labels. */
+body.cv-site .cv-skills-section .cv-skill-group .cv-chips > span,
+body.cv-site .cv-skills-section .cv-skill-group .cv-chips > span:hover {
+  color: #84cc16 !important;
+  -webkit-text-fill-color: #84cc16 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-color-scheme: light) {
+  body.cv-site .cv-skills-section .cv-skill-group .cv-chips > span,
+  body.cv-site .cv-skills-section .cv-skill-group .cv-chips > span:hover {
+    background: #000000 !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body.cv-site .cv-skills-section .cv-skill-group {
+    background: #000000 !important;
+  }
+
+  body.cv-site .cv-skills-section .cv-skill-group .cv-chips > span,
+  body.cv-site .cv-skills-section .cv-skill-group .cv-chips > span:hover {
+    background: #ffffff !important;
+  }
+}
