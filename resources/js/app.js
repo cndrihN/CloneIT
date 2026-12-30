@@ -24,52 +24,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 
-  // Accessible left-side navigation drawer shared by desktop and mobile.
-  const drawerToggle = document.getElementById('cv-mobile-menu-button');
-  const drawer = document.getElementById('cv-mobile-nav');
-  const drawerClose = document.getElementById('cv-nav-drawer-close');
-
-  if (drawerToggle && drawer && drawerClose) {
-    const drawerLinks = drawer.querySelectorAll('a');
-    let focusBeforeDrawer = null;
-
-    const setDrawerOpen = (open) => {
-      drawer.classList.toggle('is-open', open);
-      drawerToggle.classList.toggle('is-open', open);
-      drawer.setAttribute('aria-hidden', String(!open));
-      drawerToggle.setAttribute('aria-expanded', String(open));
-      drawerToggle.setAttribute('aria-label', open ? 'Close navigation drawer' : 'Open navigation drawer');
-      document.body.classList.toggle('cv-nav-open', open);
-
-      if (open) {
-        focusBeforeDrawer = document.activeElement;
-        drawerClose.focus();
-      } else if (focusBeforeDrawer && typeof focusBeforeDrawer.focus === 'function') {
-        focusBeforeDrawer.focus();
-      }
-    };
-
-    drawerToggle.addEventListener('click', () => {
-      setDrawerOpen(!drawer.classList.contains('is-open'));
-    });
-
-    drawerClose.addEventListener('click', () => setDrawerOpen(false));
-
-    drawer.addEventListener('click', (event) => {
-      if (event.target === drawer) setDrawerOpen(false);
-    });
-
-    drawerLinks.forEach((link) => {
-      link.addEventListener('click', () => setDrawerOpen(false));
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && drawer.classList.contains('is-open')) {
-        setDrawerOpen(false);
-      }
-    });
-  }
-
   // Interactive 3D project books. Every front-facing book opens on hover.
   document.querySelectorAll('[data-cv-book-carousel]').forEach((scene) => {
     const stage = scene.querySelector('.cv-book-stage');
