@@ -53,7 +53,7 @@
             <i aria-hidden="true"></i><i aria-hidden="true"></i>
             <span class="cv-book-intro-page">
               <span class="cv-book-intro-kicker">PROJECT 02 / INTRODUCTION</span>
-              <strong class="cv-book-intro-title cv-book-intro-title--bira"><img src="{{ asset('images/projects/bira-logo.svg')" alt="" aria-hidden="true" loading="lazy" decoding="async"><span>Bira</span></strong>
+              <strong class="cv-book-intro-title cv-book-intro-title--bira"><img src="{{ asset('images/projects/bira-logo.svg') }}" alt="" aria-hidden="true" loading="lazy" decoding="async"><span>Bira</span></strong>
               <span class="cv-book-intro-summary">Talent meets opportunity.</span>
               <span class="cv-book-intro-copy">A recruitment platform for connecting job seekers with opportunities and helping employers discover, register, and manage candidates.</span>
               
@@ -84,7 +84,7 @@
             <i aria-hidden="true"></i><i aria-hidden="true"></i>
             <span class="cv-book-intro-page">
               <span class="cv-book-intro-kicker">PROJECT 03 / INTRODUCTION</span>
-              <strong class="cv-book-intro-title cv-book-intro-title--grogreen"><img src="{{ asset('images/projects/growgreen-logo.svg')" alt="" aria-hidden="true" loading="lazy" decoding="async"><span>Grogreen</span></strong>
+              <strong class="cv-book-intro-title cv-book-intro-title--grogreen"><img src="{{ asset('images/projects/growgreen-logo.svg') }}" alt="" aria-hidden="true" loading="lazy" decoding="async"><span>Grogreen</span></strong>
               <span class="cv-book-intro-summary">Grow local, grow together.</span>
               <span class="cv-book-intro-copy">A multi-vendor agriculture marketplace concept helping local farmers and small businesses present products, manage orders, and reach more customers.</span>
               
