@@ -3203,3 +3203,460 @@ body.cv-site .cv-book--grogreen .cv-book-lettermark {
 body.cv-site .cv-book--grogreen .cv-book-lettermark span {
   color: #8ebc36;
 }
+
+
+/* =========================================================
+   Final light/dark compatibility pass.
+   Keep component contrast tied to the same semantic tokens.
+   ========================================================= */
+body.cv-site {
+  --cv-page-bg: #f8faf8;
+  --cv-section-bg: #edf1ed;
+  --cv-surface: #ffffff;
+  --cv-surface-soft: #e4ebe5;
+  --cv-header-bg: #ffffff;
+  --cv-footer-bg: #e7ece7;
+  --cv-text: #27332b;
+  --cv-heading: #131d17;
+  --cv-muted: #49574d;
+  --cv-subtle: #637168;
+  --cv-accent: #326443;
+  --cv-accent-strong: #204b30;
+  --cv-chip-bg: #dfe9e1;
+  --cv-chip-text: #294d34;
+  --cv-divider: #d4ded6;
+  --cv-icon-bg: #e4ede6;
+  --cv-icon: #315f40;
+  --cv-shadow: 0 12px 32px rgba(28, 43, 32, .095);
+  color-scheme: light;
+  color: var(--cv-text) !important;
+  background: var(--cv-page-bg) !important;
+}
+
+html:has(body.cv-site) {
+  background: #f8faf8 !important;
+  color-scheme: light;
+}
+
+body.cv-site main {
+  color: var(--cv-text) !important;
+  background: var(--cv-page-bg) !important;
+}
+
+/* Distinct section surfaces make white cards visibly separate. */
+body.cv-site :is(.cv-skills-section, .cv-projects-section, .cv-education-section, .cv-android-section) {
+  color: var(--cv-text) !important;
+  background: var(--cv-section-bg) !important;
+}
+
+body.cv-site :is(.cv-about-section, .cv-experience-section, .cv-contact-section) {
+  color: var(--cv-text) !important;
+  background: var(--cv-page-bg) !important;
+}
+
+/* Shared text hierarchy. */
+body.cv-site :is(.cv-about-grid h2, .cv-section-top h2, .cv-education-grid h2,
+                  .cv-skills-section .section-heading h2, .cv-contact-section .cta-inner h2,
+                  .cv-job-heading h3, .cv-project-body h3, .cv-android-card h3,
+                  .cv-education-list article h3) {
+  color: var(--cv-heading) !important;
+}
+
+body.cv-site :is(.cv-section-top > p, .cv-about-grid .section-lede, .cv-about-more,
+                  .cv-job-copy, .cv-project-body > p, .cv-project-body .cv-project-detail,
+                  .cv-android-card p, .cv-education-note p, .cv-account-note p,
+                  .cv-education-list article p, .cv-contact-section .cta-inner p) {
+  color: var(--cv-muted) !important;
+}
+
+body.cv-site :is(.section-eyebrow, .section-eyebrow span, .cv-job-date span,
+                  .cv-job-heading .cv-job-company, .cv-job-heading .cv-company-label,
+                  .cv-job-heading .cv-company-label small, .cv-project-meta,
+                  .cv-project-links span, .cv-education-list article > span,
+                  .cv-android-card .android-app-copy > span) {
+  color: var(--cv-subtle) !important;
+}
+
+body.cv-site :is(.cv-about-grid h2 em, .cv-section-top h2 em, .cv-education-grid h2 em,
+                  .cv-skills-section .section-heading h2 em) {
+  color: var(--cv-accent) !important;
+}
+
+/* About note, skill cards, project cards, Android cards and information notes. */
+body.cv-site .cv-about-note {
+  color: var(--cv-text) !important;
+  background: var(--cv-surface-soft) !important;
+  border: 0 !important;
+  border-left: 3px solid var(--cv-accent) !important;
+  border-radius: 0 12px 12px 0;
+}
+
+body.cv-site .cv-about-note :is(span, b) {
+  color: var(--cv-text) !important;
+}
+
+body.cv-site :is(.cv-skill-group, .cv-project-card, .cv-project-body,
+                  .cv-android-card, .cv-account-note, .cv-education-note) {
+  color: var(--cv-text) !important;
+  background: var(--cv-surface) !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: var(--cv-shadow) !important;
+}
+
+body.cv-site .cv-skill-group {
+  border-radius: 16px;
+}
+
+body.cv-site :is(.cv-project-card, .cv-android-card) {
+  border-radius: 18px !important;
+}
+
+body.cv-site .cv-project-body {
+  box-shadow: none !important;
+}
+
+body.cv-site .cv-skill-group h3 {
+  color: var(--cv-heading) !important;
+}
+
+body.cv-site .cv-skill-icon,
+body.cv-site .android-app-icon {
+  color: var(--cv-icon) !important;
+  background: var(--cv-icon-bg) !important;
+}
+
+body.cv-site .cv-chips span,
+body.cv-site .cv-job-tags span,
+body.cv-site .cv-job-type,
+body.cv-site .android-app-facts span {
+  color: var(--cv-chip-text) !important;
+  background: var(--cv-chip-bg) !important;
+  border: 0 !important;
+}
+
+body.cv-site .cv-chips span,
+body.cv-site .cv-job-tags span,
+body.cv-site .android-app-facts span {
+  border-radius: 999px;
+}
+
+body.cv-site .cv-project-meta span + span {
+  color: var(--cv-accent) !important;
+}
+
+body.cv-site .cv-project-links a {
+  color: var(--cv-accent-strong) !important;
+}
+
+body.cv-site .cv-android-card :is(h3, p, span, a) {
+  color: var(--cv-text) !important;
+}
+
+body.cv-site .cv-android-card h3 {
+  color: var(--cv-heading) !important;
+}
+
+body.cv-site .cv-android-card .android-app-copy > span {
+  color: var(--cv-subtle) !important;
+}
+
+body.cv-site .cv-account-note > span,
+body.cv-site .cv-education-note > span {
+  color: var(--cv-accent) !important;
+}
+
+body.cv-site .cv-education-list article {
+  border: 0 !important;
+  border-bottom: 1px solid var(--cv-divider) !important;
+}
+
+body.cv-site .cv-education-list article :is(span, p, i) {
+  color: var(--cv-muted) !important;
+}
+
+body.cv-site .cv-education-list article h3 {
+  color: var(--cv-heading) !important;
+}
+
+/* Timeline dividers and labels. */
+body.cv-site .cv-job {
+  border: 0 !important;
+  border-bottom: 1px solid var(--cv-divider) !important;
+}
+
+body.cv-site .cv-job-type {
+  color: var(--cv-chip-text) !important;
+  background: var(--cv-chip-bg) !important;
+}
+
+body.cv-site .cv-timeline::before {
+  background: var(--cv-divider) !important;
+}
+
+/* Technology marquee: tinted strip, raised item surfaces and legible logos. */
+body.cv-site .cv-tech-strip {
+  color: var(--cv-text) !important;
+  background: var(--cv-section-bg) !important;
+  box-shadow: inset 0 1px 0 var(--cv-divider), inset 0 -1px 0 var(--cv-divider);
+}
+
+body.cv-site .cv-tech-item {
+  color: var(--cv-text) !important;
+  background: var(--cv-surface) !important;
+  box-shadow: 0 6px 18px rgba(28, 43, 32, .10) !important;
+}
+
+body.cv-site .cv-tech-logo {
+  background: #f2f5f2 !important;
+}
+
+body.cv-site .cv-tech-heading .cv-strip-label,
+body.cv-site .cv-tech-hint {
+  color: var(--cv-subtle) !important;
+}
+
+/* Header and mobile navigation. */
+body.cv-site > header {
+  color: var(--cv-heading) !important;
+  background: var(--cv-header-bg) !important;
+  box-shadow: 0 5px 22px rgba(25, 40, 29, .075) !important;
+}
+
+body.cv-site > header a,
+body.cv-site > header nav a,
+body.cv-site > header .inline-flex {
+  color: var(--cv-text) !important;
+}
+
+body.cv-site > header a:hover,
+body.cv-site > header nav a:hover {
+  color: var(--cv-accent-strong) !important;
+}
+
+body.cv-site > header #cv-mobile-menu-button {
+  color: var(--cv-heading) !important;
+  background: var(--cv-surface-soft) !important;
+}
+
+body.cv-site > header #cv-mobile-nav {
+  background: var(--cv-header-bg) !important;
+}
+
+body.cv-site > header #cv-mobile-nav > div > a {
+  color: var(--cv-text) !important;
+}
+
+body.cv-site > header #cv-mobile-nav > div > a:hover {
+  color: var(--cv-accent-strong) !important;
+  background: var(--cv-surface-soft) !important;
+}
+
+body.cv-site > header nav[aria-label="CV sections"] a.rounded-full,
+body.cv-site > header #cv-mobile-nav a.bg-white {
+  color: #ffffff !important;
+  background: var(--cv-accent-strong) !important;
+}
+
+/* Footer uses a clearly separate surface and readable supporting text. */
+body.cv-site > footer {
+  color: var(--cv-text) !important;
+  background: var(--cv-footer-bg) !important;
+}
+
+body.cv-site > footer h2,
+body.cv-site > footer .text-white {
+  color: var(--cv-heading) !important;
+}
+
+body.cv-site > footer p,
+body.cv-site > footer .text-zinc-300,
+body.cv-site > footer .text-zinc-400,
+body.cv-site > footer .text-zinc-500 {
+  color: var(--cv-muted) !important;
+}
+
+body.cv-site > footer a,
+body.cv-site > footer [class~="!text-white"] {
+  color: var(--cv-muted) !important;
+}
+
+body.cv-site > footer a:hover {
+  color: var(--cv-accent-strong) !important;
+}
+
+body.cv-site > footer a[aria-label="Back to top"] > span:first-child span {
+  background: var(--cv-accent) !important;
+}
+
+body.cv-site > footer a[aria-label="Back to top"] > span:last-child {
+  color: var(--cv-heading) !important;
+}
+
+body.cv-site > footer a[aria-label="Back to top"] > span:last-child span {
+  color: var(--cv-accent) !important;
+}
+
+/* Preserve the white product screenshots as intentionally neutral previews. */
+body.cv-site :is(.cv-browser-bar, .cv-preview-screen, .cv-preview-strip, .cv-myguide-shots) {
+  color: #536157 !important;
+  background: #ffffff !important;
+}
+
+/* Clear keyboard focus in both appearances. */
+body.cv-site :is(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--cv-accent) !important;
+  outline-offset: 3px;
+}
+
+@media (prefers-color-scheme: light) {
+  html:has(body.cv-site) {
+    background: #f8faf8 !important;
+    color-scheme: light;
+  }
+
+  body.cv-site > footer .grid > div:not(:first-child) > a {
+    color: #000000 !important;
+  }
+
+  body.cv-site > footer .grid > div:not(:first-child) > a:hover {
+    color: #000000 !important;
+    opacity: .72;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  body.cv-site {
+    --cv-page-bg: #111214;
+    --cv-section-bg: #1a1c20;
+    --cv-surface: #26292e;
+    --cv-surface-soft: #34383e;
+    --cv-header-bg: #1a1c20;
+    --cv-footer-bg: #1b1e22;
+    --cv-text: #d8dce1;
+    --cv-heading: #f5f6f8;
+    --cv-muted: #c2c8cf;
+    --cv-subtle: #a3abb4;
+    --cv-accent: #d0d6dd;
+    --cv-accent-strong: #e4e8ed;
+    --cv-chip-bg: #3a4047;
+    --cv-chip-text: #f0f2f5;
+    --cv-divider: #3c4249;
+    --cv-icon-bg: #343a41;
+    --cv-icon: #e3e7ec;
+    --cv-shadow: 0 12px 32px rgba(0, 0, 0, .30);
+    color-scheme: dark;
+  }
+
+  html:has(body.cv-site) {
+    background: #111214 !important;
+    color-scheme: dark;
+  }
+
+  body.cv-site :is(.cv-skills-section, .cv-projects-section, .cv-education-section, .cv-android-section) {
+    background: var(--cv-section-bg) !important;
+  }
+
+  body.cv-site :is(.cv-about-section, .cv-experience-section, .cv-contact-section) {
+    background: var(--cv-page-bg) !important;
+  }
+
+  body.cv-site .cv-hero-copy h1 em,
+  body.cv-site .cv-hero-copy h1 em span,
+  body.cv-site :is(.cv-about-grid h2 em, .cv-section-top h2 em, .cv-education-grid h2 em,
+                    .cv-skills-section .section-heading h2 em) {
+    color: #c4cbd3 !important;
+  }
+
+  body.cv-site .cv-hero-copy .eyebrow,
+  body.cv-site .cv-hero-copy .eyebrow span,
+  body.cv-site .cv-hero-copy .cv-role,
+  body.cv-site .cv-hero-copy .cv-intro {
+    color: var(--cv-muted) !important;
+  }
+
+  body.cv-site .cv-about-note {
+    color: var(--cv-text) !important;
+    background: var(--cv-surface-soft) !important;
+    border-left-color: var(--cv-accent) !important;
+  }
+
+  body.cv-site :is(.cv-skill-group, .cv-project-card, .cv-project-body,
+                    .cv-android-card, .cv-account-note, .cv-education-note) {
+    background: var(--cv-surface) !important;
+    color: var(--cv-text) !important;
+    box-shadow: var(--cv-shadow) !important;
+  }
+
+  body.cv-site .cv-project-body {
+    box-shadow: none !important;
+  }
+
+  body.cv-site .cv-chips span,
+  body.cv-site .cv-job-tags span,
+  body.cv-site .cv-job-type,
+  body.cv-site .android-app-facts span {
+    color: var(--cv-chip-text) !important;
+    background: var(--cv-chip-bg) !important;
+  }
+
+  body.cv-site .cv-project-meta span + span,
+  body.cv-site .cv-project-links a,
+  body.cv-site .cv-account-note > span,
+  body.cv-site .cv-education-note > span {
+    color: #e0e5ea !important;
+  }
+
+  body.cv-site .cv-tech-strip {
+    background: var(--cv-section-bg) !important;
+  }
+
+  body.cv-site .cv-tech-item {
+    color: var(--cv-text) !important;
+    background: var(--cv-surface) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .28) !important;
+  }
+
+  body.cv-site .cv-tech-logo {
+    background: #f2f5f2 !important;
+  }
+
+  body.cv-site > header,
+  body.cv-site > header #cv-mobile-nav,
+  body.cv-site > footer {
+    color: var(--cv-text) !important;
+    background: var(--cv-header-bg) !important;
+  }
+
+  body.cv-site > header #cv-mobile-menu-button {
+    color: var(--cv-heading) !important;
+    background: var(--cv-surface-soft) !important;
+  }
+
+  body.cv-site > header nav[aria-label="CV sections"] a.rounded-full,
+  body.cv-site > header #cv-mobile-nav a.bg-white {
+    color: #f5f6f8 !important;
+    background: #393e45 !important;
+  }
+
+  body.cv-site > footer h2,
+  body.cv-site > footer .text-white {
+    color: var(--cv-heading) !important;
+  }
+
+  body.cv-site > footer p,
+  body.cv-site > footer a,
+  body.cv-site > footer .text-zinc-300,
+  body.cv-site > footer .text-zinc-400,
+  body.cv-site > footer .text-zinc-500,
+  body.cv-site > footer [class~="!text-white"] {
+    color: var(--cv-muted) !important;
+  }
+
+  body.cv-site .cv-contact-section .button,
+  body.cv-site .cv-contact-section a.button {
+    color: #ffffff !important;
+    background: #393e45 !important;
+    border: 0 !important;
+  }
+}
