@@ -1,36 +1,90 @@
 @extends('cloneit.layout')
 @section('content')
 <section class="cv-hero" id="top">
-  <div class="cv-document-scene" aria-hidden="true">
-    <div class="cv-doc cv-doc-back">
-      <div class="cv-doc-toolbar"><span>PROJECT / 02</span><b>PDF</b></div>
-      <span class="cv-doc-kicker">SYSTEMS &amp; SOFTWARE</span>
-      <div class="cv-doc-back-title">Ideas into<br>working tools.</div>
-      <div class="cv-doc-rule"></div>
-      <div class="cv-doc-lines"><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="cv-doc-footer"><span>PROJECT NOTES</span><b>02 / 04</b></div>
-    </div>
+  <div class="cv-book-scene" data-cv-book-carousel>
+    <div class="cv-book-stage" role="region" aria-label="Project book collection. Swipe or drag left and right to rotate through the books." tabindex="0">
+      <button class="cv-book cv-book--anerp" type="button" data-book-index="0" aria-label="ANERP — author and developer CNdrih">
+        <span class="cv-book-object">
+          <span class="cv-book-pages" aria-hidden="true"></span>
+          <span class="cv-book-spine" aria-hidden="true"></span>
+          <span class="cv-book-front">
+            <span class="cv-book-overline"><span>CNDRIH / PROJECT SERIES</span><b>01</b></span>
+            <span class="cv-book-art cv-book-art--anerp" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="cv-book-title">ANERP</span>
+            <span class="cv-book-subtitle">ENTERPRISE RESOURCE PLANNING</span>
+            <span class="cv-book-author"><small>AUTHOR / DEVELOPER</small><b>CNdrih</b></span>
+            <span class="cv-book-imprint">SYSTEMS · OPERATIONS · FINANCE</span>
+          </span>
+          <span class="cv-book-back" aria-hidden="true"><b>ANERP</b><small>CNdrih · Project Series</small></span>
+        </span>
+      </button>
 
-    <div class="cv-doc cv-doc-primary">
-      <div class="cv-doc-toolbar"><span>PROFILE / 2026</span><b>PDF</b></div>
-      <div class="cv-doc-identity">
-        <span class="cv-doc-monogram">CN</span>
-        <span><b>CASPER N’DRIH</b><small>PAPUA NEW GUINEA</small></span>
-      </div>
-      <span class="cv-doc-kicker">DEVELOPER &amp; IT INFRASTRUCTURE</span>
-      <div class="cv-doc-main-title">Building things<br>that work.</div>
-      <p class="cv-doc-summary">Practical software, dependable systems, and thoughtful solutions.</p>
-      <div class="cv-doc-rule"></div>
-      <div class="cv-doc-focus"><span>WEB</span><span>MOBILE</span><span>NETWORKS</span></div>
-      <div class="cv-doc-lines"><i></i><i></i><i></i></div>
-      <div class="cv-doc-footer"><span>CURRICULUM VITAE</span><b>01 / 04</b></div>
-    </div>
+      <button class="cv-book cv-book--oreshnik" type="button" data-book-index="1" aria-label="Oreshnik — author and developer CNdrih">
+        <span class="cv-book-object">
+          <span class="cv-book-pages" aria-hidden="true"></span>
+          <span class="cv-book-spine" aria-hidden="true"></span>
+          <span class="cv-book-front">
+            <span class="cv-book-overline"><span>CNDRIH / PROJECT SERIES</span><b>02</b></span>
+            <span class="cv-book-art cv-book-art--oreshnik" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="cv-book-title">Oreshnik</span>
+            <span class="cv-book-subtitle">AI AGENTS &amp; ANDROID</span>
+            <span class="cv-book-author"><small>AUTHOR / DEVELOPER</small><b>CNdrih</b></span>
+            <span class="cv-book-imprint">TOOLS · AUTOMATION · INTELLIGENCE</span>
+          </span>
+          <span class="cv-book-back" aria-hidden="true"><b>Oreshnik</b><small>CNdrih · Project Series</small></span>
+        </span>
+      </button>
 
-    <div class="cv-doc cv-doc-note">
-      <div class="cv-doc-note-mark"><i></i><i></i><i></i></div>
-      <div><span class="cv-doc-kicker">IN THE WORKS</span><b>Design. Build.<br>Improve.</b></div>
-      <span class="cv-doc-note-index">03</span>
+      <button class="cv-book cv-book--cloneit" type="button" data-book-index="2" aria-label="CloneIT — author and developer CNdrih">
+        <span class="cv-book-object">
+          <span class="cv-book-pages" aria-hidden="true"></span>
+          <span class="cv-book-spine" aria-hidden="true"></span>
+          <span class="cv-book-front">
+            <span class="cv-book-overline"><span>CNDRIH / PROJECT SERIES</span><b>03</b></span>
+            <span class="cv-book-art cv-book-art--cloneit" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="cv-book-title">CloneIT</span>
+            <span class="cv-book-subtitle">DESIGN &amp; DIGITAL CRAFT</span>
+            <span class="cv-book-author"><small>AUTHOR / DEVELOPER</small><b>CNdrih</b></span>
+            <span class="cv-book-imprint">IDEAS · INTERFACES · ENGINEERING</span>
+          </span>
+          <span class="cv-book-back" aria-hidden="true"><b>CloneIT</b><small>CNdrih · Project Series</small></span>
+        </span>
+      </button>
+
+      <button class="cv-book cv-book--dolleve" type="button" data-book-index="3" aria-label="Dolleve — author and developer CNdrih">
+        <span class="cv-book-object">
+          <span class="cv-book-pages" aria-hidden="true"></span>
+          <span class="cv-book-spine" aria-hidden="true"></span>
+          <span class="cv-book-front">
+            <span class="cv-book-overline"><span>CNDRIH / PROJECT SERIES</span><b>04</b></span>
+            <span class="cv-book-art cv-book-art--dolleve" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="cv-book-title">Dolleve</span>
+            <span class="cv-book-subtitle">REWARDS &amp; COMMUNITY</span>
+            <span class="cv-book-author"><small>AUTHOR / DEVELOPER</small><b>CNdrih</b></span>
+            <span class="cv-book-imprint">MOBILE · REWARDS · CONNECTION</span>
+          </span>
+          <span class="cv-book-back" aria-hidden="true"><b>Dolleve</b><small>CNdrih · Project Series</small></span>
+        </span>
+      </button>
+
+      <button class="cv-book cv-book--bira" type="button" data-book-index="4" aria-label="Bira Consultants — author and developer CNdrih">
+        <span class="cv-book-object">
+          <span class="cv-book-pages" aria-hidden="true"></span>
+          <span class="cv-book-spine" aria-hidden="true"></span>
+          <span class="cv-book-front">
+            <span class="cv-book-overline"><span>CNDRIH / PROJECT SERIES</span><b>05</b></span>
+            <span class="cv-book-art cv-book-art--bira" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="cv-book-title">Bira</span>
+            <span class="cv-book-subtitle">TALENT &amp; RECRUITMENT</span>
+            <span class="cv-book-author"><small>AUTHOR / DEVELOPER</small><b>CNdrih</b></span>
+            <span class="cv-book-imprint">PEOPLE · OPPORTUNITY · GROWTH</span>
+          </span>
+          <span class="cv-book-back" aria-hidden="true"><b>Bira</b><small>CNdrih · Project Series</small></span>
+        </span>
+      </button>
     </div>
+    <div class="cv-book-caption" aria-hidden="true"><span>PROJECT BOOKS</span><span class="cv-book-count" data-book-count>01 / 05</span><b>SWIPE OR DRAG TO ROTATE</b></div>
+    <span class="cv-book-live" data-book-live aria-live="polite" aria-atomic="true"></span>
   </div>
   <div class="container cv-hero-grid">
     <div class="cv-hero-copy">
