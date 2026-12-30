@@ -5390,15 +5390,15 @@ body.cv-site > footer a:focus-visible svg {
     inset: 0 0 auto 0 !important;
     z-index: 900 !important;
     width: 100% !important;
-    background: #1a1c20 !important;
-    background-color: #1a1c20 !important;
+    background: #000000 !important;
+    background-color: #000000 !important;
     border: 0 !important;
     box-shadow: none !important;
   }
 
   body.cv-site > header > div:first-child {
-    background: #1a1c20 !important;
-    background-color: #1a1c20 !important;
+    background: #000000 !important;
+    background-color: #000000 !important;
   }
 
   @media (min-width: 1051px) {
@@ -5847,6 +5847,6 @@ body.cv-site > footer {
 /* Dark mode only: charcoal hero canvas; retain the original green radial gradient. */
 @media (prefers-color-scheme: dark) {
   body.cv-site .cv-hero {
-    background: #1a1c20 !important;
+    background: #000000 !important;
   }
 }
