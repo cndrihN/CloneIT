@@ -5381,3 +5381,50 @@ body.cv-site > footer a:focus-visible svg {
     background-color: #000000 !important;
   }
 }
+
+
+/* Dark-mode header floats transparently over the hero while preserving layout. */
+@media (prefers-color-scheme: dark) {
+  body.cv-site > header {
+    position: absolute !important;
+    inset: 0 0 auto 0 !important;
+    z-index: 900 !important;
+    width: 100% !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  body.cv-site > header > div:first-child {
+    background: transparent !important;
+  }
+
+  @media (min-width: 1051px) {
+    body.cv-site .cv-hero .cv-hero-grid {
+      min-height: 706px !important;
+      padding-top: 112px !important;
+    }
+
+    body.cv-site .cv-hero .cv-book-scene {
+      top: calc(50% + 82px) !important;
+    }
+  }
+
+  @media (min-width: 761px) and (max-width: 1050px) {
+    body.cv-site .cv-hero .cv-hero-grid {
+      min-height: 706px !important;
+      padding-top: 112px !important;
+    }
+
+    body.cv-site .cv-hero .cv-book-scene {
+      top: calc(50% + 64px) !important;
+    }
+  }
+
+  @media (max-width: 760px) {
+    body.cv-site .cv-hero .cv-hero-grid {
+      padding-top: 114px !important;
+    }
+  }
+}
