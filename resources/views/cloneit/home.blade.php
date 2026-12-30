@@ -1,6 +1,15 @@
 @extends('cloneit.layout')
 @section('content')
 <section class="cv-hero" id="top">
+  <div class="container cv-hero-grid">
+    <div class="cv-hero-copy">
+      <div class="eyebrow"><span class="eyebrow-line"></span>IT INFRASTRUCTURE & SOFTWARE DEVELOPMENT</div>
+      <h1>Casper<br><em>N’<span>drih.</span></em></h1>
+      <p class="cv-role">Full-Stack Developer <i>·</i> IT Infrastructure</p>
+      <p class="cv-intro">I build practical web and mobile software, and help keep the systems behind it running reliably. Self-taught, hands-on, and always learning.</p>
+    </div>
+    <div class="cv-hero-visual"><div class="cv-portrait-orbit orbit-one"></div><div class="cv-portrait-orbit orbit-two"></div><div class="cv-monogram">C<span>.</span></div><div class="cv-availability"><i></i><span><b>Open to opportunities</b><small>Software · infrastructure · support</small></span></div><div class="cv-location">PAPUA NEW GUINEA <i class="ri-arrow-right-up-line cv-link-icon" aria-hidden="true"></i></div><div class="cv-stat-card"><span>8+</span><small>YEARS BUILDING<br>SOFTWARE</small></div></div>
+  </div>
   <div class="cv-book-scene" data-cv-book-carousel>
     <div class="cv-book-stage" role="region" aria-label="Project book collection. Swipe or drag left and right to rotate through the books." tabindex="0">
       <button class="cv-book cv-book--anerp" type="button" data-book-index="0" aria-label="ANERP — author and developer CNdrih">
@@ -85,15 +94,6 @@
     </div>
     <div class="cv-book-caption" aria-hidden="true"><span>PROJECT BOOKS</span><span class="cv-book-count" data-book-count>01 / 05</span><b>SWIPE OR DRAG TO ROTATE</b></div>
     <span class="cv-book-live" data-book-live aria-live="polite" aria-atomic="true"></span>
-  </div>
-  <div class="container cv-hero-grid">
-    <div class="cv-hero-copy">
-      <div class="eyebrow"><span class="eyebrow-line"></span>IT INFRASTRUCTURE & SOFTWARE DEVELOPMENT</div>
-      <h1>Casper<br><em>N’<span>drih.</span></em></h1>
-      <p class="cv-role">Full-Stack Developer <i>·</i> IT Infrastructure</p>
-      <p class="cv-intro">I build practical web and mobile software, and help keep the systems behind it running reliably. Self-taught, hands-on, and always learning.</p>
-    </div>
-    <div class="cv-hero-visual"><div class="cv-portrait-orbit orbit-one"></div><div class="cv-portrait-orbit orbit-two"></div><div class="cv-monogram">C<span>.</span></div><div class="cv-availability"><i></i><span><b>Open to opportunities</b><small>Software · infrastructure · support</small></span></div><div class="cv-location">PAPUA NEW GUINEA <i class="ri-arrow-right-up-line cv-link-icon" aria-hidden="true"></i></div><div class="cv-stat-card"><span>8+</span><small>YEARS BUILDING<br>SOFTWARE</small></div></div>
   </div>
 </section>
 <section class="cv-skill-strip"><div class="container"><span class="cv-strip-label">WORKING ACROSS</span><div class="cv-skill-marquee"><span>Web applications</span><i class="ri-sparkling-line cv-skill-separator" aria-hidden="true"></i><span>Mobile development</span><i class="ri-sparkling-line cv-skill-separator" aria-hidden="true"></i><span>IT support</span><i class="ri-sparkling-line cv-skill-separator" aria-hidden="true"></i><span>Network administration</span><i class="ri-sparkling-line cv-skill-separator" aria-hidden="true"></i><span>Web applications</span></div></div></section>
