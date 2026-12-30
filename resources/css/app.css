@@ -5941,3 +5941,70 @@ body.cv-site > footer > div > div.mt-14 > span,
 body.cv-site > footer > div > div.mt-14 > a {
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
 }
+
+
+/* Section tabs aligned to the right side of the CV toolbar. */
+body.cv-site > header > div:first-child .cv-toolbar-tabs {
+  display: flex !important;
+  flex: 1 1 0% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: clamp(3px, .7vw, 10px) !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  white-space: nowrap !important;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+body.cv-site > header > div:first-child .cv-toolbar-tabs::-webkit-scrollbar {
+  display: none !important;
+}
+
+body.cv-site > header > div:first-child .cv-toolbar-tabs > a {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 36px !important;
+  padding: 8px 12px !important;
+  border: 0 !important;
+  border-radius: 9999px !important;
+  color: var(--cv-muted) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  transition: color .18s ease, background-color .18s ease !important;
+}
+
+body.cv-site > header > div:first-child .cv-toolbar-tabs > a:hover,
+body.cv-site > header > div:first-child .cv-toolbar-tabs > a:focus-visible {
+  color: var(--cv-heading) !important;
+  background: var(--cv-surface-soft) !important;
+}
+
+body.cv-site > header > div:first-child .cv-toolbar-tabs > a:focus-visible {
+  outline: 2px solid var(--cv-accent) !important;
+  outline-offset: 2px !important;
+}
+
+@media (max-width: 760px) {
+  body.cv-site > header > div:first-child .cv-toolbar-tabs {
+    justify-content: flex-start !important;
+    gap: 2px !important;
+    padding-left: 2px !important;
+  }
+
+  body.cv-site > header > div:first-child .cv-toolbar-tabs > a {
+    min-height: 34px !important;
+    padding: 8px 9px !important;
+    font-size: 12px !important;
+  }
+}
