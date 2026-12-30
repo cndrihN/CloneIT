@@ -5841,3 +5841,55 @@ body.cv-site > footer {
     -webkit-text-fill-color: #ffffff !important;
   }
 }
+
+
+/* Hero section: charcoal canvas with the green glow kept to the right. */
+body.cv-site .cv-hero {
+  background: #292c2f !important;
+  color: #f1f3f2 !important;
+  border: 0 !important;
+}
+
+body.cv-site .cv-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -10%;
+  right: -9%;
+  width: 78vw;
+  height: 820px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 78% 42%, rgba(105, 160, 104, .46) 0%, rgba(62, 112, 70, .30) 30%, rgba(41, 44, 47, 0) 72%),
+    radial-gradient(ellipse at 100% 70%, rgba(40, 80, 48, .24) 0%, transparent 62%) !important;
+}
+
+body.cv-site .cv-hero-copy h1 {
+  color: #f4f5f3 !important;
+}
+
+body.cv-site .cv-hero-copy h1 em,
+body.cv-site .cv-hero-copy h1 em span {
+  color: #b5d2b4 !important;
+}
+
+body.cv-site .cv-hero-copy .eyebrow,
+body.cv-site .cv-hero-copy .eyebrow span {
+  color: #c0cec1 !important;
+}
+
+body.cv-site .cv-hero-copy .eyebrow .eyebrow-line {
+  background: #91bd91 !important;
+}
+
+body.cv-site .cv-hero-copy .cv-role {
+  color: #dce3de !important;
+}
+
+body.cv-site .cv-hero-copy .cv-role i {
+  color: #91a596 !important;
+}
+
+body.cv-site .cv-hero-copy .cv-intro {
+  color: #c0c9c3 !important;
+}
