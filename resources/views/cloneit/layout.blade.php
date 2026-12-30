@@ -3,7 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#f8faf8">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f8faf8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1a1c20" media="(prefers-color-scheme: dark)">
     <title>{{ $pageTitle ?? 'Casper N’drih | CV & Portfolio' }}</title>
     <meta name="description" content="{{ $pageDescription ?? 'Casper N’drih — Full-stack developer and IT infrastructure professional in Papua New Guinea.' }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/cloneit-mark.svg') }}">
