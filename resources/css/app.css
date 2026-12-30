@@ -5850,3 +5850,10 @@ body.cv-site > footer {
     background: #000000 !important;
   }
 }
+
+
+/* Ubuntu typography for the header wordmark and hero name only. */
+body.cv-site > header .cv-header-brand,
+body.cv-site .cv-hero-copy h1 .cv-hero-name {
+  font-family: "Ubuntu", sans-serif !important;
+}
