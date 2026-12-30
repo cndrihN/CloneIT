@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Interactive 3D project books. The ANERP book opens its intro page after a short pause.
+  // Interactive 3D project books. Every front-facing book opens on hover.
   document.querySelectorAll('[data-cv-book-carousel]').forEach((scene) => {
     const stage = scene.querySelector('.cv-book-stage');
     const books = Array.from(scene.querySelectorAll('.cv-book'));
@@ -85,20 +85,20 @@ document.addEventListener('DOMContentLoaded', () => {
     let pointerActive = false;
     let dragged = false;
     let suppressNextClick = false;
-    let pressedBookIndex = 0;
     let activeBook = books[0];
-    let introOpenTimer = null;
+    let hoveredBookIndex = null;
+    let hoverPointerType = null;
+    let pageOpenTimer = null;
     let navigationInProgress = false;
 
     const isMobile = () => window.matchMedia('(max-width: 760px)').matches;
     const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const wrapIndex = (value) => (value + books.length) % books.length;
     const pageCloseDuration = () => prefersReducedMotion() ? 0 : 430;
-
-    const clearIntroOpenTimer = () => {
-      if (introOpenTimer !== null) {
-        window.clearTimeout(introOpenTimer);
-        introOpenTimer = null;
+    const clearPageOpenTimer = () => {
+      if (pageOpenTimer !== null) {
+        window.clearTimeout(pageOpenTimer);
+        pageOpenTimer = null;
       }
     };
 
@@ -108,25 +108,31 @@ document.addEventListener('DOMContentLoaded', () => {
       book.setAttribute('aria-expanded', String(open));
     };
 
-    const scheduleIntroOpen = () => {
-      clearIntroOpenTimer();
-      const firstBook = books[0];
+    const openPage = (index, source = 'hover') => {
+      if (navigationInProgress || index !== activeIndex) return;
+      if (source === 'hover' && (hoveredBookIndex !== index || !['mouse', 'pen'].includes(hoverPointerType))) return;
 
+      clearPageOpenTimer();
+      setPageOpen(books[index], true);
+      if (live) {
+        live.textContent = `${books[index].querySelector('.cv-book-title')?.textContent || 'Project'} introduction page opened.`;
+      }
+    };
+
+    const schedulePageOpen = (index) => {
+      clearPageOpenTimer();
       if (
-        activeIndex !== 0 ||
         navigationInProgress ||
-        firstBook.classList.contains('is-page-open')
+        index !== activeIndex ||
+        hoveredBookIndex !== index ||
+        !['mouse', 'pen'].includes(hoverPointerType) ||
+        books[index].classList.contains('is-page-open')
       ) return;
 
-      introOpenTimer = window.setTimeout(() => {
-        introOpenTimer = null;
-        if (activeIndex !== 0 || navigationInProgress) return;
-
-        setPageOpen(firstBook, true);
-        if (live) {
-          live.textContent = 'ANERP introduction page opened. Swipe or drag to close the book and continue.';
-        }
-      }, 1000);
+      pageOpenTimer = window.setTimeout(() => {
+        pageOpenTimer = null;
+        openPage(index, 'hover');
+      }, 260);
     };
 
     const renderBooks = () => {
@@ -150,6 +156,7 @@ document.addEventListener('DOMContentLoaded', () => {
         book.style.setProperty('--book-layer', String(10 - distance));
         book.style.setProperty('--float-delay', `${index * -0.9}s`);
         book.setAttribute('aria-pressed', String(distance === 0));
+        book.setAttribute('aria-expanded', String(book.classList.contains('is-page-open')));
         book.classList.toggle('is-active', distance === 0);
         book.style.removeProperty('--book-drag-yaw');
       });
@@ -157,18 +164,15 @@ document.addEventListener('DOMContentLoaded', () => {
       activeBook = books[activeIndex];
       if (count) count.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(books.length).padStart(2, '0')}`;
       if (live) {
-        live.textContent = `${books[activeIndex].getAttribute('aria-label')}. Book ${activeIndex + 1} of ${books.length}.`;
+        live.textContent = `${activeBook.querySelector('.cv-book-title')?.textContent || 'Project'} book at the front. Hover to open its introduction.`;
       }
-
-      if (activeIndex === 0) scheduleIntroOpen();
-      else clearIntroOpenTimer();
     };
 
     const navigateToIndex = (requestedIndex) => {
       const nextIndex = wrapIndex(requestedIndex);
       if (navigationInProgress || nextIndex === activeIndex) return;
 
-      clearIntroOpenTimer();
+      clearPageOpenTimer();
       navigationInProgress = true;
 
       const currentBook = books[activeIndex];
@@ -178,12 +182,18 @@ document.addEventListener('DOMContentLoaded', () => {
         activeIndex = nextIndex;
         navigationInProgress = false;
         renderBooks();
+
+        // A book selected by hovering is allowed to open once it reaches the front.
+        if (hoveredBookIndex === activeIndex && ['mouse', 'pen'].includes(hoverPointerType)) {
+          schedulePageOpen(activeIndex);
+        }
       };
 
       if (mustClosePage) {
-        // Let the front cover close fully before moving the book carousel.
         setPageOpen(currentBook, false);
-        if (live) live.textContent = 'Closing the ANERP book before turning to the next project.';
+        if (live) {
+          live.textContent = `Closing ${currentBook.querySelector('.cv-book-title')?.textContent || 'the project'} before turning to the next book.`;
+        }
         window.setTimeout(finishNavigation, pageCloseDuration());
       } else {
         finishNavigation();
@@ -192,15 +202,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const step = (direction) => navigateToIndex(activeIndex + direction);
 
+    books.forEach((book, index) => {
+      book.addEventListener('pointerenter', (event) => {
+        hoveredBookIndex = index;
+        hoverPointerType = event.pointerType || 'mouse';
+        if (index === activeIndex && ['mouse', 'pen'].includes(hoverPointerType)) {
+          schedulePageOpen(index);
+        }
+      });
+
+      book.addEventListener('pointerleave', () => {
+        if (hoveredBookIndex === index) {
+          hoveredBookIndex = null;
+          hoverPointerType = null;
+          clearPageOpenTimer();
+        }
+      });
+
+      book.addEventListener('click', (event) => {
+        if (suppressNextClick) {
+          event.preventDefault();
+          return;
+        }
+
+        if (index === activeIndex) {
+          // A tap or keyboard activation opens the current book on touch devices too.
+          openPage(index, 'direct');
+        } else {
+          navigateToIndex(index);
+        }
+      });
+    });
+
     stage.addEventListener('pointerdown', (event) => {
-      if (navigationInProgress) return;
+      if (navigationInProgress || event.button !== 0) return;
       const book = event.target.closest('.cv-book');
-      if (!book || event.button !== 0) return;
+      if (!book) return;
 
-      const pressedBookIndex = books.indexOf(book);
-      if (pressedBookIndex < 0) return;
-
-      clearIntroOpenTimer();
+      clearPageOpenTimer();
       pointerStartX = event.clientX;
       pointerDeltaX = 0;
       pointerActive = true;
@@ -219,9 +258,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!pointerActive) return;
 
       pointerDeltaX = event.clientX - pointerStartX;
-      if (Math.abs(pointerDeltaX) > 5) dragged = true;
+      if (Math.abs(pointerDeltaX) > 5) {
+        dragged = true;
+        hoveredBookIndex = null;
+        hoverPointerType = null;
+        clearPageOpenTimer();
+      }
 
-      // When the ANERP cover is open, keep the book steady while the page closes.
+      // Keep an opened page still; the cover closes before carousel rotation.
       if (dragged && !activeBook?.classList.contains('is-page-open')) {
         const yaw = Math.max(-54, Math.min(54, pointerDeltaX * .65));
         activeBook.style.setProperty('--book-drag-yaw', `${yaw}deg`);
@@ -239,7 +283,6 @@ document.addEventListener('DOMContentLoaded', () => {
         step(pointerDeltaX < 0 ? 1 : -1);
       } else {
         activeBook?.style.removeProperty('--book-drag-yaw');
-        if (activeIndex === 0 && !navigationInProgress) scheduleIntroOpen();
       }
 
       try {
@@ -259,16 +302,6 @@ document.addEventListener('DOMContentLoaded', () => {
       pointerActive = false;
       stage.classList.remove('is-dragging');
       activeBook?.style.removeProperty('--book-drag-yaw');
-    });
-
-    books.forEach((book, index) => {
-      book.addEventListener('click', (event) => {
-        if (suppressNextClick) {
-          event.preventDefault();
-          return;
-        }
-        navigateToIndex(index);
-      });
     });
 
     stage.addEventListener('keydown', (event) => {
