@@ -5073,3 +5073,118 @@ body.cv-site .cv-book.is-page-open .cv-book-front {
     font-size: 3.7px !important;
   }
 }
+
+
+/* Skills section: replace the old skill cards with the technology carousel. */
+body.cv-site .cv-skills-section.cv-tech-strip {
+  padding: 86px 0 88px !important;
+  overflow: hidden !important;
+  background: var(--cv-section-bg) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body.cv-site .cv-skills-section.cv-tech-strip .container {
+  display: block !important;
+  gap: 0 !important;
+}
+
+body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-heading {
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+body.cv-site .cv-skills-section.cv-tech-strip .cv-strip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 !important;
+  color: var(--cv-heading) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.5px !important;
+}
+
+body.cv-site .cv-tech-step {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: #84cc16 !important;
+  color: #17210f !important;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0;
+}
+
+body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-hint {
+  color: var(--cv-subtle) !important;
+  font-size: 9px !important;
+  font-weight: 650;
+  letter-spacing: 1.15px;
+}
+
+body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-item {
+  color: #ffffff !important;
+  background: #111214 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-item > span:not(.cv-tech-logo) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-logo {
+  background: #f1f3f4 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-item {
+    color: #111214 !important;
+    background: #ffffff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-item > span:not(.cv-tech-logo) {
+    color: #111214 !important;
+    -webkit-text-fill-color: #111214 !important;
+  }
+
+  body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-logo {
+    background: #eef0f2 !important;
+  }
+}
+
+@media (max-width: 760px) {
+  body.cv-site .cv-skills-section.cv-tech-strip {
+    padding: 60px 0 64px !important;
+  }
+
+  body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-heading {
+    align-items: flex-start;
+    gap: 9px;
+    margin-bottom: 19px;
+  }
+
+  body.cv-site .cv-skills-section.cv-tech-strip .cv-strip-label {
+    font-size: 9px !important;
+    letter-spacing: 1px !important;
+  }
+
+  body.cv-site .cv-tech-step {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+  }
+
+  body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-hint {
+    font-size: 7px !important;
+    letter-spacing: .8px;
+  }
+}
