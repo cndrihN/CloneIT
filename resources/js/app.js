@@ -35,6 +35,9 @@ document.addEventListener('DOMContentLoaded', () => {
       .filter((item) => item.section);
 
     if (sectionTabs.length) {
+      const defaultTab = sectionTabs.find(({ link }) => link.hash === '#skills') || sectionTabs[0];
+      let pendingSection = null;
+
       const setActiveSectionTab = (activeLink) => {
         sectionTabs.forEach(({ link }) => {
           if (link === activeLink) {
@@ -45,25 +48,68 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       };
 
-      const updateActiveSectionTab = () => {
-        const marker = Math.min(window.innerHeight * 0.38, 320);
-        let activeLink = sectionTabs[0].link;
+      const getActivationLine = () => Math.min(Math.max(160, window.innerHeight * 0.38), 320);
 
-        sectionTabs.forEach(({ link, section }) => {
-          if (section.getBoundingClientRect().top <= marker) {
-            activeLink = link;
+      const isSectionAtActivationLine = (section) => {
+        const bounds = section.getBoundingClientRect();
+        const line = getActivationLine();
+        return bounds.top <= line && bounds.bottom > line;
+      };
+
+      const updateActiveSectionTab = () => {
+        // A click owns the selected state while the browser performs smooth scrolling.
+        // This prevents the section being left from immediately stealing the highlight.
+        if (pendingSection) {
+          if (isSectionAtActivationLine(pendingSection)) {
+            pendingSection = null;
+          } else {
+            return;
           }
-        });
+        }
+
+        const line = getActivationLine();
+        const passedSections = sectionTabs
+          .map(({ link, section }) => ({
+            link,
+            top: section.getBoundingClientRect().top
+          }))
+          .filter(({ top }) => top <= line)
+          .sort((a, b) => a.top - b.top);
+
+        // Sort by the sections' real page positions, not by toolbar link order.
+        const activeLink = passedSections.length
+          ? passedSections[passedSections.length - 1].link
+          : defaultTab.link;
 
         setActiveSectionTab(activeLink);
       };
 
-      sectionTabs.forEach(({ link }) => {
-        link.addEventListener('click', () => setActiveSectionTab(link));
+      sectionTabs.forEach(({ link, section }) => {
+        link.addEventListener('click', () => {
+          pendingSection = section;
+          setActiveSectionTab(link);
+
+          // If the destination is already at the activation line, no scroll lock is needed.
+          if (isSectionAtActivationLine(section)) {
+            pendingSection = null;
+          }
+        });
       });
 
       window.addEventListener('scroll', updateActiveSectionTab, { passive: true });
       window.addEventListener('resize', updateActiveSectionTab, { passive: true });
+      window.addEventListener('hashchange', () => {
+        const destination = sectionTabs.find(({ link }) => link.hash === window.location.hash);
+        if (!destination) return;
+
+        pendingSection = destination.section;
+        setActiveSectionTab(destination.link);
+        if (isSectionAtActivationLine(destination.section)) {
+          pendingSection = null;
+        }
+      });
+
+      setActiveSectionTab(defaultTab.link);
       updateActiveSectionTab();
     }
   }
