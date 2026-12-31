@@ -3097,7 +3097,11 @@ async function loadSVSViewportDetail(world,snapshot){
   if(!world||!snapshot||!world.isBuilt)return;
   const sequence=(world.visibleDetailRequest||0)+1;
   world.visibleDetailRequest=sequence;
-  const token=world.buildToken;
+  // Detail tiles belong to the currently active cached world generation.
+  // Do not reuse a stale token copied before the world build finished or was
+  // refreshed; tile workers would silently skip every request and leave the
+  // site status stuck at "Loading".
+  const token=svsWorldBuildToken;
   world.viewportFeatureKey=snapshot.areaKey;
   const compact=window.matchMedia('(max-width:760px)').matches||(navigator.hardwareConcurrency||8)<6;
   const maxImageryTiles=compact?128:192;
@@ -3105,7 +3109,13 @@ async function loadSVSViewportDetail(world,snapshot){
     loadSVSTerrariumTiles(snapshot.bounds,satelliteMapInstance,token,snapshot.demZoom),
     loadSVSSatelliteTexture(snapshot.bounds,token,snapshot.zoom,maxImageryTiles)
   ]);
-  if(token!==svsWorldBuildToken||svsGameWorld!==world||world.visibleDetailRequest!==sequence)return;
+  if(token!==svsWorldBuildToken||svsGameWorld!==world||world.visibleDetailRequest!==sequence){
+    if(svsGameWorld===world&&world.visibleDetailRequest===sequence){
+      world.visibleDetailText='Satellite detail refresh was interrupted; select the site again to retry.';
+      refreshSVSCachedWorldStatus(world);
+    }
+    return;
+  }
   let imagery=imageryResult.status==='fulfilled'?imageryResult.value:null;
   if(!imagery){
     const fallbackZoom=Math.max(9,snapshot.zoom-1);
