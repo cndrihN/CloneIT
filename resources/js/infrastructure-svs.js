@@ -1698,6 +1698,37 @@ function svsWorldCurve(parent,points,radius,material,segments=44){
   const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,segments,radius,7,false),material);
   mesh.castShadow=false;parent.add(mesh);return mesh;
 }
+function svsWorldRoadStrip(parent,points,width,material,markingMaterial){
+  const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(p[0],p[1],p[2])));
+  const divisions=Math.max(48,points.length*4);
+  const vertices=[],indices=[];
+  for(let i=0;i<=divisions;i++){
+    const t=i/divisions,p=curve.getPoint(t),tangent=curve.getTangent(t);
+    const sideX=-tangent.z,sideZ=tangent.x;
+    const length=Math.hypot(sideX,sideZ)||1;
+    const half=width*.5;
+    const y=svsWorldHeight(p.x,p.z)+.48;
+    vertices.push(p.x+sideX/length*half,y,p.z+sideZ/length*half);
+    vertices.push(p.x-sideX/length*half,y,p.z-sideZ/length*half);
+    if(i<divisions){
+      const a=i*2,b=a+1,c=a+2,d=a+3;
+      indices.push(a,b,c,b,d,c);
+    }
+  }
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  geometry.setIndex(indices);geometry.computeVertexNormals();
+  const road=new THREE.Mesh(geometry,material);road.receiveShadow=true;parent.add(road);
+  // Dashed centre paint follows the same Catmull-Rom path, including its bends.
+  for(let i=2;i<divisions-2;i+=13){
+    const t=i/divisions,p=curve.getPoint(t),tangent=curve.getTangent(t);
+    const dash=new THREE.Mesh(new THREE.BoxGeometry(.16,.035,2.9),markingMaterial);
+    dash.position.set(p.x,svsWorldHeight(p.x,p.z)+.56,p.z);
+    dash.rotation.y=Math.atan2(tangent.x,tangent.z);
+    parent.add(dash);
+  }
+  return road;
+}
 function svsWorldAddDish(parent,x,y,z){
   const mast=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,1.05,12),svsWorldMat('#52616a',.45,.5));
   mast.position.set(x,y+.48,z);parent.add(mast);
@@ -1816,31 +1847,27 @@ function svsWorldBuildTown(scene,site,index){
     }
   }
   // Local streets in each town use the terrain height rather than floating over the map.
-  const roadMat=svsWorldMat('#59615b',.96),roadEdge=svsWorldMat('#c4c0a9',.93);
+  const roadMat=svsWorldMat('#444b49',.98),roadMark=svsWorldMat('#e9dfb9',.78);
   for(let offset of [-31,-10,11,32]){
-    const points=[],edgePoints=[];
+    const points=[];
     for(let step=0;step<=16;step++){
-      const t=-53+step*6.625;
-      const x=center.x+t,z=center.z+offset;
-      const y=svsWorldHeight(x,z)+.7;
-      points.push([x,y,z]);edgePoints.push([x,y+.08,z+.78]);
+      const t=-53+step*6.625,x=center.x+t,z=center.z+offset;
+      points.push([x,svsWorldHeight(x,z)+.5,z]);
     }
-    svsWorldCurve(scene,points,.92,roadMat,48);
-    svsWorldCurve(scene,edgePoints,.08,roadEdge,48);
+    svsWorldRoadStrip(scene,points,4.2,roadMat,roadMark);
     const cross=[];
     for(let step=0;step<=16;step++){
       const t=-53+step*6.625,x=center.x+offset,z=center.z+t;
-      cross.push([x,svsWorldHeight(x,z)+.73,z]);
+      cross.push([x,svsWorldHeight(x,z)+.5,z]);
     }
-    svsWorldCurve(scene,cross,.82,roadMat,48);
+    svsWorldRoadStrip(scene,cross,3.8,roadMat,roadMark);
   }
-  // A wider arterial/approach road on the edge of the town.
   const arterial=[];
   for(let n=0;n<=26;n++){
     const t=-67+n*5.15,x=center.x+t,z=center.z+47+Math.sin(n*.3)*3;
-    arterial.push([x,svsWorldHeight(x,z)+.85,z]);
+    arterial.push([x,svsWorldHeight(x,z)+.5,z]);
   }
-  svsWorldCurve(scene,arterial,1.45,roadMat,72);
+  svsWorldRoadStrip(scene,arterial,6.2,roadMat,roadMark);
 }
 function svsWorldBuildLandmarks(scene){
   const siteMaterials={
@@ -1924,9 +1951,9 @@ function initializeSVSGameWorld(){
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
   const scene=new THREE.Scene();
-  scene.fog=new THREE.FogExp2('#9ab8bf',.00105);
-  const camera=new THREE.PerspectiveCamera(48,1,.5,1200);
-  camera.position.set(0,300,500);
+  scene.fog=new THREE.FogExp2('#b7d0d1',.00072);
+  const camera=new THREE.PerspectiveCamera(55,1,.5,1400);
+  camera.position.set(0,520,700);
   scene.add(new THREE.HemisphereLight('#e6f4ff','#445d42',1.6));
   const sun=new THREE.DirectionalLight('#fff1d7',3.1);
   sun.position.set(-150,260,170);sun.castShadow=true;
@@ -1939,7 +1966,7 @@ function initializeSVSGameWorld(){
   const sky=new THREE.Mesh(new THREE.SphereGeometry(780,32,20),new THREE.ShaderMaterial({
     side:THREE.BackSide,depthWrite:false,
     vertexShader:'varying vec3 vSkyPosition; void main(){vec4 worldPosition=modelMatrix*vec4(position,1.0);vSkyPosition=worldPosition.xyz;gl_Position=projectionMatrix*viewMatrix*worldPosition;}',
-    fragmentShader:'varying vec3 vSkyPosition; void main(){float h=normalize(vSkyPosition).y;vec3 horizon=vec3(0.62,0.79,0.84);vec3 upper=vec3(0.035,0.105,0.19);vec3 zenith=vec3(0.015,0.035,0.09);vec3 col=mix(horizon,upper,smoothstep(-0.08,0.64,h));col=mix(col,zenith,smoothstep(0.52,1.0,h));gl_FragColor=vec4(col,1.0);}'
+    fragmentShader:'varying vec3 vSkyPosition; void main(){float h=normalize(vSkyPosition).y;vec3 horizon=vec3(0.69,0.84,0.88);vec3 upper=vec3(0.17,0.39,0.57);vec3 zenith=vec3(0.055,0.14,0.25);vec3 col=mix(horizon,upper,smoothstep(-0.08,0.64,h));col=mix(col,zenith,smoothstep(0.52,1.0,h));gl_FragColor=vec4(col,1.0);}'
   }));
   scene.add(sky);
   const starPositions=[];
@@ -1985,12 +2012,17 @@ function initializeSVSGameWorld(){
     const end=new THREE.Vector3(b.x,svsWorldHeight(b.x,b.z)+8,b.z);
     const mid=new THREE.Vector3((a.x+b.x)/2,Math.max(start.y,end.y)+72,(a.z+b.z)/2);
     const curve=new THREE.QuadraticBezierCurve3(start,mid,end);
-    const points=curve.getPoints(120);
-    const casing=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineDashedMaterial({color:'#fff7f7',dashSize:9,gapSize:4,transparent:true,opacity:.98}));
-    casing.computeLineDistances();scene.add(casing);
-    const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineDashedMaterial({color:'#ef3038',dashSize:8,gapSize:4,transparent:false}));
-    line.computeLineDistances();scene.add(line);
-    const packet=new THREE.Mesh(new THREE.SphereGeometry(1.45,12,10),new THREE.MeshBasicMaterial({color:'#ff5360'}));
+    const casingTube=new THREE.Mesh(new THREE.TubeGeometry(curve,120,.82,8,false),new THREE.MeshBasicMaterial({color:'#fff8f7',transparent:true,opacity:.9}));
+    scene.add(casingTube);
+    // Short red capsules on top of the pale casing create a clear dashed logical VPN path.
+    for(let dash=0;dash<42;dash++){
+      const t0=dash/42,t1=Math.min(1,t0+.014);
+      const a=curve.getPoint(t0),b=curve.getPoint(t1),middle=curve.getPoint((t0+t1)/2);
+      const segmentCurve=new THREE.CatmullRomCurve3([a,middle,b]);
+      const dashMesh=new THREE.Mesh(new THREE.TubeGeometry(segmentCurve,5,.54,7,false),new THREE.MeshBasicMaterial({color:'#ef3038'}));
+      scene.add(dashMesh);
+    }
+    const packet=new THREE.Mesh(new THREE.SphereGeometry(1.8,12,10),new THREE.MeshBasicMaterial({color:'#ff5360'}));
     scene.add(packet);vpnLinks.push({curve,packet,offset:index*.5});
   });
 
@@ -2003,18 +2035,18 @@ function initializeSVSGameWorld(){
   });
 
   // Soft volumetric-looking cloud banks drift above the towns and out to sea.
-  const cloudMat=new THREE.MeshStandardMaterial({color:'#f1f6f3',roughness:1,transparent:true,opacity:.78,depthWrite:false});
-  const cloudGeometry=new THREE.SphereGeometry(1,12,9),clouds=[];
-  for(let n=0;n<12;n++){
+  const cloudMat=new THREE.MeshStandardMaterial({color:'#f6fbf8',roughness:1,transparent:true,opacity:.82,depthWrite:false});
+  const cloudGeometry=new THREE.SphereGeometry(1,14,10),clouds=[];
+  for(let n=0;n<18;n++){
     const cloud=new THREE.Group();
-    const scale=8+svsWorldRand(23,n,1)*9;
-    for(let puff=0;puff<5;puff++){
+    const scale=9+svsWorldRand(23,n,1)*12;
+    for(let puff=0;puff<7;puff++){
       const mesh=new THREE.Mesh(cloudGeometry,cloudMat);
-      mesh.position.set((puff-2)*scale*.7,(puff%2)*scale*.12,Math.sin(puff*2)*scale*.28);
-      mesh.scale.set(scale*(.8+svsWorldRand(30,n,puff)),scale*.28,scale*.5);cloud.add(mesh);
+      mesh.position.set((puff-3)*scale*.52,(puff%3)*scale*.14,Math.sin(puff*1.7)*scale*.32);
+      mesh.scale.set(scale*(.72+svsWorldRand(30,n,puff)*.42),scale*.38,scale*(.42+svsWorldRand(33,n,puff)*.2));cloud.add(mesh);
     }
-    cloud.position.set(-265+svsWorldRand(37,n,2)*530,72+svsWorldRand(40,n,3)*28,-140+svsWorldRand(43,n,4)*280);
-    scene.add(cloud);clouds.push({cloud,speed:.55+svsWorldRand(47,n,5)*.4});
+    cloud.position.set(-285+svsWorldRand(37,n,2)*570,58+svsWorldRand(40,n,3)*27,-150+svsWorldRand(43,n,4)*300);
+    scene.add(cloud);clouds.push({cloud,speed:.38+svsWorldRand(47,n,5)*.48});
   }
 
   const controls=new OrbitControls(camera,canvasWorld);
@@ -2081,7 +2113,7 @@ function focusSVSWorldSite(id){
   if(!svsGameWorld)return;
   const world=svsGameWorld,controls=world.controls,camera=world.camera;
   if(id==='all'||!svsWorldSitePositions[id]){
-    controls.target.set(0,8,0);camera.position.set(0,300,500);
+    controls.target.set(0,8,0);camera.position.set(0,520,700);
     byId('infra-world-focus-label').textContent='PAPUA NEW GUINEA · REGIONAL OVERVIEW';
   }else{
     const pos=svsWorldSitePositions[id],height=svsWorldHeight(pos.x,pos.z);
