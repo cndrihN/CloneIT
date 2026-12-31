@@ -58,6 +58,14 @@ const modelWrap = canvas.parentElement;
 let renderer, camera, scene, controls, modelRoot, buildingRoot, animatedPath, signalDots = [], resizeObserver;
 let autoRotate = true;
 let autoRotateBeforeInterior = true;
+let navigationMode = 'orbit';
+let playerAvatar = null;
+let playerYaw = 0, playerPitch = -0.04;
+let playerPosition = new THREE.Vector3(0,.08,1.28);
+let lookPointerId = null, lookPointerLast = null;
+let selectedEquipment = null, equipmentHelper = null;
+let rackIndicators = [];
+const movementInput = {forward:0,backward:0,left:0,right:0,sprint:false};
 const clock = new THREE.Clock();
 
 function mat(color, roughness = .7, metalness = 0) {
@@ -400,32 +408,34 @@ function updateSatelliteLinks(elapsed) {
   });
 }
 function addServerRack(parent,x,z,label,scale=1) {
-  const rack=new THREE.Group();
-  rack.position.set(x,.1,z);
-  rack.scale.setScalar(scale);
-  const frame=ownedMat('#69747a',.34,.8);
-  const front=ownedMat('#171d22',.52,.28);
-  const metal=ownedMat('#aeb7b8',.38,.65);
-  const server=ownedMat('#303b42',.38,.5);
+  const rack=new THREE.Group();rack.position.set(x,.1,z);rack.scale.setScalar(scale);
+  const frame=ownedMat('#69747a',.34,.8),front=ownedMat('#171d22',.52,.28);
+  const metal=ownedMat('#aeb7b8',.38,.65),server=ownedMat('#303b42',.38,.5),vent=ownedMat('#10171b',.5,.25);
   addBox(rack,1.04,2.45,.82,0,1.28,0,frame);
   addBox(rack,.9,2.27,.07,0,1.28,.43,front);
   addBox(rack,.045,2.28,.08,-.43,1.28,.47,metal,false);
   addBox(rack,.045,2.28,.08,.43,1.28,.47,metal,false);
-  for(let unit=0;unit<7;unit++) {
+  for(let unit=0;unit<7;unit++){
     const y=.34+unit*.29;
     addBox(rack,.78,.205,.075,0,y,.5,server,false);
     addBox(rack,.58,.018,.012,0,y+.045,.545,metal,false);
-    for(let led=0;led<3;led++) {
-      const lamp=new THREE.Mesh(new THREE.SphereGeometry(.022,8,8),ownedMat(led===0?'#82d6a0':'#82b9dc',.3));
-      lamp.position.set(.27-led*.075,y,.56); rack.add(lamp);
+    for(let drive=0;drive<4;drive++){
+      addBox(rack,.105,.072,.018,-.24+drive*.125,y-.035,.552,vent,false);
+      addBox(rack,.018,.045,.012,-.24+drive*.125,y-.035,.565,metal,false);
+    }
+    for(let ventLine=0;ventLine<4;ventLine++)addBox(rack,.13,.012,.012,-.35,y-.055+ventLine*.032,.552,metal,false);
+    for(let led=0;led<3;led++){
+      const indicator=new THREE.Mesh(new THREE.SphereGeometry(.022,8,8),new THREE.MeshBasicMaterial({color:led===0?'#70e19b':'#72b9ec',transparent:true,opacity:.9}));
+      indicator.position.set(.27-led*.075,y,.57);rack.add(indicator);rackIndicators.push({mesh:indicator,phase:unit*.37+led*.52});
     }
   }
+  for(let row=0;row<11;row++)addBox(rack,.012,.075,.012,-.47,.34+row*.18,-.02,metal,false);
+  addBox(rack,.12,1.95,.12,.49,1.25,-.18,vent,false);
+  for(let outlet=0;outlet<6;outlet++)addBox(rack,.035,.045,.025,.49,.48+outlet*.27,-.105,metal,false);
   const rackLabel=makeLabel(label,'#e8f2ed','#27352f');
-  rackLabel.scale.set(1.15,.28,1);
-  rackLabel.position.set(0,2.66,.52);
-  rack.add(rackLabel);
-  parent.add(rack);
-  return rack;
+  rackLabel.scale.set(1.15,.28,1);rackLabel.position.set(0,2.66,.52);rack.add(rackLabel);
+  rack.userData.deviceInfo={title:label,category:'Server rack',details:'Illustrative rack with seven equipment positions, drive bays, status indicators and a side-mounted power distribution unit. Production hostnames and confidential configurations are not shown.'};
+  parent.add(rack);return rack;
 }
 function addRouterPanel(parent,x,y,z,title,kind='mikrotik') {
   const device=new THREE.Group();
@@ -441,6 +451,12 @@ function addRouterPanel(parent,x,y,z,title,kind='mikrotik') {
   }
   const label=makeLabel(title,'#e9f1eb','#26342d');
   label.scale.set(1.5,.36,1);label.position.set(0,.27,.12);device.add(label);
+  device.userData.deviceInfo={
+    title,category:kind==='starlink'?'Starlink router':'Network equipment',
+    details:kind==='starlink'
+      ? 'Illustrative bypass-mode Starlink router handing the WAN connection to the branch MikroTik gateway.'
+      : 'Illustrative MikroTik network device. Production configuration, management addresses, keys and routing details are intentionally omitted.'
+  };
   parent.add(device);
   return device;
 }
@@ -448,34 +464,53 @@ function addCable(parent,points,color='#85b6c7') {
   const curve=new THREE.CatmullRomCurve3(points.map(point=>new THREE.Vector3(...point)));
   const cable=new THREE.Mesh(new THREE.TubeGeometry(curve,28,.024,7,false),ownedMat(color,.38,.25));
   parent.add(cable);
+  for(const offset of [.16,.66]){
+    const packet=new THREE.Mesh(new THREE.SphereGeometry(.055,10,8),new THREE.MeshBasicMaterial({color}));
+    parent.add(packet);signalDots.push({mesh:packet,curve,offset,speed:.24});
+  }
+  return cable;
 }
 function buildInterior(site) {
-  interiorRoot=new THREE.Group();
-  interiorRoot.visible=false;
-  modelRoot.add(interiorRoot);
-  const floorMat=ownedMat('#c4cbc1',.88);
+  interiorRoot=new THREE.Group();interiorRoot.visible=false;modelRoot.add(interiorRoot);
+  const floorMat=ownedMat('#c4cbc1',.88),roomWall=ownedMat('#b8c4bb',.92);
+  const roomTrim=ownedMat('#71837a',.72),lightMat=ownedMat('#d9edc9',.28,.08);
   addBox(interiorRoot,4.5,.09,3.6,0,.06,-.08,floorMat,false);
-  if(site.building==='office') {
-    addServerRack(interiorRoot,-1.55,.2,'SERVER RACK',.9);
-    addServerRack(interiorRoot,0,.2,'NETWORK CORE',.9);
-    addServerRack(interiorRoot,1.55,.2,'STORAGE / UPS',.9);
+  addBox(interiorRoot,4.5,2.82,.09,0,1.48,-1.88,roomWall,false);
+  addBox(interiorRoot,.09,2.82,3.6,-2.2,1.48,-.08,roomWall,false);
+  addBox(interiorRoot,.09,2.82,3.6,2.2,1.48,-.08,roomWall,false);
+  addBox(interiorRoot,4.3,.08,.08,0,2.78,-1.77,roomTrim,false);
+  for(const x of [-1.2,0,1.2]){
+    addBox(interiorRoot,.72,.045,.16,x,2.73,-.95,lightMat,false);
+    const lamp=new THREE.PointLight('#d8edce',.32,3.2,2);lamp.position.set(x,2.55,-.85);interiorRoot.add(lamp);
+  }
+  if(site.building==='office'){
+    const rackA=addServerRack(interiorRoot,-1.55,.16,'SERVER RACK A',.9);
+    const rackB=addServerRack(interiorRoot,0,.16,'NETWORK CORE',.9);
+    const rackC=addServerRack(interiorRoot,1.55,.16,'STORAGE / UPS',.9);
+    rackA.userData.deviceInfo.details='Illustrative head-office server rack with seven rack positions, drive bays, status LEDs and cable management. No production hostnames or operational details are shown.';
+    rackB.userData.deviceInfo.details='Illustrative central network rack representing distribution equipment serving office users and both branch VPN tunnels.';
+    rackC.userData.deviceInfo.details='Illustrative storage and UPS rack. Battery status and server health are visual animations, not live SVS telemetry.';
     addRouterPanel(interiorRoot,-1.15,2.35,1.05,'MIKROTIK RB1100AHx4');
     addRouterPanel(interiorRoot,1.05,2.35,1.05,'CORE SWITCH','mikrotik');
     addCable(interiorRoot,[[-1.15,2.18,.8],[-1.15,1.7,.6],[-.55,1.45,.45],[0,1.25,.45]],'#85b6c7');
     addCable(interiorRoot,[[1.05,2.18,.8],[1.05,1.7,.65],[.55,1.45,.45],[0,1.25,.45]],'#a9cc85');
     addCable(interiorRoot,[[0,1.2,.45],[.75,1.12,.5],[1.5,1.15,.4]],'#e2bc83');
-  } else {
-    addServerRack(interiorRoot,-1.05,-.05,'BRANCH NETWORK',.86);
+    const patchMat=ownedMat('#27343a',.44,.45);
+    addBox(interiorRoot,3.85,.32,.22,0,2.94,-1.45,patchMat);
+    for(let port=0;port<18;port++)addBox(interiorRoot,.105,.11,.035,-1.78+port*.21,2.94,-1.31,ownedMat(port%3===0?'#84dba4':'#8bb5d0',.35,.2),false);
+    const pdu=addBox(interiorRoot,.2,2.08,.12,2.02,1.35,-.12,roomTrim);
+    pdu.userData.deviceInfo={title:'Rack power distribution',category:'Power',details:'Illustrative vertical rack PDU with monitored outlet indicators. Electrical feeds and load values are not connected to live systems.'};
+  }else{
+    const branchRack=addServerRack(interiorRoot,-1.05,-.05,'BRANCH NETWORK',.86);
+    branchRack.userData.deviceInfo.details='Illustrative branch network rack containing local switching and gateway equipment.';
     addRouterPanel(interiorRoot,.95,1.65,1.1,'MIKROTIK VPN CLIENT');
     addRouterPanel(interiorRoot,.95,1.18,1.1,'STARLINK BYPASS','starlink');
     addCable(interiorRoot,[[-.6,1.4,.46],[0,1.4,.55],[.7,1.58,.9]],'#85b6c7');
     addCable(interiorRoot,[[.7,1.24,.9],[.2,.95,.75],[-.65,.95,.45]],'#a9cc85');
     addCable(interiorRoot,[[-1.05,.65,.35],[-.3,.62,.75],[.5,.62,.85]],'#e2bc83');
   }
-  const roomTitle=makeLabel(site.building==='office'?'HEAD OFFICE SERVER ROOM':'BRANCH NETWORK EQUIPMENT','#eff6ed','#24352a');
-  roomTitle.scale.set(2.6,.56,1);
-  roomTitle.position.set(0,site.building==='office'?5.9:3.05,-1.45);
-  interiorRoot.add(roomTitle);
+  const roomTitle=makeLabel(site.building==='office'?'LAE HO · SERVER ROOM':'BRANCH NETWORK EQUIPMENT','#eff6ed','#24352a');
+  roomTitle.scale.set(2.5,.54,1);roomTitle.position.set(0,3.28,-1.53);interiorRoot.add(roomTitle);
 }
 function addPalmTree(parent,x,z,scale=1) {
   const palm=new THREE.Group();
@@ -782,6 +817,13 @@ function clearModel() {
 }
 function buildModel(site) {
   clearModel();
+  rackIndicators=[];
+  playerAvatar=null;
+  equipmentHelper=null;
+  selectedEquipment=null;
+  navigationMode='orbit';
+  resetMovementInput();
+  updateNavigationButtons();
   if(site.id==='kokopo') {
     buildKokopoCompound();
   } else if(site.id==='hagen') {
@@ -854,6 +896,133 @@ function setInteriorMode(open,animate=true) {
   byId('infra-explore-interior').textContent=interiorMode?'Exterior view':'Explore interior';
   byId('infra-explore-interior').classList.toggle('active',interiorMode);
 }
+function resetMovementInput(){Object.keys(movementInput).forEach(key=>movementInput[key]=false);}
+function updateNavigationButtons(){
+  document.querySelectorAll('[data-navigation-mode]').forEach(button=>{
+    button.classList.toggle('active',button.dataset.navigationMode===navigationMode);
+    button.setAttribute('aria-pressed',String(button.dataset.navigationMode===navigationMode));
+  });
+  const pad=byId('infra-walk-pad');if(pad)pad.hidden=navigationMode==='orbit';
+  const hint=byId('infra-navigation-hint');
+  if(hint)hint.textContent=navigationMode==='first-person'
+    ? 'Walk: WASD / arrow keys or touch pad. Drag the scene to look around. Tap equipment to inspect.'
+    : navigationMode==='third-person'
+      ? 'Follow camera: move with WASD / arrow keys or touch pad. Drag to rotate the view.'
+      : 'Orbit: drag to rotate, pinch or scroll to zoom. Choose First person or Third person to explore.';
+}
+function ensurePlayerAvatar(){
+  if(playerAvatar||!modelRoot)return;
+  playerAvatar=new THREE.Group();playerAvatar.name='SVS walkthrough avatar';
+  const uniform=ownedMat('#263b32',.74),trim=ownedMat('#d0d9d0',.58),skin=ownedMat('#c69b7a',.84);
+  const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.23,.58,4,8),uniform);torso.position.y=1.03;torso.castShadow=true;playerAvatar.add(torso);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.17,12,10),skin);head.position.y=1.57;head.castShadow=true;playerAvatar.add(head);
+  for(const side of [-1,1]){
+    const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.07,.42,3,7),trim);arm.position.set(side*.31,1.05,0);arm.rotation.z=side*.1;playerAvatar.add(arm);
+    const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.085,.42,3,7),darkMat);leg.position.set(side*.12,.39,0);playerAvatar.add(leg);
+  }
+  playerAvatar.visible=false;modelRoot.add(playerAvatar);
+}
+function setSelectedEquipment(target){
+  let object=target;while(object&&!object.userData.deviceInfo)object=object.parent;
+  if(!object||!object.userData.deviceInfo)return false;
+  selectedEquipment=object;
+  if(equipmentHelper){modelRoot.remove(equipmentHelper);equipmentHelper.geometry?.dispose();equipmentHelper.material?.dispose();}
+  equipmentHelper=new THREE.BoxHelper(object,0x84cc16);
+  equipmentHelper.material.depthTest=false;equipmentHelper.material.transparent=true;equipmentHelper.material.opacity=.98;equipmentHelper.renderOrder=999;
+  modelRoot.add(equipmentHelper);
+  const info=object.userData.deviceInfo;
+  byId('infra-equipment-title').textContent=info.title;
+  byId('infra-equipment-category').textContent=info.category||'Infrastructure equipment';
+  byId('infra-equipment-description').textContent=info.details||'Illustrative equipment model; no live production configuration is exposed.';
+  byId('infra-equipment-info').hidden=false;
+  return true;
+}
+function inspectEquipmentAtPointer(event){
+  if(!interiorRoot||!camera)return false;
+  const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return false;
+  pointerNdc.x=((event.clientX-rect.left)/rect.width)*2-1;
+  pointerNdc.y=-((event.clientY-rect.top)/rect.height)*2+1;
+  raycaster.setFromCamera(pointerNdc,camera);
+  for(const hit of raycaster.intersectObject(interiorRoot,true)){if(setSelectedEquipment(hit.object))return true;}
+  return false;
+}
+function createNavigationMode(mode){
+  if(mode==='orbit'){
+    navigationMode='orbit';resetMovementInput();
+    if(playerAvatar)playerAvatar.visible=false;
+    controls.enabled=true;controls.autoRotate=autoRotate;
+    if(interiorMode)setInteriorMode(false,true);else resetModel();
+    updateNavigationButtons();return;
+  }
+  if(!camera||!controls||!modelRoot)return;
+  navigationMode=mode;if(!interiorMode)setInteriorMode(true,false);
+  autoRotate=false;controls.autoRotate=false;controls.enabled=false;
+  ensurePlayerAvatar();playerPosition.set(0,.08,1.28);playerYaw=0;playerPitch=-.04;resetMovementInput();
+  if(playerAvatar)playerAvatar.visible=mode==='third-person';
+  updateNavigationButtons();updateWalkCamera();
+}
+function updateWalkCamera(){
+  if(navigationMode==='orbit'||!camera||!controls)return;
+  if(navigationMode==='first-person'){
+    camera.position.set(playerPosition.x,playerPosition.y+1.58,playerPosition.z);
+    const direction=new THREE.Vector3(Math.sin(playerYaw)*Math.cos(playerPitch),Math.sin(playerPitch),-Math.cos(playerYaw)*Math.cos(playerPitch));
+    camera.lookAt(camera.position.clone().add(direction));
+  }else{
+    const distance=3.25;
+    camera.position.set(playerPosition.x-Math.sin(playerYaw)*distance,playerPosition.y+2.15,playerPosition.z+Math.cos(playerYaw)*distance);
+    camera.lookAt(playerPosition.x,playerPosition.y+1.08,playerPosition.z);
+    if(playerAvatar){playerAvatar.position.set(playerPosition.x,playerPosition.y,playerPosition.z);playerAvatar.rotation.y=playerYaw;}
+  }
+}
+function walkPositionBlocked(x,z){
+  if(x < -1.98 || x > 1.98 || z < -1.52 || z > 1.43)return true;
+  const obstacles=activeSite.building==='office'
+    ? [{x:-1.55,z:.16,halfW:.51,halfD:.47},{x:0,z:.16,halfW:.51,halfD:.47},{x:1.55,z:.16,halfW:.51,halfD:.47}]
+    : [{x:-1.05,z:-.05,halfW:.49,halfD:.45}];
+  const radius=.2;
+  return obstacles.some(box=>x>box.x-box.halfW-radius&&x<box.x+box.halfW+radius&&z>box.z-box.halfD-radius&&z<box.z+box.halfD+radius);
+}
+function updateWalkNavigation(delta){
+  if(navigationMode==='orbit'||!camera||!controls)return;
+  let forward=(movementInput.forward?1:0)-(movementInput.backward?1:0);
+  let strafe=(movementInput.right?1:0)-(movementInput.left?1:0);
+  if(!forward&&!strafe){updateWalkCamera();return;}
+  const magnitude=Math.hypot(forward,strafe)||1;forward/=magnitude;strafe/=magnitude;
+  const speed=movementInput.sprint?2.65:1.85;
+  const fx=Math.sin(playerYaw),fz=-Math.cos(playerYaw),rx=Math.cos(playerYaw),rz=Math.sin(playerYaw);
+  const dx=(fx*forward+rx*strafe)*speed*delta,dz=(fz*forward+rz*strafe)*speed*delta;
+  const nx=playerPosition.x+dx;if(!walkPositionBlocked(nx,playerPosition.z))playerPosition.x=nx;
+  const nz=playerPosition.z+dz;if(!walkPositionBlocked(playerPosition.x,nz))playerPosition.z=nz;
+  updateWalkCamera();
+}
+function closeEquipmentInfo(){
+  byId('infra-equipment-info').hidden=true;
+  if(equipmentHelper){modelRoot.remove(equipmentHelper);equipmentHelper.geometry?.dispose();equipmentHelper.material?.dispose();equipmentHelper=null;}
+  selectedEquipment=null;
+}
+document.querySelectorAll('[data-navigation-mode]').forEach(button=>button.addEventListener('click',()=>createNavigationMode(button.dataset.navigationMode)));
+document.querySelectorAll('[data-walk-move]').forEach(button=>{
+  const direction=button.dataset.walkMove;
+  const down=event=>{event.preventDefault();movementInput[direction]=true;button.classList.add('pressed');};
+  const up=event=>{event.preventDefault();movementInput[direction]=false;button.classList.remove('pressed');};
+  button.addEventListener('pointerdown',down);
+  ['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(name=>button.addEventListener(name,up));
+});
+byId('infra-equipment-close').addEventListener('click',closeEquipmentInfo);
+document.addEventListener('keydown',event=>{
+  const target=event.target;if(target&&(target.tagName==='INPUT'||target.tagName==='TEXTAREA'||target.isContentEditable))return;
+  const mapping={KeyW:'forward',ArrowUp:'forward',KeyS:'backward',ArrowDown:'backward',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};
+  const movement=mapping[event.code];
+  if(movement&&navigationMode!=='orbit'){event.preventDefault();movementInput[movement]=true;}
+  if(event.code==='ShiftLeft'||event.code==='ShiftRight')movementInput.sprint=true;
+  if(event.code==='Escape'&&navigationMode!=='orbit')createNavigationMode('orbit');
+});
+document.addEventListener('keyup',event=>{
+  const mapping={KeyW:'forward',ArrowUp:'forward',KeyS:'backward',ArrowDown:'backward',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right'};
+  const movement=mapping[event.code];if(movement)movementInput[movement]=false;
+  if(event.code==='ShiftLeft'||event.code==='ShiftRight')movementInput.sprint=false;
+});
+window.addEventListener('blur',resetMovementInput);
 function animateCameraTo(position,target,duration=1200) {
   if(!camera||!controls)return;
   const fromPosition=camera.position.clone();
@@ -869,7 +1038,7 @@ function animateCameraTo(position,target,duration=1200) {
     controls.target.lerpVectors(fromTarget,toTarget,eased);
     controls.update();
     if(raw<1) requestAnimationFrame(step);
-    else controls.enabled=true;
+    else controls.enabled=navigationMode==='orbit';
   };
   requestAnimationFrame(step);
 }
@@ -877,19 +1046,36 @@ function enterBuildingInterior() {
   setInteriorMode(!interiorMode,true);
 }
 byId('infra-explore-interior').addEventListener('click',enterBuildingInterior);
-canvas.addEventListener('pointerdown',event=>{modelPointerStart={x:event.clientX,y:event.clientY};});
-canvas.addEventListener('pointerup',event=>{
+canvas.addEventListener('pointerdown',event=>{
+  if(navigationMode!=='orbit'){
+    lookPointerId=event.pointerId;lookPointerLast={x:event.clientX,y:event.clientY,startX:event.clientX,startY:event.clientY};
+    canvas.setPointerCapture?.(event.pointerId);return;
+  }
+  modelPointerStart={x:event.clientX,y:event.clientY};
+});
+canvas.addEventListener('pointermove',event=>{
+  if(navigationMode==='orbit'||lookPointerId!==event.pointerId||!lookPointerLast)return;
+  const dx=event.clientX-lookPointerLast.x,dy=event.clientY-lookPointerLast.y;
+  lookPointerLast.x=event.clientX;lookPointerLast.y=event.clientY;
+  playerYaw-=dx*.006;playerPitch=Math.max(-.72,Math.min(.48,playerPitch-dy*.0045));updateWalkCamera();
+});
+const finishCanvasPointer=event=>{
+  if(navigationMode!=='orbit'&&lookPointerId===event.pointerId&&lookPointerLast){
+    const distance=Math.hypot(event.clientX-lookPointerLast.startX,event.clientY-lookPointerLast.startY);
+    lookPointerId=null;lookPointerLast=null;if(distance<8)inspectEquipmentAtPointer(event);return;
+  }
   if(!modelPointerStart)return;
   const distance=Math.hypot(event.clientX-modelPointerStart.x,event.clientY-modelPointerStart.y);
-  modelPointerStart=null;
-  if(distance>7||interiorMode||!camera||!modelRoot)return;
+  modelPointerStart=null;if(distance>7||!camera||!modelRoot)return;
+  if(interiorMode){inspectEquipmentAtPointer(event);return;}
   const rect=canvas.getBoundingClientRect();
-  pointerNdc.x=((event.clientX-rect.left)/rect.width)*2-1;
-  pointerNdc.y=-((event.clientY-rect.top)/rect.height)*2+1;
+  pointerNdc.x=((event.clientX-rect.left)/rect.width)*2-1;pointerNdc.y=-((event.clientY-rect.top)/rect.height)*2+1;
   raycaster.setFromCamera(pointerNdc,camera);
   const hit=raycaster.intersectObject(modelRoot,true).find(item=>item.object.userData.selectableBuilding);
   if(hit)enterBuildingInterior();
-});
+};
+canvas.addEventListener('pointerup',finishCanvasPointer);
+canvas.addEventListener('pointercancel',finishCanvasPointer);
 
 
 try {
@@ -937,13 +1123,18 @@ try {
   resizeObserver.observe(modelWrap);
   resizeModel();
   renderer.setAnimationLoop(() => {
-    const elapsed=clock.getElapsedTime();
-    controls.update();
-    signalDots.forEach(({mesh,curve,offset}) => mesh.position.copy(curve.getPoint((elapsed*.15+offset)%1)));
+    const delta=Math.min(clock.getDelta(),.05),elapsed=clock.elapsedTime;
+    if(navigationMode==='orbit')controls.update();else updateWalkNavigation(delta);
+    signalDots.forEach(({mesh,curve,offset,speed=.15})=>mesh.position.copy(curve.getPoint((elapsed*speed+offset)%1)));
+    rackIndicators.forEach(({mesh,phase})=>{
+      const pulse=.65+Math.max(0,Math.sin(elapsed*2.6+phase))*.35;
+      mesh.scale.setScalar(.72+pulse*.35);mesh.material.opacity=pulse;
+    });
+    if(equipmentHelper)equipmentHelper.update();
     updateSatelliteLinks(elapsed);
     renderer.render(scene,camera);
     const fallbackArt=byId('infra-3d-fallback');
-    if(fallbackArt && !fallbackArt.hidden) fallbackArt.hidden=true;
+    if(fallbackArt && !fallbackArt.hidden)fallbackArt.hidden=true;
   });
 } catch (error) {
   byId('infra-model-kind').textContent = '3D preview unavailable in this browser';
@@ -953,11 +1144,14 @@ try {
 
 function resetModel() {
   if (!camera || !controls) return;
+  if(navigationMode!=='orbit'){createNavigationMode('orbit');return;}
   if(interiorMode)setInteriorMode(false,true);
   else if(activeSite.building==='office')animateCameraTo([13.2,10.8,15.8],[0,4.0,0],1050);
   else animateCameraTo([10.8,8.2,12.8],[0,1.9,0],900);
 }
 function selectSite(id, moveMap = true) {
+  if(navigationMode!=='orbit')createNavigationMode('orbit');
+  closeEquipmentInfo();
   const site = sites[id] || sites.kokopo;
   activeSite = site;
   refreshSitePanel(site);

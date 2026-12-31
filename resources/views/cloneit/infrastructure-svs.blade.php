@@ -385,6 +385,34 @@ body.cv-site .infra-page .infra-map-marker.is-active .infra-map-pin{
   filter:drop-shadow(0 0 3px rgba(239,68,68,.7)) drop-shadow(0 2px 3px rgba(0,0,0,.45));
 }
 
+/* SVS game-style walkthrough controls */
+body.cv-site .infra-page .infra-nav-modes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin-top:5px}
+body.cv-site .infra-page .infra-nav-modes button{border-radius:999px!important;padding:9px 15px!important;min-height:40px!important;font-weight:700}
+body.cv-site .infra-page .infra-navigation-hint{display:block;width:100%;font-size:12px;line-height:1.55;color:var(--infra-muted)!important}
+body.cv-site .infra-page .infra-equipment-info{width:100%;padding:13px 15px;border-radius:14px;background:var(--infra-card);color:var(--infra-text);box-shadow:var(--infra-shadow);margin-top:7px}
+body.cv-site .infra-page .infra-equipment-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+body.cv-site .infra-page .infra-equipment-heading small{display:block;color:var(--infra-accent);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+body.cv-site .infra-page .infra-equipment-heading b{display:block;color:var(--infra-heading);font-size:15px;margin-top:3px}
+body.cv-site .infra-page .infra-equipment-heading button{width:34px;height:34px;min-height:34px!important;border-radius:50%!important;padding:0!important;font-size:22px;line-height:1}
+body.cv-site .infra-page .infra-equipment-info p{margin:8px 0 0;color:var(--infra-muted);font-size:12px;line-height:1.55}
+body.cv-site .infra-page .infra-walk-pad[hidden],body.cv-site .infra-page .infra-equipment-info[hidden]{display:none!important}
+body.cv-site .infra-page .infra-walk-pad{position:absolute;z-index:12;left:13px;bottom:13px;width:128px;padding:9px;border-radius:16px;background:rgba(20,29,26,.82);backdrop-filter:blur(10px);box-shadow:0 8px 22px rgba(0,0,0,.24);touch-action:none}
+body.cv-site .infra-page .infra-walk-pad-grid{display:grid;grid-template-columns:repeat(3,36px);grid-template-rows:repeat(2,36px);justify-content:center;gap:4px}
+body.cv-site .infra-page .infra-walk-pad-grid button{min-height:36px!important;width:36px;height:36px;border:0!important;border-radius:50%!important;padding:0!important;background:#e5ece6!important;color:#1e3027!important;font-size:17px;font-weight:800;touch-action:none;user-select:none}
+body.cv-site .infra-page .infra-walk-pad-grid button:nth-child(1){grid-column:2}
+body.cv-site .infra-page .infra-walk-pad-grid button:nth-child(2){grid-column:1;grid-row:2}
+body.cv-site .infra-page .infra-walk-pad-grid button:nth-child(3){grid-column:2;grid-row:2}
+body.cv-site .infra-page .infra-walk-pad-grid button:nth-child(4){grid-column:3;grid-row:2}
+body.cv-site .infra-page .infra-walk-pad-grid button.pressed{background:var(--infra-accent-strong)!important;transform:scale(.94)}
+body.cv-site .infra-page .infra-walk-pad small{display:block;text-align:center;color:#f4f7f1;font-size:9px;letter-spacing:.18em;margin-top:5px}
+body.cv-site .infra-page .infra-model-wrap:has(.infra-walk-pad:not([hidden])) .infra-float-callout{opacity:.45}
+@media (min-width:761px){body.cv-site .infra-page .infra-navigation-hint{font-size:13px}}
+@media (max-width:760px){
+ body.cv-site .infra-page .infra-model-controls{gap:8px}
+ body.cv-site .infra-page .infra-nav-modes button{flex:1 1 auto;min-width:108px}
+ body.cv-site .infra-page .infra-walk-pad{width:118px}
+ body.cv-site .infra-page .infra-equipment-info{padding:11px 12px}
+}
 </style>
 @endpush
 
@@ -447,11 +475,32 @@ body.cv-site .infra-page .infra-map-marker.is-active .infra-map-pin{
             <div class="infra-float-callout infra-float-top" id="infra-callout-top"><b>01 · STARLINK DISH → SATELLITE WAN</b><small>Roof-mounted satellite terminal</small></div>
             <div class="infra-float-callout infra-float-bottom" id="infra-callout-bottom"><b>02 · MIKROTIK → WIREGUARD CLIENT</b><small>Branch gateway tunnels to Lae HO</small></div>
           </div>
+          <div class="infra-walk-pad" id="infra-walk-pad" hidden aria-label="Walk navigation controls">
+            <div class="infra-walk-pad-grid">
+              <button type="button" data-walk-move="forward" aria-label="Move forward">↑</button>
+              <button type="button" data-walk-move="left" aria-label="Move left">←</button>
+              <button type="button" data-walk-move="backward" aria-label="Move backward">↓</button>
+              <button type="button" data-walk-move="right" aria-label="Move right">→</button>
+            </div><small>MOVE</small>
+          </div>
           <div class="infra-model-controls">
             <button type="button" id="infra-rotate-toggle" class="active">Auto rotation: on</button>
             <button type="button" id="infra-explore-interior">Explore interior</button>
             <button type="button" id="infra-reset-view">Reset camera</button>
+            <div class="infra-nav-modes" role="group" aria-label="3D navigation mode">
+              <button type="button" data-navigation-mode="orbit" class="active" aria-pressed="true">Orbit</button>
+              <button type="button" data-navigation-mode="first-person" aria-pressed="false">First person</button>
+              <button type="button" data-navigation-mode="third-person" aria-pressed="false">Third person</button>
+            </div>
+            <span class="infra-navigation-hint" id="infra-navigation-hint">Orbit: drag to rotate, pinch or scroll to zoom. Choose First person or Third person to explore.</span>
             <span class="infra-exterior-hint">Tap the building or Explore interior to see the server room.</span>
+            <div class="infra-equipment-info" id="infra-equipment-info" hidden>
+              <div class="infra-equipment-heading">
+                <div><small id="infra-equipment-category">Infrastructure equipment</small><b id="infra-equipment-title">Equipment</b></div>
+                <button type="button" id="infra-equipment-close" aria-label="Close equipment details">×</button>
+              </div>
+              <p id="infra-equipment-description">Select a rack or network device to inspect its illustrative details.</p>
+            </div>
             <div class="infra-3d-caption" role="note">
               <i class="ri-satellite-line" aria-hidden="true"></i>
               <span>Animated Starlink satellite paths are illustrative, not live satellite telemetry.</span>
