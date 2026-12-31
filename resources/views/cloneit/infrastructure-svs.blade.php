@@ -362,6 +362,66 @@ body.cv-site .infra-page .infra-map-fallback a:hover{
   background-color:#65a30d!important;
 }
 
+
+/* Red numbered location pins and red logical VPN routes. */
+body.cv-site .infra-page .infra-map-marker,
+body.cv-site .infra-page .infra-map-marker.is-active{
+  position:relative!important;
+  display:grid!important;
+  place-items:start center!important;
+  box-sizing:border-box!important;
+  width:40px!important;height:44px!important;
+  min-width:40px!important;min-height:44px!important;
+  padding:0!important;margin:0!important;
+  overflow:visible!important;
+  color:#ffffff!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  transform:none!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  line-height:1!important;
+  cursor:pointer;
+}
+body.cv-site .infra-page .infra-map-marker::before{
+  content:"";
+  position:absolute;
+  top:2px;left:50%;
+  width:29px;height:29px;
+  transform:translateX(-50%) rotate(-45deg);
+  transform-origin:center;
+  border:2px solid #ffffff;
+  border-radius:50% 50% 50% 0;
+  background:#ef4444;
+  box-shadow:0 3px 9px rgba(0,0,0,.48);
+  box-sizing:border-box;
+}
+body.cv-site .infra-page .infra-map-marker.is-active::before{
+  width:33px;height:33px;top:0;
+  background:#dc2626;
+  border-color:#ffffff;
+  box-shadow:0 0 0 3px rgba(239,68,68,.22),0 4px 12px rgba(0,0,0,.5);
+}
+body.cv-site .infra-page .infra-map-marker span{
+  position:relative;z-index:1;
+  display:block;
+  margin-top:9px;
+  min-width:14px;
+  text-align:center;
+  color:#ffffff!important;
+  font-size:12px!important;
+  font-weight:850!important;
+  line-height:1!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.38);
+  pointer-events:none;
+}
+body.cv-site .infra-page .infra-map-marker.is-active span{
+  margin-top:9px;
+  color:#ffffff!important;
+}
+
 </style>
 @endpush
 

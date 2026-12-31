@@ -702,16 +702,21 @@ async function initializeSatelliteMap() {
         ]
       }});
       map.addLayer({
+        id:'vpn-lines-casing',type:'line',source:'vpn-lines',
+        layout:{'line-cap':'round','line-join':'round'},
+        paint:{'line-color':'#ffffff','line-width':7,'line-opacity':.9,'line-dasharray':[2,2]}
+      });
+      map.addLayer({
         id:'vpn-lines-layer',type:'line',source:'vpn-lines',
         layout:{'line-cap':'round','line-join':'round'},
-        paint:{'line-color':'#c8e6a4','line-width':3,'line-opacity':.92,'line-dasharray':[2,2]}
+        paint:{'line-color':'#ef4444','line-width':4,'line-opacity':1,'line-dasharray':[2,2]}
       });
 
       Object.values(sites).forEach((site,index)=>{
         const marker=document.createElement('button');
         marker.type='button';
         marker.className='infra-map-marker';
-        marker.textContent=String(index+1);
+        marker.innerHTML='<span>'+String(index+1)+'</span>';
         marker.title=site.title+' · '+site.lat.toFixed(7)+', '+site.lng.toFixed(7);
         marker.setAttribute('aria-label','Select '+site.title+' installation');
         marker.addEventListener('click',()=>{
@@ -719,7 +724,7 @@ async function initializeSatelliteMap() {
           selectSite(site.id,false);
         });
         markerButtons.push(marker);
-        new maplibregl.Marker({element:marker,anchor:'center'})
+        new maplibregl.Marker({element:marker,anchor:'bottom'})
           .setLngLat([site.lng,site.lat])
           .setPopup(new maplibregl.Popup({offset:20}).setHTML(
             '<strong>'+site.title+'</strong><br>'+site.region+'<br><small>'+site.lat.toFixed(7)+', '+site.lng.toFixed(7)+'</small>'
