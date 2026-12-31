@@ -63,6 +63,7 @@ let playerAvatar = null;
 let playerYaw = 0, playerPitch = -0.04;
 let playerPosition = new THREE.Vector3(0,.08,1.28);
 let lookPointerId = null, lookPointerLast = null;
+let cameraTweenFrame = null;
 let selectedEquipment = null, equipmentHelper = null;
 let rackIndicators = [];
 const movementInput = {forward:0,backward:0,left:0,right:0,sprint:false};
@@ -955,6 +956,7 @@ function createNavigationMode(mode){
     updateNavigationButtons();return;
   }
   if(!camera||!controls||!modelRoot)return;
+  if(cameraTweenFrame!==null){cancelAnimationFrame(cameraTweenFrame);cameraTweenFrame=null;}
   navigationMode=mode;if(!interiorMode)setInteriorMode(true,false);
   autoRotate=false;controls.autoRotate=false;controls.enabled=false;
   ensurePlayerAvatar();playerPosition.set(0,.08,1.28);playerYaw=0;playerPitch=-.04;resetMovementInput();
@@ -1003,7 +1005,7 @@ function closeEquipmentInfo(){
 document.querySelectorAll('[data-navigation-mode]').forEach(button=>button.addEventListener('click',()=>createNavigationMode(button.dataset.navigationMode)));
 document.querySelectorAll('[data-walk-move]').forEach(button=>{
   const direction=button.dataset.walkMove;
-  const down=event=>{event.preventDefault();movementInput[direction]=true;button.classList.add('pressed');};
+  const down=event=>{event.preventDefault();button.setPointerCapture?.(event.pointerId);movementInput[direction]=true;button.classList.add('pressed');};
   const up=event=>{event.preventDefault();movementInput[direction]=false;button.classList.remove('pressed');};
   button.addEventListener('pointerdown',down);
   ['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(name=>button.addEventListener(name,up));
@@ -1025,6 +1027,7 @@ document.addEventListener('keyup',event=>{
 window.addEventListener('blur',resetMovementInput);
 function animateCameraTo(position,target,duration=1200) {
   if(!camera||!controls)return;
+  if(cameraTweenFrame!==null){cancelAnimationFrame(cameraTweenFrame);cameraTweenFrame=null;}
   const fromPosition=camera.position.clone();
   const fromTarget=controls.target.clone();
   const toPosition=new THREE.Vector3(...position);
@@ -1037,10 +1040,10 @@ function animateCameraTo(position,target,duration=1200) {
     camera.position.lerpVectors(fromPosition,toPosition,eased);
     controls.target.lerpVectors(fromTarget,toTarget,eased);
     controls.update();
-    if(raw<1) requestAnimationFrame(step);
-    else controls.enabled=navigationMode==='orbit';
+    if(raw<1)cameraTweenFrame=requestAnimationFrame(step);
+    else{cameraTweenFrame=null;controls.enabled=navigationMode==='orbit';}
   };
-  requestAnimationFrame(step);
+  cameraTweenFrame=requestAnimationFrame(step);
 }
 function enterBuildingInterior() {
   setInteriorMode(!interiorMode,true);

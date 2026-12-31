@@ -386,6 +386,9 @@ body.cv-site .infra-page .infra-map-marker.is-active .infra-map-pin{
 }
 
 /* SVS game-style walkthrough controls */
+body.cv-site .infra-page .infra-model-wrap{position:relative!important;isolation:isolate;overflow:hidden}
+body.cv-site .infra-page #infra-model-canvas{touch-action:none}
+
 body.cv-site .infra-page .infra-nav-modes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin-top:5px}
 body.cv-site .infra-page .infra-nav-modes button{border-radius:999px!important;padding:9px 15px!important;min-height:40px!important;font-weight:700}
 body.cv-site .infra-page .infra-navigation-hint{display:block;width:100%;font-size:12px;line-height:1.55;color:var(--infra-muted)!important}
