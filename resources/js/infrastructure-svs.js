@@ -1822,7 +1822,9 @@ function worldMercatorBounds(map,siteId='all'){
   return {
     westX,eastX,southY,northY,spanX:span,spanY:span,centerX,centerY,
     width:SVS_WORLD_SIZE,depth:SVS_WORLD_SIZE,horizontalScale,
-    verticalScale:horizontalScale*4.2,
+    // Slightly stronger relief at national scale keeps PNG's central range,
+    // volcanic ridges and coastal highlands legible from the eagle-eye view.
+    verticalScale:horizontalScale*5.6,
     groundWidthMeters:span*Math.cos(centerLat*Math.PI/180),
     centerLng:centerX/SVS_MERCATOR_RADIUS*180/Math.PI,centerLat
   };
@@ -2025,7 +2027,8 @@ function updateSVSVPNRouteQuality(world,cameraDistance){
   const height=Math.max(1,world.canvas?.clientHeight||600);
   const halfFov=THREE.MathUtils.degToRad((world.camera?.fov||48)*.5);
   const worldPerPixel=(2*Math.max(.000001,cameraDistance)*Math.tan(halfFov))/height;
-  const radius=Math.max((world.bounds?.horizontalScale||.0001)*.32,worldPerPixel*1.35);
+  // Keep the route hairline-thin at every zoom while sizing in screen space.
+  const radius=Math.max((world.bounds?.horizontalScale||.0001)*.11,worldPerPixel*.72);
   if(world.vpnLineRadius&&Math.abs(radius/world.vpnLineRadius-1)<.09)return;
   world.vpnLineRadius=radius;
   world.vpnRouteGroup.children.forEach(child=>child.geometry?.dispose());
@@ -2033,7 +2036,7 @@ function updateSVSVPNRouteQuality(world,cameraDistance){
   world.vpnPulses=[];
   world.vpnRouteSpecs.forEach(({curve})=>{
     const casing=new THREE.Mesh(
-      new THREE.TubeGeometry(curve,420,radius*2.05,12,false),
+      new THREE.TubeGeometry(curve,420,radius*1.65,12,false),
       world.vpnRouteMaterials.casing
     );
     casing.name='White anti-alias casing for WireGuard route';
@@ -2048,15 +2051,19 @@ function updateSVSVPNRouteQuality(world,cameraDistance){
     route.renderOrder=101;
     route.frustumCulled=false;
     world.vpnRouteGroup.add(route);
-    for(let pulse=0;pulse<3;pulse++){
-      const mesh=new THREE.Mesh(
-        new THREE.SphereGeometry(radius*2.4,24,18),
-        world.vpnRouteMaterials.pulse
-      );
-      mesh.renderOrder=102;
-      mesh.frustumCulled=false;
-      world.vpnRouteGroup.add(mesh);
-      world.vpnPulses.push({mesh,curve,phase:pulse/3});
+    // Three packets move in both directions to show live bidirectional
+    // WireGuard transmission between each branch and the Lae hub.
+    for(const direction of [1,-1]){
+      for(let pulse=0;pulse<3;pulse++){
+        const mesh=new THREE.Mesh(
+          new THREE.SphereGeometry(radius*2.05,20,14),
+          world.vpnRouteMaterials.pulse
+        );
+        mesh.renderOrder=102;
+        mesh.frustumCulled=false;
+        world.vpnRouteGroup.add(mesh);
+        world.vpnPulses.push({mesh,curve,phase:pulse/3,direction});
+      }
     }
   });
   world.vpnRouteGroup.visible=true;
@@ -2461,7 +2468,9 @@ function addSVSOceanSurface(world,parent,bounds){
 function addSVSHighResolutionDetailPatch(map,world,parent,provinceBounds,detailBounds,dem,imagery){
   const compact=window.matchMedia('(max-width:760px)').matches||(navigator.hardwareConcurrency||8)<6;
   const cityScale=(detailBounds.groundWidthMeters||0)<=2500;
-  const cols=cityScale?(compact?320:520):(compact?180:240),rows=cols;
+  // Use enough terrain vertices to preserve fine contours at district and
+  // street scale when the higher-resolution DEM and imagery tiles arrive.
+  const cols=cityScale?(compact?420:720):(compact?260:360),rows=cols;
   const positions=new Float32Array((cols+1)*(rows+1)*3);
   const uvs=new Float32Array((cols+1)*(rows+1)*2);
   const landOpacity=new Float32Array((cols+1)*(rows+1));let vertex=0;
@@ -2494,7 +2503,7 @@ function addSVSHighResolutionDetailPatch(map,world,parent,provinceBounds,detailB
   const material=new THREE.MeshStandardMaterial({map:texture,alphaMap,transparent:true,depthWrite:false,roughness:.94,metalness:0,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1});
   const patch=new THREE.Mesh(geometry,material);
   patch.name=cityScale?'Ultra-HD city and SVS site satellite/elevation detail':'High-resolution SVS district satellite/elevation detail';
-  patch.renderOrder=cityScale?4:3;patch.receiveShadow=true;parent.add(patch);
+  patch.renderOrder=cityScale?4:3;patch.castShadow=true;patch.receiveShadow=true;parent.add(patch);
   world.detailTexture=texture;world.detailAlphaTexture=alphaMap;
   return patch;
 }
@@ -2539,7 +2548,9 @@ async function createSVSRealWorldTerrain(map,world,token){
   // The national-scale base is intentionally lightweight; the z17/z16 city
   // patches provide the close-up clarity around each SVS installation.
   const baseDem=await loadSVSTerrariumTiles(provinceBounds,map,token,8);
-  const baseImagery=await loadSVSSatelliteTexture(provinceBounds,token,7,64);
+  // Keep a sharper national satellite mosaic; city/detail patches take over
+  // at higher zoom levels without requiring a reload of the whole PNG.
+  const baseImagery=await loadSVSSatelliteTexture(provinceBounds,token,8,160);
   if(token!==svsWorldBuildToken) return null;
   if(!baseImagery)throw new Error('The regional Esri satellite mosaic could not be prepared.');
 
@@ -2552,7 +2563,9 @@ async function createSVSRealWorldTerrain(map,world,token){
   }));
 
   const compact=window.matchMedia('(max-width:760px)').matches||(navigator.hardwareConcurrency||8)<6;
-  const cols=compact?320:480,rows=cols;
+  // Dense geometry lets the satellite drape follow real ridges and valleys
+  // instead of looking like a low-poly slab at the national eagle-eye scale.
+  const cols=compact?400:640,rows=cols;
   const positions=new Float32Array((cols+1)*(rows+1)*3),uvs=new Float32Array((cols+1)*(rows+1)*2),indices=[];
   const landOpacity=new Float32Array((cols+1)*(rows+1));
   let vertex=0,minElevation=Infinity,maxElevation=-Infinity;
@@ -2591,6 +2604,7 @@ async function createSVSRealWorldTerrain(map,world,token){
   });
   const terrain=new THREE.Mesh(geometry,terrainMaterial);
   terrain.name='Cached all-sites Esri satellite terrain over AWS elevation data';
+  terrain.castShadow=true;
   terrain.receiveShadow=true;
 
   world.scene.remove(world.contentGroup);disposeSVSWorldGroup(world.contentGroup);
@@ -2941,14 +2955,14 @@ async function loadSVSViewportDetail(world,snapshot){
   world.viewportFeatureKey=snapshot.areaKey;
   const [demResult,imageryResult]=await Promise.allSettled([
     loadSVSTerrariumTiles(snapshot.bounds,satelliteMapInstance,token,snapshot.demZoom),
-    loadSVSSatelliteTexture(snapshot.bounds,token,snapshot.zoom,96)
+    loadSVSSatelliteTexture(snapshot.bounds,token,snapshot.zoom,128)
   ]);
   if(token!==svsWorldBuildToken||svsGameWorld!==world||world.visibleDetailRequest!==sequence)return;
   let imagery=imageryResult.status==='fulfilled'?imageryResult.value:null;
   if(!imagery){
     const fallbackZoom=Math.max(9,snapshot.zoom-1);
     console.warn('SVS viewport imagery retrying at lower zoom:',snapshot.zoom,imageryResult.reason);
-    try{imagery=await loadSVSSatelliteTexture(snapshot.bounds,token,fallbackZoom,96);}
+    try{imagery=await loadSVSSatelliteTexture(snapshot.bounds,token,fallbackZoom,128);}
     catch(error){console.warn('SVS viewport imagery unavailable:',error);}
   }
   if(token!==svsWorldBuildToken||svsGameWorld!==world||world.visibleDetailRequest!==sequence)return;
@@ -3089,7 +3103,7 @@ function initializeSVSGameWorld(){
   const sun=new THREE.DirectionalLight('#fff2d9',2.65);
   sun.position.set(-190,280,160);
   sun.castShadow=true;
-  sun.shadow.mapSize.set(compact?768:1280,compact?768:1280);
+  sun.shadow.mapSize.set(compact?1024:2048,compact?1024:2048);
   sun.shadow.camera.left=-360;sun.shadow.camera.right=360;
   sun.shadow.camera.top=320;sun.shadow.camera.bottom=-320;
   sun.shadow.normalBias=.04;
@@ -3137,7 +3151,10 @@ function initializeSVSGameWorld(){
   };
   scene.add(world.contentGroup);
   svsGameWorld=world;
-  controls.addEventListener('end',()=>scheduleSVSViewportDetail(world));
+  // Refresh camera-following HD DEM/imagery after OrbitControls settles,
+  // including damping after a drag, wheel zoom, pinch or camera tilt.
+  controls.addEventListener('change',()=>scheduleSVSViewportDetail(world));
+  controls.addEventListener('end',()=>scheduleSVSViewportDetail(world,true));
 
   const clock=new THREE.Clock();
   renderer.setAnimationLoop(()=>{
@@ -3178,8 +3195,9 @@ function initializeSVSGameWorld(){
         if(world.bounds&&cloud.position.x>world.bounds.width*.58)cloud.position.x=-world.bounds.width*.58;
       }
     });
-    world.vpnPulses?.forEach(({mesh,curve,phase})=>{
-      mesh.position.copy(curve.getPoint((elapsed*.18+phase)%1));
+    world.vpnPulses?.forEach(({mesh,curve,phase,direction=1})=>{
+      const progress=(elapsed*.24+phase)%1;
+      mesh.position.copy(curve.getPoint(direction>0?progress:1-progress));
     });
     world.satellites?.forEach(({group,beam,sitePosition,radius,height,phase})=>{
       group.visible=showRegionalContext;
