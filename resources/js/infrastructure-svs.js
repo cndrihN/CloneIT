@@ -1718,6 +1718,28 @@ const svsMercatorX=lng=>SVS_MERCATOR_RADIUS*lng*Math.PI/180;
 const svsMercatorY=lat=>SVS_MERCATOR_RADIUS*Math.log(Math.tan(Math.PI/4+lat*Math.PI/360));
 const svsLatitudeFromMercator=y=>(2*Math.atan(Math.exp(y/SVS_MERCATOR_RADIUS))-Math.PI/2)*180/Math.PI;
 
+// Natural Earth 1:110m country outline (public-domain geography). These four
+// polygons include mainland New Guinea, New Britain, New Ireland, Bougainville
+// and the principal outlying island groups of Papua New Guinea.
+const SVS_PNG_RINGS=[
+ [[141.00021,-2.600151],[142.735247,-3.289153],[144.583971,-3.861418],[145.27318,-4.373738],[145.829786,-4.876498],[145.981922,-5.465609],[147.648073,-6.083659],[147.891108,-6.614015],[146.970905,-6.721657],[147.191874,-7.388024],[148.084636,-8.044108],[148.734105,-9.104664],[149.306835,-9.071436],[149.266631,-9.514406],[150.038728,-9.684318],[149.738798,-9.872937],[150.801628,-10.293687],[150.690575,-10.582713],[150.028393,-10.652476],[149.78231,-10.393267],[148.923138,-10.280923],[147.913018,-10.130441],[147.135443,-9.492444],[146.567881,-8.942555],[146.048481,-8.067414],[144.744168,-7.630128],[143.897088,-7.91533],[143.286376,-8.245491],[143.413913,-8.983069],[142.628431,-9.326821],[142.068259,-9.159596],[141.033852,-9.117893],[141.017057,-5.859022],[141.00021,-2.600151]],
+ [[152.640017,-3.659983],[153.019994,-3.980015],[153.140038,-4.499983],[152.827292,-4.766427],[152.638673,-4.176127],[152.406026,-3.789743],[151.953237,-3.462062],[151.384279,-3.035422],[150.66205,-2.741486],[150.939965,-2.500002],[151.479984,-2.779985],[151.820015,-2.999972],[152.239989,-3.240009],[152.640017,-3.659983]],
+ [[151.30139,-5.840728],[150.754447,-6.083763],[150.241197,-6.317754],[149.709963,-6.316513],[148.890065,-6.02604],[148.318937,-5.747142],[148.401826,-5.437756],[149.298412,-5.583742],[149.845562,-5.505503],[149.99625,-5.026101],[150.139756,-5.001348],[150.236908,-5.53222],[150.807467,-5.455842],[151.089672,-5.113693],[151.647881,-4.757074],[151.537862,-4.167807],[152.136792,-4.14879],[152.338743,-4.312966],[152.318693,-4.867661],[151.982796,-5.478063],[151.459107,-5.56028],[151.30139,-5.840728]],
+ [[154.759991,-5.339984],[155.062918,-5.566792],[155.547746,-6.200655],[156.019965,-6.540014],[155.880026,-6.819997],[155.599991,-6.919991],[155.166994,-6.535931],[154.729192,-5.900828],[154.514114,-5.139118],[154.652504,-5.042431],[154.759991,-5.339984]]
+];
+function svsPointInRing(lng,lat,ring){
+ let inside=false;
+ for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+   const xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];
+   const crosses=((yi>lat)!==(yj>lat))&&(lng<(xj-xi)*(lat-yi)/(yj-yi||1e-12)+xi);
+   if(crosses)inside=!inside;
+ }
+ return inside;
+}
+function svsIsPointInPNG(lng,lat){
+ return SVS_PNG_RINGS.some(ring=>svsPointInRing(lng,lat,ring));
+}
+
 function updateSVSWorldFocusLabel(id='all'){
   const label=byId('infra-world-focus-label');
   if(!label)return;
@@ -1785,20 +1807,15 @@ function worldMercatorBounds(map,siteId='all'){
   const site=sites[siteId];
   if(site)return makeSVSWorldBounds(site.lng,site.lat,SVS_PROVINCE_WIDTHS[siteId]||140000,4.2);
 
-  // Use a deterministic region that always contains Kokopo, Lae HO and Hagen.
-  // Do not derive the 3D world from MapLibre's changing viewport: the same
-  // scene and site coordinates must remain valid while the camera moves.
-  const points=Object.values(sites).map(item=>({
-    x:svsMercatorX(item.lng),
-    y:svsMercatorY(item.lat)
-  }));
-  const minX=Math.min(...points.map(point=>point.x));
-  const maxX=Math.max(...points.map(point=>point.x));
-  const minY=Math.min(...points.map(point=>point.y));
-  const maxY=Math.max(...points.map(point=>point.y));
+  // Fit the whole PNG land outline, not merely the area around three branches.
+  const coordinates=SVS_PNG_RINGS.flat();
+  const xs=coordinates.map(([lng])=>svsMercatorX(lng));
+  const ys=coordinates.map(([,lat])=>svsMercatorY(lat));
+  const minX=Math.min(...xs),maxX=Math.max(...xs);
+  const minY=Math.min(...ys),maxY=Math.max(...ys);
   const centerX=(minX+maxX)/2,centerY=(minY+maxY)/2;
   const centerLat=svsLatitudeFromMercator(centerY);
-  const span=Math.max(maxX-minX,maxY-minY)*1.34;
+  const span=Math.max(maxX-minX,maxY-minY)*1.08;
   const westX=centerX-span/2,eastX=centerX+span/2;
   const southY=centerY-span/2,northY=centerY+span/2;
   const horizontalScale=SVS_WORLD_SIZE/span;
@@ -2320,15 +2337,15 @@ function makeSVSDetailAlphaTexture(landOpacity,segments){
   const canvas=document.createElement('canvas');canvas.width=256;canvas.height=256;
   const context=canvas.getContext('2d');
   const image=context.createImageData(canvas.width,canvas.height);
+  const feather=canvas.width*.055;
   for(let y=0;y<canvas.height;y++){
     for(let x=0;x<canvas.width;x++){
-      const nx=(x-127.5)/127.5,ny=(y-127.5)/127.5;
-      const radius=Math.sqrt(nx*nx+ny*ny);
-      const radial=Math.max(0,Math.min(1,(1-radius)/.26));
-      const radialAlpha=radial*radial*(3-2*radial);
+      const edge=Math.min(x,y,canvas.width-1-x,canvas.height-1-y);
+      const edgeT=Math.max(0,Math.min(1,edge/feather));
+      const edgeAlpha=edgeT*edgeT*(3-2*edgeT);
       const land=sampleSVSLandOpacity(landOpacity,segments,x,y,canvas.width);
       const landAlpha=Math.max(0,Math.min(1,(land-.025)/.72));
-      const value=Math.round(radialAlpha*landAlpha*255);
+      const value=Math.round(edgeAlpha*landAlpha*255);
       const offset=(y*canvas.width+x)*4;
       image.data[offset]=value;
       image.data[offset+1]=value;
@@ -2393,7 +2410,8 @@ function addSVSHighResolutionDetailPatch(map,world,parent,provinceBounds,detailB
       const lng=mercX/SVS_MERCATOR_RADIUS*180/Math.PI;
       const point=worldProject(provinceBounds,lng,lat);
       const elevation=sampleSVSElevation(map,lng,lat,dem.zoom);
-      landOpacity[vertex]=Math.max(0,Math.min(1,(elevation-.3)/3.2));
+      landOpacity[vertex]=svsIsPointInPNG(lng,lat)
+          ?Math.max(0,Math.min(1,(elevation-.3)/3.2)):0;
       positions[vertex*3]=point.x;positions[vertex*3+1]=elevation*provinceBounds.verticalScale+(cityScale ? .095 : .045);positions[vertex*3+2]=point.z;
       const uv=svsSatelliteTextureUV(imagery,lng,lat);
       uvs[vertex*2]=uv.u;uvs[vertex*2+1]=uv.v;vertex++;
@@ -2459,7 +2477,7 @@ async function createSVSRealWorldTerrain(map,world,token){
   // The national-scale base is intentionally lightweight; the z17/z16 city
   // patches provide the close-up clarity around each SVS installation.
   const baseDem=await loadSVSTerrariumTiles(provinceBounds,map,token,8);
-  const baseImagery=await loadSVSSatelliteTexture(provinceBounds,token,9,64);
+  const baseImagery=await loadSVSSatelliteTexture(provinceBounds,token,7,64);
   if(token!==svsWorldBuildToken) return null;
   if(!baseImagery)throw new Error('The regional Esri satellite mosaic could not be prepared.');
 
@@ -2483,7 +2501,8 @@ async function createSVSRealWorldTerrain(map,world,token){
       const lng=mercX/SVS_MERCATOR_RADIUS*180/Math.PI;
       const elevation=sampleSVSElevation(map,lng,lat,baseDem.zoom);
       minElevation=Math.min(minElevation,elevation);maxElevation=Math.max(maxElevation,elevation);
-      landOpacity[vertex]=Math.max(0,Math.min(1,(elevation-.3)/3.2));
+      landOpacity[vertex]=svsIsPointInPNG(lng,lat)
+          ?Math.max(0,Math.min(1,(elevation-.3)/3.2)):0;
       positions[vertex*3]=(mercX-provinceBounds.centerX)*provinceBounds.horizontalScale;
       positions[vertex*3+1]=elevation*provinceBounds.verticalScale;
       positions[vertex*3+2]=-(mercY-provinceBounds.centerY)*provinceBounds.horizontalScale;
@@ -2662,54 +2681,9 @@ async function createSVSRealWorldTerrain(map,world,token){
 
   // Start city overlays in the background. The regional world and camera can
   // be used immediately; each branch's HD imagery is added as soon as it lands.
-  world.cityDetailsPromise=(async()=>{
-    for(let index=0;index<siteDetails.length;index++){
-      const detail=siteDetails[index],site=detail.site;
-      const status=byId('infra-map-status');
-      if(status&&world.isBuilt){
-        status.textContent='Cached 3D world ready · loading HD city view '+(index+1)+' of 3 · '+site.title+'…';
-      }
-      const [demResult,imageryResult]=await Promise.allSettled([
-        loadSVSTerrariumTiles(detail.cityBounds,map,token,15),
-        loadSVSSatelliteTexture(detail.cityBounds,token,16,24)
-      ]);
-      if(token!==svsWorldBuildToken||svsGameWorld!==world)return;
-      detail.cityDem=demResult.status==='fulfilled'?demResult.value:null;
-      detail.cityImagery=imageryResult.status==='fulfilled'?imageryResult.value:null;
-      if(!detail.cityImagery){
-        console.warn('SVS city imagery unavailable at z16; retrying a smaller z15 mosaic:',site.id,imageryResult.reason);
-        try{detail.cityImagery=await loadSVSSatelliteTexture(detail.cityBounds,token,15,18);}
-        catch(retryError){console.warn('SVS city imagery retry failed:',site.id,retryError);}
-      }
-      if(!detail.cityDem){
-        console.warn('SVS city elevation unavailable at z15; retaining regional elevation fallback:',site.id,demResult.reason);
-        try{detail.cityDem=await loadSVSTerrariumTiles(detail.cityBounds,map,token,15);}
-        catch(retryError){console.warn('SVS city elevation retry failed:',site.id,retryError);}
-      }
-      if(detail.cityDem&&detail.cityImagery){
-        addSVSHighResolutionDetailPatch(
-          map,world,world.contentGroup,provinceBounds,detail.cityBounds,
-          detail.cityDem,detail.cityImagery
-        );
-        world.cityDetailCount++;
-        world.cityDetailZoom=Math.max(world.cityDetailZoom,detail.cityImagery.zoom||0);
-        world.detailTiles+=detail.cityImagery.tiles||0;
-      }
-      if(world.buildStats){
-        world.buildStats.cityCount=world.cityDetailCount;
-        world.buildStats.cityImageryZoom=world.cityDetailZoom;
-        world.buildStats.detailTiles=world.detailTiles;
-      }
-      refreshSVSCachedWorldStatus(world);
-      world.renderer.render(world.scene,world.camera);
-    }
-    world.cityDetailLoadComplete=true;
-    refreshSVSCachedWorldStatus(world);
-  })().catch(error=>{
-    console.warn('SVS background city imagery preload failed:',error);
-    world.cityDetailLoadComplete=true;
-    refreshSVSCachedWorldStatus(world);
-  });
+  world.cityDetailsPromise=Promise.resolve();
+  world.cityDetailLoadComplete=true;
+  world.cityDetailCount=0;
 
   world.contentGroup.traverse(object=>{
     if(object.isSprite&&object.userData.disposeTexture)world.ownedTextures.push(object.userData.disposeTexture);
@@ -2728,70 +2702,218 @@ async function createSVSRealWorldTerrain(map,world,token){
   };
 }
 
-async function ensureSVSSiteFocusDetail(siteId){
-  const world=svsGameWorld,map=satelliteMapInstance;
-  const detail=world?.siteData?.[siteId];
-  if(!world||!world.isBuilt||!map||!detail)return null;
-  if(detail.focusPatch)return detail.focusPatch;
-  if(detail.focusPromise)return detail.focusPromise;
-  const token=world.buildToken;
-  detail.focusPromise=(async()=>{
-    const focusBounds=detail.focusBounds||svsSiteFocusBounds(siteId);
-    const [demResult,imageryResult]=await Promise.allSettled([
-      loadSVSTerrariumTiles(focusBounds,map,token,15),
-      loadSVSSatelliteTexture(focusBounds,token,19,80)
-    ]);
-    if(token!==svsWorldBuildToken||svsGameWorld!==world)return null;
-    let imagery=imageryResult.status==='fulfilled'?imageryResult.value:null;
-    if(!imagery){
-      console.warn('SVS z19 focus imagery unavailable; retrying z18:',siteId,imageryResult.reason);
-      try{imagery=await loadSVSSatelliteTexture(focusBounds,token,18,64);}
-      catch(retryError){console.warn('SVS focus imagery retry failed:',siteId,retryError);}
-    }
-    if(token!==svsWorldBuildToken||svsGameWorld!==world)return null;
-    if(!imagery)throw new Error('No high-resolution satellite imagery was returned for '+siteId+'.');
-    detail.focusDem=demResult.status==='fulfilled'
-      ?demResult.value
-      :(detail.cityDem||{zoom:world.terrainStats?.demZoom||8});
-    detail.focusImagery=imagery;
-    detail.focusPatch=addSVSHighResolutionDetailPatch(
-      map,world,world.contentGroup,world.bounds,focusBounds,
-      detail.focusDem,imagery
+function svsWorldTargetLngLat(world){
+  const bounds=world.bounds,target=world.controls.target;
+  const mercatorX=bounds.centerX+target.x/bounds.horizontalScale;
+  const mercatorY=bounds.centerY-target.z/bounds.horizontalScale;
+  return {
+    lng:mercatorX/SVS_MERCATOR_RADIUS*180/Math.PI,
+    lat:svsLatitudeFromMercator(mercatorY)
+  };
+}
+
+function svsApproxDistanceMeters(lngA,latA,lngB,latB){
+  const latitude=(latA+latB)*.5*Math.PI/180;
+  return Math.hypot((lngA-lngB)*111320*Math.cos(latitude),(latA-latB)*110540);
+}
+
+function svsIsNearKnownSVSSite(lng,lat,radius=4400){
+  return Object.values(sites).some(site=>
+    svsApproxDistanceMeters(lng,lat,site.lng,site.lat)<radius
+  );
+}
+
+async function fetchSVSViewportMapFeatures(lng,lat,radius,token){
+  const buildingRadius=Math.max(700,Math.min(2400,radius));
+  const roadRadius=Math.max(1400,Math.min(4200,radius*1.7));
+  const query='[out:json][timeout:32];('+
+    'way["building"](around:'+buildingRadius+','+lat+','+lng+');'+
+    'way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|track|path|footway|cycleway)$"](around:'+roadRadius+','+lat+','+lng+');'+
+    ');out tags geom;';
+  const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+  let lastError=null;
+  for(const endpoint of endpoints){
+    if(token!==svsWorldBuildToken)return [];
+    const controller=new AbortController(),timeout=window.setTimeout(()=>controller.abort(),38000);
+    try{
+      const response=await fetch(endpoint,{method:'POST',mode:'cors',signal:controller.signal,
+        headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8','Accept':'application/json'},
+        body:'data='+encodeURIComponent(query)});
+      if(!response.ok)throw new Error('OpenStreetMap Overpass returned HTTP '+response.status);
+      const data=await response.json();
+      return (data.elements||[]).filter(item=>
+        item.type==='way'&&Array.isArray(item.geometry)&&item.geometry.length>=(item.tags?.building?4:2)
+      );
+    }catch(error){lastError=error;}
+    finally{window.clearTimeout(timeout);}
+  }
+  console.warn('SVS on-demand map features unavailable:',lastError);
+  return [];
+}
+
+async function loadSVSViewportMapFeatures(world,center,radius,demZoom,imagery,token,areaKey){
+  if(!world||token!==svsWorldBuildToken||svsIsNearKnownSVSSite(center.lng,center.lat))return;
+  if(!world.viewportFeatureGroups)world.viewportFeatureGroups=new Map();
+  for(const entry of world.viewportFeatureGroups.values()){
+    if(entry.group)entry.group.visible=false;
+  }
+  const cached=world.viewportFeatureGroups.get(areaKey);
+  if(cached){
+    if(cached.group)cached.group.visible=true;
+    if(cached.promise)await cached.promise;
+    return;
+  }
+  const entry={group:null,promise:null,buildings:0,roads:0};
+  world.viewportFeatureGroups.set(areaKey,entry);
+  entry.promise=(async()=>{
+    const features=await fetchSVSViewportMapFeatures(center.lng,center.lat,radius,token);
+    if(token!==svsWorldBuildToken||svsGameWorld!==world)return;
+    const buildingWays=features.filter(item=>item.tags?.building&&item.geometry?.length>=4);
+    const roadWays=features.filter(item=>item.tags?.highway&&item.geometry?.length>=2);
+    if(!buildingWays.length&&!roadWays.length)return;
+    const group=new THREE.Group();
+    group.name='Cached 3D roads and buildings · '+areaKey;
+    const buildingLayer=addSVSWorldBuildings(
+      satelliteMapInstance,group,world.bounds,buildingWays,demZoom,1800
     );
-    detail.focusZoom=imagery.zoom||0;
-    world.focusDetailCount=Object.values(world.siteData).filter(item=>!!item.focusPatch).length;
-    applySVSSiteRoofDetail(detail);
-    if(world.buildStats){
-      world.buildStats.focusDetailCount=world.focusDetailCount;
-      world.buildStats.focusImageryZoom=Math.max(world.buildStats.focusImageryZoom||0,detail.focusZoom);
-      world.buildStats.roofDetails=world.roofDetailCount||0;
+    const roadLayer=addSVSWorldRoads(
+      satelliteMapInstance,group,world.bounds,roadWays,demZoom,2600
+    );
+    if(imagery&&buildingWays.length){
+      addSVSWorldBuildingRoofTextures(
+        satelliteMapInstance,group,world.bounds,buildingWays,demZoom,imagery
+      );
     }
+    world.buildings.add(group);
+    entry.group=group;
+    entry.buildings=buildingLayer.count;
+    entry.roads=roadLayer.count;
+    group.visible=world.viewportFeatureKey===areaKey;
+    world.dynamicBuildingCount=(world.dynamicBuildingCount||0)+buildingLayer.count;
+    world.dynamicRoadCount=(world.dynamicRoadCount||0)+roadLayer.count;
     refreshSVSCachedWorldStatus(world);
     world.renderer.render(world.scene,world.camera);
-    return detail.focusPatch;
   })().catch(error=>{
-    console.warn('SVS high-resolution close-up imagery unavailable:',siteId,error);
-    detail.focusDetailFailed=true;
-    refreshSVSCachedWorldStatus(world);
-    return null;
-  }).finally(()=>{detail.focusPromise=null;});
-  return detail.focusPromise;
+    console.warn('SVS nearby roads/buildings unavailable:',error);
+    world.viewportFeatureGroups.delete(areaKey);
+  }).finally(()=>{entry.promise=null;});
+  await entry.promise;
 }
+
+function svsViewportDetailSnapshot(world){
+  const center=svsWorldTargetLngLat(world);
+  if(!svsIsPointInPNG(center.lng,center.lat))return null;
+  const distance=world.camera.position.distanceTo(world.controls.target);
+  const verticalWorld=2*distance*Math.tan(THREE.MathUtils.degToRad(world.camera.fov*.5));
+  const aspect=Math.max(.55,world.camera.aspect||1);
+  const verticalMeters=verticalWorld/world.bounds.horizontalScale;
+  const horizontalMeters=verticalMeters*aspect;
+  const visibleMeters=Math.max(verticalMeters,horizontalMeters);
+  const patchWidth=Math.max(850,Math.min(160000,visibleMeters*1.55));
+  if(visibleMeters>180000)return null;
+  const metersPerPixel=patchWidth/Math.max(720,world.canvas.clientWidth||1024);
+  const zoom=THREE.MathUtils.clamp(Math.round(Math.log2(
+    156543.03392*Math.cos(center.lat*Math.PI/180)/Math.max(.15,metersPerPixel)
+  )),9,19);
+  const demZoom=THREE.MathUtils.clamp(zoom-3,10,15);
+  const bounds=makeSVSWorldBounds(center.lng,center.lat,patchWidth,4.2);
+  const tileRange=svsTileRangeForBounds(bounds,zoom);
+  const areaKey=zoom+':'+tileRange.minX+':'+tileRange.minY+':'+tileRange.maxX+':'+tileRange.maxY;
+  return {center,patchWidth,zoom,demZoom,bounds,areaKey,radius:Math.min(2600,Math.max(850,patchWidth*.62))};
+}
+
+async function loadSVSViewportDetail(world,snapshot){
+  if(!world||!snapshot||!world.isBuilt)return;
+  const sequence=(world.visibleDetailRequest||0)+1;
+  world.visibleDetailRequest=sequence;
+  const token=world.buildToken;
+  world.viewportFeatureKey=snapshot.areaKey;
+  const [demResult,imageryResult]=await Promise.allSettled([
+    loadSVSTerrariumTiles(snapshot.bounds,satelliteMapInstance,token,snapshot.demZoom),
+    loadSVSSatelliteTexture(snapshot.bounds,token,snapshot.zoom,96)
+  ]);
+  if(token!==svsWorldBuildToken||svsGameWorld!==world||world.visibleDetailRequest!==sequence)return;
+  let imagery=imageryResult.status==='fulfilled'?imageryResult.value:null;
+  if(!imagery){
+    const fallbackZoom=Math.max(9,snapshot.zoom-1);
+    console.warn('SVS viewport imagery retrying at lower zoom:',snapshot.zoom,imageryResult.reason);
+    try{imagery=await loadSVSSatelliteTexture(snapshot.bounds,token,fallbackZoom,96);}
+    catch(error){console.warn('SVS viewport imagery unavailable:',error);}
+  }
+  if(token!==svsWorldBuildToken||svsGameWorld!==world||world.visibleDetailRequest!==sequence)return;
+  if(!imagery){
+    world.visibleDetailText='HD imagery unavailable for this area; the country satellite layer remains visible.';
+    refreshSVSCachedWorldStatus(world);
+    return;
+  }
+  const dem=demResult.status==='fulfilled'
+    ?demResult.value
+    :{zoom:world.terrainStats?.demZoom||8,tiles:0};
+  const patch=addSVSHighResolutionDetailPatch(
+    satelliteMapInstance,world,world.contentGroup,world.bounds,snapshot.bounds,dem,imagery
+  );
+  const oldPatch=world.visibleDetailPatch;
+  world.visibleDetailPatch=patch;
+  world.visibleDetailBounds=snapshot.bounds;
+  world.visibleDetailImagery=imagery;
+  world.visibleDetailKey=snapshot.areaKey;
+  world.visibleDetailZoom=imagery.zoom||snapshot.zoom;
+  world.visibleDetailText='Live HD terrain detail · Esri zoom '+world.visibleDetailZoom+' · camera-following tiles';
+  if(oldPatch&&oldPatch!==patch){
+    world.contentGroup.remove(oldPatch);
+    if(oldPatch.geometry)oldPatch.geometry.dispose();
+    const materials=Array.isArray(oldPatch.material)?oldPatch.material:[oldPatch.material];
+    materials.forEach(material=>{
+      material.map?.dispose?.();material.alphaMap?.dispose?.();material.dispose();
+    });
+  }
+  world.renderer.render(world.scene,world.camera);
+  refreshSVSCachedWorldStatus(world);
+  if(snapshot.patchWidth<65000){
+    loadSVSViewportMapFeatures(
+      world,snapshot.center,snapshot.radius,dem.zoom,imagery,token,snapshot.areaKey
+    );
+  }
+}
+
+function scheduleSVSViewportDetail(world,force=false){
+  if(!world||!world.isBuilt)return;
+  const snapshot=svsViewportDetailSnapshot(world);
+  if(!snapshot)return;
+  if(!force&&world.visibleDetailBounds&&world.visibleDetailZoom){
+    const current=world.visibleDetailBounds;
+    const dx=Math.abs(snapshot.bounds.centerX-current.centerX)/current.spanX;
+    const dy=Math.abs(snapshot.bounds.centerY-current.centerY)/current.spanY;
+    if(dx<.31&&dy<.31&&Math.abs(snapshot.zoom-world.visibleDetailZoom)<1)return;
+  }
+  if(world.visibleDetailTimer)window.clearTimeout(world.visibleDetailTimer);
+  world.visibleDetailTimer=window.setTimeout(()=>{
+    world.visibleDetailTimer=null;
+    const latest=svsViewportDetailSnapshot(world);
+    if(!latest)return;
+    if(!force&&world.visibleDetailKey===latest.areaKey)return;
+    loadSVSViewportDetail(world,latest);
+  },180);
+}
+
+function ensureSVSSiteFocusDetail(siteId){
+  const world=svsGameWorld;
+  if(world&&world.isBuilt)scheduleSVSViewportDetail(world,true);
+}
+
 
 function refreshSVSCachedWorldStatus(world){
   if(!world||!world.isBuilt||!world.buildStats)return;
   const status=byId('infra-map-status');
   if(!status)return;
   const stats=world.buildStats;
-  const cityText=world.cityDetailLoadComplete
-    ? (world.cityDetailCount+'/3 HD city areas')
-    : (world.cityDetailCount+'/3 HD city areas loading');
+  const cityText='whole-country terrain with camera-following HD coverage';
   const buildingText=world.buildingLoadComplete
     ? (world.buildingCount.toLocaleString()+' mapped 3D buildings across '+world.footprintSites+'/3 sites · '+(world.roadCount||0).toLocaleString()+' mapped roads')
     : 'OpenStreetMap buildings and roads loading in background';
-  const focusText=(world.focusDetailCount||0)+'/3 ultra-HD site close-ups loaded';
+  const detailText=world.visibleDetailText||'HD satellite detail streams as you pan and zoom across PNG';
   status.dataset.state='ready';
-  status.textContent='Cached 3D world ready · '+stats.regionKm+' km regional view · '+cityText+' · '+buildingText+' · '+focusText+' · branch switching is instant.';
+  status.textContent='Cached Papua New Guinea 3D world · '+stats.regionKm+' km country view · '+buildingText+' · '+cityText+' · '+detailText+' · map tiles cache as you explore.';
 }
 
 function animateSVSWorldCamera(world,position,target,animate=true){
@@ -2804,6 +2926,7 @@ function animateSVSWorldCamera(world,position,target,animate=true){
     world.controls.target.copy(target);
     world.controls.update();
     world.renderer.render(world.scene,world.camera);
+    if(world.isBuilt)scheduleSVSViewportDetail(world,true);
     return;
   }
   const started=performance.now(),duration=1350;
@@ -2816,6 +2939,7 @@ function animateSVSWorldCamera(world,position,target,animate=true){
     world.controls.update();
     world.renderer.render(world.scene,world.camera);
     if(raw<1)requestAnimationFrame(frame);
+    else if(world.isBuilt)scheduleSVSViewportDetail(world,true);
   };
   requestAnimationFrame(frame);
 }
@@ -2855,13 +2979,24 @@ function initializeSVSGameWorld(){
   const camera=new THREE.PerspectiveCamera(48,1,.00005,30000);
   const controls=new OrbitControls(camera,canvas);
   controls.enableDamping=true;
-  controls.dampingFactor=.06;
+  controls.dampingFactor=.075;
   controls.enablePan=true;
+  controls.panSpeed=1.18;
+  controls.mouseButtons={
+    LEFT:THREE.MOUSE.PAN,
+    MIDDLE:THREE.MOUSE.DOLLY,
+    RIGHT:THREE.MOUSE.ROTATE
+  };
+  controls.touches={
+    ONE:THREE.TOUCH.PAN,
+    TWO:THREE.TOUCH.DOLLY_PAN
+  };
   controls.minPolarAngle=.08;
   controls.maxPolarAngle=Math.PI*.485;
   controls.minDistance=18;
   controls.maxDistance=1400;
-  controls.screenSpacePanning=false;
+  controls.screenSpacePanning=true;
+  controls.listenToKeyEvents(window);
 
   const world={
     renderer,scene,camera,controls,container,canvas,
@@ -2873,16 +3008,31 @@ function initializeSVSGameWorld(){
     isBuilt:false,buildPromise:null,buildStats:null,siteData:{},cameraTweenToken:0,pendingFocus:null,
     siteBuildingGroups:{},buildingCount:0,footprintSites:0,buildingLoadComplete:false,buildingsPromise:null,
     cityDetailCount:0,cityDetailLoadComplete:false,cityDetailZoom:0,cityDetailsPromise:null,
-    roadCount:0,roofDetailCount:0,focusDetailCount:0,vpnRouteGroup:null
+    roadCount:0,roofDetailCount:0,focusDetailCount:0,vpnRouteGroup:null,
+    visibleDetailPatch:null,visibleDetailBounds:null,visibleDetailImagery:null,
+    visibleDetailKey:null,visibleDetailZoom:0,visibleDetailRequest:0,
+    visibleDetailTimer:null,visibleDetailText:null,viewportFeatureKey:null,
+    viewportFeatureGroups:new Map(),dynamicBuildingCount:0,dynamicRoadCount:0
   };
   scene.add(world.contentGroup);
   svsGameWorld=world;
+  controls.addEventListener('end',()=>scheduleSVSViewportDetail(world));
 
   const clock=new THREE.Clock();
   renderer.setAnimationLoop(()=>{
     if(!svsGameWorldActive||!svsGameWorld)return;
     const delta=Math.min(clock.getDelta(),.05),elapsed=clock.elapsedTime;
     controls.update();
+    if(world.bounds){
+      const limit=world.bounds.width*.57;
+      const clampedX=THREE.MathUtils.clamp(controls.target.x,-limit,limit);
+      const clampedZ=THREE.MathUtils.clamp(controls.target.z,-limit,limit);
+      const shiftX=clampedX-controls.target.x,shiftZ=clampedZ-controls.target.z;
+      if(shiftX||shiftZ){
+        controls.target.x=clampedX;controls.target.z=clampedZ;
+        camera.position.x+=shiftX;camera.position.z+=shiftZ;
+      }
+    }
     const cameraDistance=camera.position.distanceTo(controls.target);
     const showRegionalContext=world.activeSite==='all'&&cameraDistance>world.cameraDistance*.16;
     if(world.vpnRouteGroup)world.vpnRouteGroup.visible=showRegionalContext;
@@ -3055,6 +3205,7 @@ function zoomSVSWorld(multiplier){
   world.camera.position.copy(world.controls.target).add(offset);
   world.controls.update();
   world.renderer.render(world.scene,world.camera);
+  scheduleSVSViewportDetail(world);
 }
 
 function tiltSVSWorld(delta){
