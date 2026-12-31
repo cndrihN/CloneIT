@@ -2274,8 +2274,10 @@ async function createSVSRealWorldTerrain(map,world,token){
   // Build one regional terrain scene containing all three sites. Each city has
   // its own high-resolution satellite/elevation overlay and cached OSM buildings.
   const provinceBounds=worldMercatorBounds(map,'all');
-  const baseDem=await loadSVSTerrariumTiles(provinceBounds,map,token);
-  const baseImagery=await loadSVSSatelliteTexture(provinceBounds,token,null,225);
+  // The national-scale base is intentionally lightweight; the z17/z16 city
+  // patches provide the close-up clarity around each SVS installation.
+  const baseDem=await loadSVSTerrariumTiles(provinceBounds,map,token,8);
+  const baseImagery=await loadSVSSatelliteTexture(provinceBounds,token,9,64);
   if(token!==svsWorldBuildToken) return null;
   if(!baseImagery)throw new Error('The regional Esri satellite mosaic could not be prepared.');
 
