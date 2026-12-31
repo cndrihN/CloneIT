@@ -1646,3 +1646,474 @@ initializeSatelliteMap();
 
 
 refreshSitePanel(activeSite);
+
+
+/* -------------------------------------------------------------------------
+ * SVS REGIONAL GAME WORLD
+ * A separate procedural 3D visual layer; the Esri/OpenFreeMap view remains
+ * available as the real geographic reference. All generated assets are
+ * explicitly illustrative, not live imagery, live satellite telemetry or
+ * surveyed building geometry.
+ * ---------------------------------------------------------------------- */
+let svsGameWorld=null;
+let svsGameWorldActive=false;
+let svsWorldResizeObserver=null;
+const svsWorldSitePositions={};
+const svsWorldSiteObjects={};
+
+function svsWorldPoint(site){
+  return {
+    x:(site.lng-148.265)*44,
+    z:(site.lat+5.55)*52
+  };
+}
+function svsWorldHeight(x,z){
+  const gaussian=(cx,cz,sx,sz,amp)=>amp*Math.exp(-(((x-cx)/sx)**2+((z-cz)/sz)**2));
+  const rolling=1.3*Math.sin(x*.028+z*.014)+.75*Math.cos(z*.052-x*.018);
+  const highlands=gaussian(-178,-16,74,68,37)+gaussian(-125,-7,88,55,15)+gaussian(-206,-45,45,48,12);
+  const laeFoothills=gaussian(-58,-61,66,56,7)+gaussian(-20,-25,60,70,4);
+  const kokopoHills=gaussian(180,63,65,35,8)+gaussian(235,75,48,26,4);
+  return Math.max(.6,2.2+rolling+highlands+laeFoothills+kokopoHills);
+}
+function svsWorldLand(x,z){
+  const ellipse=(cx,cz,rx,rz)=>(((x-cx)/rx)**2+((z-cz)/rz)**2)<1;
+  const mainland=ellipse(-89,-12,214,137)||ellipse(-225,5,92,82)||ellipse(-40,-77,106,66);
+  const newBritain=ellipse(180,63,108,43)||ellipse(250,68,48,24);
+  const smallIsland=ellipse(83,89,22,10);
+  return mainland||newBritain||smallIsland;
+}
+function svsWorldRand(seed,a,b){
+  const value=Math.sin(seed*127.1+a*311.7+b*74.7)*43758.5453123;
+  return value-Math.floor(value);
+}
+function svsWorldMat(color,roughness=.88,metalness=0){
+  return new THREE.MeshStandardMaterial({color,roughness,metalness});
+}
+function svsWorldBox(parent,w,h,d,x,y,z,material){
+  const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+  mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;
+}
+function svsWorldCurve(parent,points,radius,material,segments=44){
+  const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(p[0],p[1],p[2])));
+  const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,segments,radius,7,false),material);
+  mesh.castShadow=false;parent.add(mesh);return mesh;
+}
+function svsWorldAddDish(parent,x,y,z){
+  const mast=new THREE.Mesh(new THREE.CylinderGeometry(.12,.16,1.05,12),svsWorldMat('#52616a',.45,.5));
+  mast.position.set(x,y+.48,z);parent.add(mast);
+  const dish=new THREE.Mesh(new THREE.CircleGeometry(.92,32),svsWorldMat('#edf1ed',.28,.18));
+  dish.rotation.x=-Math.PI/2+.24;dish.position.set(x,y+1.04,z);dish.castShadow=true;parent.add(dish);
+  const feed=new THREE.Mesh(new THREE.SphereGeometry(.12,12,10),svsWorldMat('#8da8b2',.3,.25));
+  feed.position.set(x+.2,y+1.23,z+.12);parent.add(feed);
+}
+function svsWorldBuildLand(scene){
+  const width=560,depth=330,nx=164,nz=96;
+  const positions=[],colors=[],indices=[];
+  const low=new THREE.Color('#638b55'),mid=new THREE.Color('#87966c'),high=new THREE.Color('#9a9a82'),beach=new THREE.Color('#c4b78d');
+  for(let iz=0;iz<=nz;iz++){
+    const z=-depth/2+depth*iz/nz;
+    for(let ix=0;ix<=nx;ix++){
+      const x=-width/2+width*ix/nx;
+      const land=svsWorldLand(x,z);
+      const h=land?svsWorldHeight(x,z):0;
+      positions.push(x,h,z);
+      const coastDistance=Math.min(
+        Math.abs(Math.sqrt(((x+89)/214)**2+((z+12)/137)**2)-1),
+        Math.abs(Math.sqrt(((x-180)/108)**2+((z-63)/43)**2)-1)
+      );
+      let tint=h>26?high.clone().lerp(mid,.32):low.clone().lerp(mid,Math.min(.78,h/30));
+      if(coastDistance<.075)tint.lerp(beach,1-Math.max(0,coastDistance)/.075);
+      if(!land)tint.set('#254f66');
+      colors.push(tint.r,tint.g,tint.b);
+    }
+  }
+  for(let iz=0;iz<nz;iz++){
+    for(let ix=0;ix<nx;ix++){
+      const cx=-width/2+width*(ix+.5)/nx,cz=-depth/2+depth*(iz+.5)/nz;
+      if(!svsWorldLand(cx,cz))continue;
+      const a=iz*(nx+1)+ix,b=a+1,c=a+(nx+1),d=c+1;
+      indices.push(a,c,b,b,c,d);
+    }
+  }
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  geometry.setIndex(indices);geometry.computeVertexNormals();
+  const land=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.96,metalness:0,side:THREE.DoubleSide}));
+  land.receiveShadow=true;scene.add(land);
+
+  const ocean=new THREE.Mesh(new THREE.PlaneGeometry(920,650,1,1),new THREE.MeshStandardMaterial({
+    color:'#1d6684',roughness:.24,metalness:.22,transparent:false
+  }));
+  ocean.rotation.x=-Math.PI/2;ocean.position.y=-2.2;scene.add(ocean);
+  // Shallow coastal wave bands around the island edges.
+  const waveMat=new THREE.MeshBasicMaterial({color:'#78c5d9',transparent:true,opacity:.22,side:THREE.DoubleSide});
+  for(let n=0;n<9;n++){
+    const wave=new THREE.Mesh(new THREE.TorusGeometry(35+n*8,.18,5,96),waveMat);
+    wave.rotation.x=Math.PI/2;wave.position.set(220,-1.35,48);wave.scale.set(1.5,.62,1);scene.add(wave);
+  }
+  // Highlands ridges, rocky peaks and rolling green shoulders.
+  const peakMat=svsWorldMat('#687d70',.98),rockMat=svsWorldMat('#92988b',.94);
+  const peaks=[[-238,-55,27,28],[-211,-7,24,34],[-178,-53,20,29],[-143,8,19,24],[-110,-22,15,20],[-190,21,14,17],[-82,-4,12,15]];
+  peaks.forEach(([x,z,r,h],index)=>{
+    const peak=new THREE.Mesh(new THREE.ConeGeometry(r,h,7),index%2?rockMat:peakMat);
+    peak.position.set(x,svsWorldHeight(x,z)+h*.38,z);peak.rotation.y=index*.43;peak.castShadow=true;scene.add(peak);
+  });
+  // Instanced trees keep the large regional scene efficient on mobile GPUs.
+  const trunkGeo=new THREE.CylinderGeometry(.22,.34,2.8,7);
+  const canopyGeo=new THREE.ConeGeometry(1.55,4.2,8);
+  const trunkMat=svsWorldMat('#71563c'),canopyMat=svsWorldMat('#376c4a');
+  const trunkInstances=new THREE.InstancedMesh(trunkGeo,trunkMat,118);
+  const canopyInstances=new THREE.InstancedMesh(canopyGeo,canopyMat,118);
+  const dummy=new THREE.Object3D();let count=0;
+  Object.values(svsWorldSitePositions).forEach((site,index)=>{
+    for(let n=0;n<40;n++){
+      const angle=svsWorldRand(index+3,n,2)*Math.PI*2;
+      const radius=17+svsWorldRand(index+6,n,4)*55;
+      const x=site.x+Math.cos(angle)*radius,z=site.z+Math.sin(angle)*radius;
+      if(!svsWorldLand(x,z))continue;
+      const scale=.65+svsWorldRand(index+9,n,5)*.7,y=svsWorldHeight(x,z);
+      dummy.position.set(x,y+1.2*scale,z);dummy.scale.setScalar(scale);dummy.rotation.y=angle;dummy.updateMatrix();
+      trunkInstances.setMatrixAt(count,dummy.matrix);
+      dummy.position.y=y+3.7*scale;dummy.scale.setScalar(scale);dummy.updateMatrix();
+      canopyInstances.setMatrixAt(count,dummy.matrix);count++;
+      if(count>=118)return;
+    }
+  });
+  trunkInstances.count=count;canopyInstances.count=count;
+  trunkInstances.castShadow=true;canopyInstances.castShadow=true;
+  scene.add(trunkInstances,canopyInstances);
+}
+function svsWorldBuildTown(scene,site,index){
+  const center=svsWorldSitePositions[site.id];
+  const industrial=site.id==='lae',highlands=site.id==='hagen';
+  const bodyColors=industrial?['#aeb9b4','#c4c8bd','#9daaa5','#d1d0c2']:highlands?['#c4c6b5','#b1bba9','#d0c8b2']:['#d4d0ba','#c3c8b8','#b3c1ad','#ddd5bd'];
+  const roofColors=industrial?['#647882','#87949a','#8f8b7d']:highlands?['#465b5d','#59686a','#6b7771']:['#596a66','#647d78','#8b8c7b'];
+  const bodyMats=bodyColors.map(color=>svsWorldMat(color,.9));
+  const roofMats=roofColors.map(color=>svsWorldMat(color,.74,.08));
+  const cube=new THREE.BoxGeometry(1,1,1);
+  const ridge=new THREE.ConeGeometry(.72,.72,4);
+  const rand=(a,b)=>svsWorldRand(index+5,a,b);
+  // A compact illustrative town grid. Roads reserve the central and cross-street corridors.
+  for(let n=0;n<72;n++){
+    const gx=(n%9)-4, gz=Math.floor(n/9)-3;
+    const x=center.x+gx*10.2+(rand(n,1)-.5)*3.1;
+    const z=center.z+gz*10.5+(rand(n,2)-.5)*3.1;
+    if(Math.hypot(x-center.x,z-center.z)<13)continue;
+    if(Math.abs((x-center.x)%20)<3.6||Math.abs((z-center.z)%21)<3.6)continue;
+    if(!svsWorldLand(x,z))continue;
+    const w=(industrial?5.2:4.2)+rand(n,3)*(industrial?6:3.6);
+    const d=(industrial?5.4:4.2)+rand(n,4)*(industrial?4.8:4.2);
+    const h=industrial?3.5+rand(n,5)*5.5:highlands?2.4+rand(n,5)*4.8:2.8+rand(n,5)*4.2;
+    const ground=svsWorldHeight(x,z);
+    const body=new THREE.Mesh(cube,bodyMats[Math.floor(rand(n,6)*bodyMats.length)]);
+    body.position.set(x,ground+h/2,z);body.scale.set(w,h,d);body.castShadow=true;body.receiveShadow=true;scene.add(body);
+    const roofMat=roofMats[Math.floor(rand(n,7)*roofMats.length)];
+    if(rand(n,8)>.54){
+      const roof=new THREE.Mesh(ridge,roofMat);roof.position.set(x,ground+h+.36,z);roof.scale.set(w*.74,.78,d*.72);roof.rotation.y=Math.PI/4;roof.castShadow=true;scene.add(roof);
+    }else{
+      const roof=new THREE.Mesh(cube,roofMat);roof.position.set(x,ground+h+.18,z);roof.scale.set(w+.34,.36,d+.34);roof.castShadow=true;scene.add(roof);
+    }
+  }
+  // Local streets in each town use the terrain height rather than floating over the map.
+  const roadMat=svsWorldMat('#59615b',.96),roadEdge=svsWorldMat('#c4c0a9',.93);
+  for(let offset of [-31,-10,11,32]){
+    const points=[],edgePoints=[];
+    for(let step=0;step<=16;step++){
+      const t=-53+step*6.625;
+      const x=center.x+t,z=center.z+offset;
+      const y=svsWorldHeight(x,z)+.7;
+      points.push([x,y,z]);edgePoints.push([x,y+.08,z+.78]);
+    }
+    svsWorldCurve(scene,points,.92,roadMat,48);
+    svsWorldCurve(scene,edgePoints,.08,roadEdge,48);
+    const cross=[];
+    for(let step=0;step<=16;step++){
+      const t=-53+step*6.625,x=center.x+offset,z=center.z+t;
+      cross.push([x,svsWorldHeight(x,z)+.73,z]);
+    }
+    svsWorldCurve(scene,cross,.82,roadMat,48);
+  }
+  // A wider arterial/approach road on the edge of the town.
+  const arterial=[];
+  for(let n=0;n<=26;n++){
+    const t=-67+n*5.15,x=center.x+t,z=center.z+47+Math.sin(n*.3)*3;
+    arterial.push([x,svsWorldHeight(x,z)+.85,z]);
+  }
+  svsWorldCurve(scene,arterial,1.45,roadMat,72);
+}
+function svsWorldBuildLandmarks(scene){
+  const siteMaterials={
+    branch:svsWorldMat('#d4d5c4',.86),
+    branchSide:svsWorldMat('#a9b5a9',.9),
+    office:svsWorldMat('#c2c7c1',.66),
+    roof:svsWorldMat('#273b39',.54,.18),
+    glass:svsWorldMat('#335d69',.28,.32),
+    concrete:svsWorldMat('#909a90',.93),
+    gold:svsWorldMat('#d7c99a',.48,.28)
+  };
+  Object.values(sites).forEach(site=>{
+    const pos=svsWorldSitePositions[site.id],ground=svsWorldHeight(pos.x,pos.z);
+    const landmark=new THREE.Group();landmark.position.set(pos.x,ground,pos.z);landmark.userData.worldSiteId=site.id;landmark.userData.selectableWorldSite=true;
+    const isOffice=site.building==='office';
+    // A pale concrete forecourt makes the installation stand out in its surrounding city block.
+    const pad=new THREE.Mesh(new THREE.BoxGeometry(isOffice?30:22,.65,isOffice?25:21),siteMaterials.concrete);
+    pad.position.y=.34;pad.receiveShadow=true;landmark.add(pad);
+    if(isOffice){
+      const tower=svsWorldBox(landmark,12,25,10,0,13.1,0,siteMaterials.office);
+      for(let floor=0;floor<7;floor++)for(let column=0;column<3;column++){
+        const windowMesh=new THREE.Mesh(new THREE.BoxGeometry(2.05,1.35,.12),siteMaterials.glass);
+        windowMesh.position.set(-3.6+column*3.6,3.1+floor*2.85,5.08);landmark.add(windowMesh);
+      }
+      const roof=svsWorldBox(landmark,13,.65,11,0,25.9,0,siteMaterials.roof);
+      roof.castShadow=true;
+      const plant=svsWorldBox(landmark,5,2.1,4,2,27,-1,siteMaterials.concrete);
+      plant.userData.deviceInfo={title:'Lae Head Office rooftop plant',category:'Roof installation',details:'Illustrative rooftop plant area on the SVS head office concept building.'};
+      svsWorldAddDish(landmark,0,27.7,2.7);
+    }else{
+      svsWorldBox(landmark,10,4.4,8,0,2.55,0,siteMaterials.branch);
+      svsWorldBox(landmark,10.4,.7,8.4,0,4.95,0,siteMaterials.branchSide);
+      const roof=svsWorldBox(landmark,11,.55,9,0,5.48,0,siteMaterials.roof);
+      roof.rotation.z=.04;
+      // A simple gable ridge and entry porch make this read as a real branch house.
+      svsWorldBox(landmark,.42,1.4,9.1,0,5.9,0,siteMaterials.roof);
+      svsWorldBox(landmark,2.2,.22,1.4,0,.95,4.9,siteMaterials.concrete);
+      svsWorldAddDish(landmark,-1,6.1,-1.2);
+      for(const x of [-3.2,3.2]){
+        const windowMesh=svsWorldBox(landmark,1.25,1.3,.13,x,3.1,4.05,siteMaterials.glass);
+        windowMesh.userData.deviceInfo={title:'Branch site window',category:'Building detail',details:'Concept building facade detail.'};
+      }
+    }
+    const pin=new THREE.Mesh(new THREE.ConeGeometry(1.2,3.4,16),svsWorldMat('#ef4444',.34,.12));
+    pin.position.set(0,ground*.0+(isOffice?31.2:9.3),0);pin.castShadow=true;landmark.add(pin);
+    const beacon=new THREE.Mesh(new THREE.SphereGeometry(.55,16,12),new THREE.MeshBasicMaterial({color:'#fff2ed'}));
+    beacon.position.set(0,isOffice?33:11.2,0);landmark.add(beacon);
+    const label=makeLabel(site.id==='lae'?'SVS LAE HEAD OFFICE':site.title.toUpperCase(),'#f8fff6','#152b30');
+    label.scale.set(isOffice?15:12,3.15,1);label.position.set(0,isOffice?37:14.8,0);landmark.add(label);
+    scene.add(landmark);
+    svsWorldSiteObjects[site.id]=landmark;
+  });
+}
+function svsWorldBuildSatellite(scene,site,index){
+  const center=svsWorldSitePositions[site.id];
+  const group=new THREE.Group();
+  const body=svsWorldBox(group,2.4,1.35,1.7,0,0,0,svsWorldMat('#dce4e7',.3,.72));
+  const panelMat=svsWorldMat('#24618b',.26,.55),panelEdge=svsWorldMat('#87c4e0',.32,.62);
+  for(const side of [-1,1]){
+    const panel=svsWorldBox(group,5.6,.14,2.65,side*4.1,0,0,panelMat);
+    panel.add(new THREE.LineSegments(new THREE.EdgesGeometry(panel.geometry),new THREE.LineBasicMaterial({color:'#a7d7ee'})));
+    svsWorldBox(group,5.55,.035,.06,side*4.1,.09,0,panelEdge);
+  }
+  const dish=new THREE.Mesh(new THREE.SphereGeometry(.54,16,12),svsWorldMat('#e7eef0',.24,.38));
+  dish.position.y=.93;group.add(dish);
+  group.userData.orbit={center,phase:index*2.1,radius:25+index*5,speed:.12+index*.025,height:106+index*8};
+  scene.add(group);
+  const beamPositions=new Float32Array(6);
+  const beamGeometry=new THREE.BufferGeometry();
+  beamGeometry.setAttribute('position',new THREE.BufferAttribute(beamPositions,3));
+  const beam=new THREE.Line(beamGeometry,new THREE.LineBasicMaterial({color:'#76d5ff',transparent:true,opacity:.48}));
+  scene.add(beam);
+  return {group,beam,site,index};
+}
+function initializeSVSGameWorld(){
+  const container=byId('infra-game-world'),canvasWorld=byId('infra-game-world-canvas');
+  if(svsGameWorld)return svsGameWorld;
+  const renderer=new THREE.WebGLRenderer({canvas:canvasWorld,antialias:true,alpha:false,powerPreference:'high-performance'});
+  const compact=window.matchMedia('(max-width:760px)').matches||(navigator.hardwareConcurrency||8)<6;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,compact?1.5:1.85));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+  const scene=new THREE.Scene();
+  scene.fog=new THREE.FogExp2('#9ab8bf',.00105);
+  const camera=new THREE.PerspectiveCamera(48,1,.5,1200);
+  camera.position.set(0,300,500);
+  scene.add(new THREE.HemisphereLight('#e6f4ff','#445d42',1.6));
+  const sun=new THREE.DirectionalLight('#fff1d7',3.1);
+  sun.position.set(-150,260,170);sun.castShadow=true;
+  sun.shadow.mapSize.set(compact?1024:1536,compact?1024:1536);
+  sun.shadow.camera.left=-300;sun.shadow.camera.right=300;sun.shadow.camera.top=220;sun.shadow.camera.bottom=-220;
+  sun.shadow.normalBias=.035;scene.add(sun);
+  const fill=new THREE.DirectionalLight('#8ec8e8',.75);fill.position.set(210,120,-190);scene.add(fill);
+
+  // Deep blue sky dome with a luminous tropical horizon and distant stars.
+  const sky=new THREE.Mesh(new THREE.SphereGeometry(780,32,20),new THREE.ShaderMaterial({
+    side:THREE.BackSide,depthWrite:false,
+    vertexShader:'varying vec3 vSkyPosition; void main(){vec4 worldPosition=modelMatrix*vec4(position,1.0);vSkyPosition=worldPosition.xyz;gl_Position=projectionMatrix*viewMatrix*worldPosition;}',
+    fragmentShader:'varying vec3 vSkyPosition; void main(){float h=normalize(vSkyPosition).y;vec3 horizon=vec3(0.62,0.79,0.84);vec3 upper=vec3(0.035,0.105,0.19);vec3 zenith=vec3(0.015,0.035,0.09);vec3 col=mix(horizon,upper,smoothstep(-0.08,0.64,h));col=mix(col,zenith,smoothstep(0.52,1.0,h));gl_FragColor=vec4(col,1.0);}'
+  }));
+  scene.add(sky);
+  const starPositions=[];
+  for(let n=0;n<380;n++){
+    const u=svsWorldRand(88,n,1)*Math.PI*2,v=.2+svsWorldRand(91,n,2)*1.1;
+    const r=690;
+    starPositions.push(Math.cos(u)*Math.sin(v)*r,Math.cos(v)*r,Math.sin(u)*Math.sin(v)*r);
+  }
+  const starsGeometry=new THREE.BufferGeometry();starsGeometry.setAttribute('position',new THREE.Float32BufferAttribute(starPositions,3));
+  const stars=new THREE.Points(starsGeometry,new THREE.PointsMaterial({color:'#e8f3ff',size:1.5,sizeAttenuation:false,transparent:true,opacity:.76}));
+  scene.add(stars);
+
+  Object.values(sites).forEach(site=>svsWorldSitePositions[site.id]=svsWorldPoint(site));
+  svsWorldBuildLand(scene);
+  const terrainMat=svsWorldMat('#627f5c',.98);
+  // Hills, vegetation and city neighbourhoods are all procedural and deliberately illustrative.
+  Object.values(sites).forEach((site,index)=>svsWorldBuildTown(scene,site,index));
+  svsWorldBuildLandmarks(scene);
+
+  // Subtle regional labels help orient the user between the three locations.
+  const regionalLabels=[
+    {text:'WESTERN HIGHLANDS',x:-195,z:-103},
+    {text:'MOROBE · LAE COAST',x:-28,z:-119},
+    {text:'EAST NEW BRITAIN',x:181,z:113}
+  ];
+  regionalLabels.forEach(item=>{
+    const label=makeLabel(item.text,'#f5fbf3','#263d3a');
+    label.scale.set(16,3.1,1);label.position.set(item.x,svsWorldHeight(item.x,item.z)+7,item.z);scene.add(label);
+  });
+
+  // Town roads and road shoulders are built as 3D curves following the terrain.
+  const roadMat=svsWorldMat('#454e4c',.96),roadMark=svsWorldMat('#cfc8ac',.94);
+  Object.values(sites).forEach((site,index)=>svsWorldBuildTown(scene,site,index));
+  // Pale road edging and route lines over the road grid.
+  Object.values(svsWorldSitePositions).forEach(pos=>{
+    const shoulder=svsWorldCurve(scene,[[pos.x-54,svsWorldHeight(pos.x-54,pos.z+47)+.6,pos.z+47],[pos.x,svsWorldHeight(pos.x,pos.z+47)+.6,pos.z+47],[pos.x+54,svsWorldHeight(pos.x+54,pos.z+47)+.6,pos.z+47]],.12,roadMark,40);
+  });
+
+  // Regional WireGuard relationships are represented as animated red sky arcs, not physical links.
+  const vpnLinks=[];
+  [['kokopo','lae'],['hagen','lae']].forEach(([from,to],index)=>{
+    const a=svsWorldSitePositions[from],b=svsWorldSitePositions[to];
+    const start=new THREE.Vector3(a.x,svsWorldHeight(a.x,a.z)+8,a.z);
+    const end=new THREE.Vector3(b.x,svsWorldHeight(b.x,b.z)+8,b.z);
+    const mid=new THREE.Vector3((a.x+b.x)/2,Math.max(start.y,end.y)+72,(a.z+b.z)/2);
+    const curve=new THREE.QuadraticBezierCurve3(start,mid,end);
+    const points=curve.getPoints(120);
+    const casing=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineDashedMaterial({color:'#fff7f7',dashSize:9,gapSize:4,transparent:true,opacity:.98}));
+    casing.computeLineDistances();scene.add(casing);
+    const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineDashedMaterial({color:'#ef3038',dashSize:8,gapSize:4,transparent:false}));
+    line.computeLineDistances();scene.add(line);
+    const packet=new THREE.Mesh(new THREE.SphereGeometry(1.45,12,10),new THREE.MeshBasicMaterial({color:'#ff5360'}));
+    scene.add(packet);vpnLinks.push({curve,packet,offset:index*.5});
+  });
+
+  // Animated Starlink-style satellites, orbital tracks and downlink beams.
+  const satellites=Object.values(sites).map((site,index)=>svsWorldBuildSatellite(scene,site,index));
+  satellites.forEach(({group})=>{
+    const orbit=group.userData.orbit;
+    const track=new THREE.Mesh(new THREE.TorusGeometry(orbit.radius,.22,5,80),new THREE.MeshBasicMaterial({color:'#9ed8ed',transparent:true,opacity:.32}));
+    track.rotation.x=Math.PI/2;track.position.set(orbit.center.x,orbit.height,orbit.center.z);scene.add(track);
+  });
+
+  // Soft volumetric-looking cloud banks drift above the towns and out to sea.
+  const cloudMat=new THREE.MeshStandardMaterial({color:'#f1f6f3',roughness:1,transparent:true,opacity:.78,depthWrite:false});
+  const cloudGeometry=new THREE.SphereGeometry(1,12,9),clouds=[];
+  for(let n=0;n<12;n++){
+    const cloud=new THREE.Group();
+    const scale=8+svsWorldRand(23,n,1)*9;
+    for(let puff=0;puff<5;puff++){
+      const mesh=new THREE.Mesh(cloudGeometry,cloudMat);
+      mesh.position.set((puff-2)*scale*.7,(puff%2)*scale*.12,Math.sin(puff*2)*scale*.28);
+      mesh.scale.set(scale*(.8+svsWorldRand(30,n,puff)),scale*.28,scale*.5);cloud.add(mesh);
+    }
+    cloud.position.set(-265+svsWorldRand(37,n,2)*530,72+svsWorldRand(40,n,3)*28,-140+svsWorldRand(43,n,4)*280);
+    scene.add(cloud);clouds.push({cloud,speed:.55+svsWorldRand(47,n,5)*.4});
+  }
+
+  const controls=new OrbitControls(camera,canvasWorld);
+  controls.enableDamping=true;controls.dampingFactor=.055;controls.enablePan=true;
+  controls.minDistance=30;controls.maxDistance=760;controls.maxPolarAngle=Math.PI*.485;
+  controls.target.set(0,8,0);controls.update();
+  const worldRaycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+  let pointerStart=null;
+  const pickables=Object.values(svsWorldSiteObjects);
+  canvasWorld.addEventListener('pointerdown',event=>{pointerStart={x:event.clientX,y:event.clientY};});
+  canvasWorld.addEventListener('pointerup',event=>{
+    if(!pointerStart)return;
+    const moved=Math.hypot(event.clientX-pointerStart.x,event.clientY-pointerStart.y);pointerStart=null;
+    if(moved>7)return;
+    const rect=canvasWorld.getBoundingClientRect();
+    pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
+    pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+    worldRaycaster.setFromCamera(pointer,camera);
+    const hits=worldRaycaster.intersectObjects(pickables,true);
+    for(const hit of hits){
+      let object=hit.object;while(object&&!object.userData.worldSiteId)object=object.parent;
+      if(object?.userData.worldSiteId)focusSVSWorldSite(object.userData.worldSiteId);
+      break;
+    }
+  });
+
+  const clock=new THREE.Clock();
+  let resizeFrame=null;
+  const resize=()=>{
+    if(resizeFrame!==null)cancelAnimationFrame(resizeFrame);
+    resizeFrame=requestAnimationFrame(()=>{
+      resizeFrame=null;const width=container.clientWidth,height=container.clientHeight;
+      if(!width||!height)return;
+      renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();
+    });
+  };
+  svsWorldResizeObserver=new ResizeObserver(resize);svsWorldResizeObserver.observe(container);resize();
+
+  const satelliteBeams=satellites.map(item=>item.beam);
+  renderer.setAnimationLoop(()=>{
+    if(!svsGameWorldActive)return;
+    const delta=Math.min(clock.getDelta(),.05),elapsed=clock.elapsedTime;
+    controls.update();
+    clouds.forEach(({cloud,speed})=>{cloud.position.x+=speed*delta;if(cloud.position.x>300)cloud.position.x=-300;});
+    satellites.forEach(({group,beam,site,index})=>{
+      const orbit=group.userData.orbit,angle=elapsed*orbit.speed+orbit.phase;
+      group.position.set(orbit.center.x+Math.cos(angle)*orbit.radius,orbit.height+Math.sin(angle*1.25)*7,orbit.center.z+Math.sin(angle)*orbit.radius);
+      group.rotation.set(Math.sin(angle)*.16,angle+.8,Math.cos(angle)*.1);
+      const arr=beam.geometry.attributes.position.array;
+      const ground=svsWorldHeight(orbit.center.x,orbit.center.z);
+      arr[0]=group.position.x;arr[1]=group.position.y;arr[2]=group.position.z;
+      arr[3]=orbit.center.x;arr[4]=ground+(site.building==='office'?28:6.8);arr[5]=orbit.center.z;
+      beam.geometry.attributes.position.needsUpdate=true;
+      beam.geometry.computeBoundingSphere();
+    });
+    vpnLinks.forEach(({curve,packet,offset})=>packet.position.copy(curve.getPoint((elapsed*.16+offset)%1)));
+    renderer.render(scene,camera);
+  });
+
+  svsGameWorld={renderer,scene,camera,controls,container,canvas:canvasWorld,focus:focusSVSWorldSite};
+  return svsGameWorld;
+}
+function focusSVSWorldSite(id){
+  if(!svsGameWorld)return;
+  const world=svsGameWorld,controls=world.controls,camera=world.camera;
+  if(id==='all'||!svsWorldSitePositions[id]){
+    controls.target.set(0,8,0);camera.position.set(0,300,500);
+    byId('infra-world-focus-label').textContent='PAPUA NEW GUINEA · REGIONAL OVERVIEW';
+  }else{
+    const pos=svsWorldSitePositions[id],height=svsWorldHeight(pos.x,pos.z);
+    controls.target.set(pos.x,height+5,pos.z);
+    camera.position.set(pos.x+48,height+86,pos.z+94);
+    byId('infra-world-focus-label').textContent=sites[id].title.toUpperCase()+' · 3D TERRAIN';
+  }
+  controls.update();
+}
+function setSVSGameWorldMode(enabled){
+  svsGameWorldActive=!!enabled;
+  const game=byId('infra-game-world'),map=byId('infra-map'),button=byId('infra-world-mode'),status=byId('infra-map-status');
+  game.hidden=!svsGameWorldActive;map.hidden=svsGameWorldActive;
+  button.classList.toggle('active',svsGameWorldActive);
+  button.setAttribute('aria-pressed',String(svsGameWorldActive));
+  button.textContent=svsGameWorldActive?'Satellite map':'3D game world';
+  if(svsGameWorldActive){
+    initializeSVSGameWorld();
+    requestAnimationFrame(()=>{svsGameWorld?.controls.update();});
+    status.dataset.state='simulation';
+    status.textContent='3D game world ready · procedural towns, buildings, roads, highlands, ocean, clouds, Starlink satellites and illustrative VPN links.';
+  }else{
+    satelliteMapInstance?.resize();
+    status.dataset.state='ready';
+    status.textContent='Satellite imagery ready · real-world imagery with mapped terrain, roads, waterways and building data where available.';
+  }
+}
+byId('infra-world-mode').addEventListener('click',()=>setSVSGameWorldMode(!svsGameWorldActive));
+byId('infra-world-reset').addEventListener('click',()=>focusSVSWorldSite('all'));
+document.querySelectorAll('[data-map-site]').forEach(button=>button.addEventListener('click',()=>{
+  if(svsGameWorldActive)focusSVSWorldSite(button.dataset.mapSite);
+}));
+window.addEventListener('resize',()=>{if(svsGameWorldActive)svsGameWorld?.controls.update();});
+

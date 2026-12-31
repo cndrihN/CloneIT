@@ -416,6 +416,30 @@ body.cv-site .infra-page .infra-model-wrap:has(.infra-walk-pad:not([hidden])) .i
  body.cv-site .infra-page .infra-walk-pad{width:118px}
  body.cv-site .infra-page .infra-equipment-info{padding:11px 12px}
 }
+
+/* SVS regional game-world visualisation */
+body.cv-site .infra-page .infra-map-viewport{position:relative;width:100%;min-height:320px;overflow:hidden;border-radius:10px;isolation:isolate;background:#102b3a}
+body.cv-site .infra-page #infra-map{width:100%;height:510px;border-radius:10px;overflow:hidden;background:var(--infra-surface-soft)}
+body.cv-site .infra-page #infra-game-world{position:relative;width:100%;height:510px;overflow:hidden;border-radius:10px;background:#102b3a}
+body.cv-site .infra-page #infra-game-world[hidden]{display:none!important}
+body.cv-site .infra-page #infra-game-world-canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+body.cv-site .infra-page .infra-game-world-hud{position:absolute;inset:12px 12px auto 12px;display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;pointer-events:none;color:#f5f8f5;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+body.cv-site .infra-page .infra-game-world-hud>div{display:flex;flex-direction:column;gap:3px;padding:9px 12px;border-radius:12px;background:rgba(9,21,29,.7);backdrop-filter:blur(8px)}
+body.cv-site .infra-page .infra-game-world-hud b{font-size:10px;letter-spacing:.09em;color:#f7faf6!important}
+body.cv-site .infra-page .infra-game-world-hud small{font-size:8px;letter-spacing:.08em;color:#c4d7df}
+body.cv-site .infra-page .infra-game-world-hud button{pointer-events:auto;margin-left:auto;min-height:36px;border:0;border-radius:999px;padding:8px 14px;background:#84cc16;color:#172516;font-weight:800}
+body.cv-site .infra-page .infra-game-world-hud span{align-self:flex-end;flex-basis:100%;max-width:max-content;padding:7px 10px;border-radius:9px;background:rgba(9,21,29,.65);font-size:10px;color:#e0ebee}
+body.cv-site .infra-page #infra-world-mode.active{background:#84cc16!important;color:#172516!important;border-color:#84cc16!important}
+body.cv-site .infra-page #infra-world-mode{font-weight:800}
+body.cv-site .infra-page .infra-map-status[data-state="simulation"]:before{background:#84cc16}
+@media(max-width:760px){
+ body.cv-site .infra-page #infra-map,body.cv-site .infra-page #infra-game-world{height:510px}
+ body.cv-site .infra-page .infra-game-world-hud{inset:9px 9px auto 9px;gap:7px}
+ body.cv-site .infra-page .infra-game-world-hud>div{padding:8px 10px}
+ body.cv-site .infra-page .infra-game-world-hud b{font-size:9px}
+ body.cv-site .infra-page .infra-game-world-hud small{font-size:7px}
+ body.cv-site .infra-page .infra-game-world-hud span{font-size:9px}
+}
 </style>
 @endpush
 
@@ -545,8 +569,19 @@ body.cv-site .infra-page .infra-model-wrap:has(.infra-walk-pad:not([hidden])) .i
           <button type="button" id="infra-map-tilt" class="active">3D tilt: on</button>
           <button type="button" id="infra-map-buildings" class="active">3D buildings: on</button>
           <button type="button" id="infra-map-globe">Globe view: off</button>
+          <button type="button" id="infra-world-mode" aria-pressed="false">3D game world</button>
         </div>
-        <div id="infra-map" role="application" aria-label="3D satellite map showing SVS Kokopo, Lae Head Office, and Hagen installations"></div>
+        <div class="infra-map-viewport">
+          <div id="infra-map" role="application" aria-label="3D satellite map showing SVS Kokopo, Lae Head Office, and Hagen installations"></div>
+          <div id="infra-game-world" hidden role="application" aria-label="Procedural 3D world showing Papua New Guinea terrain, SVS site towns, roads, ocean, clouds, Starlink satellites and illustrative VPN links">
+            <canvas id="infra-game-world-canvas" aria-label="Navigable 3D regional world of Kokopo, Lae and Hagen"></canvas>
+            <div class="infra-game-world-hud">
+              <div><b id="infra-world-focus-label">PAPUA NEW GUINEA · REGIONAL OVERVIEW</b><small>GENERATED GAME-STYLE 3D WORLD · NOT SURVEYED GEOGRAPHY</small></div>
+              <button type="button" id="infra-world-reset">Reset view</button>
+              <span>Drag to orbit · pinch or scroll to zoom · select a site above to fly closer</span>
+            </div>
+          </div>
+        </div>
         <div class="infra-map-status" id="infra-map-status" data-state="loading" role="status" aria-live="polite">Loading satellite imagery, elevation, waterways and 3D building data…</div>
         <div class="infra-map-attribution">Satellite imagery: <a href="https://www.esri.com/en-us/arcgis/products/arcgis-world-imagery" target="_blank" rel="noopener">Esri World Imagery</a>. Elevation: AWS Terrarium terrain tiles. Roads, waterways, place names and building footprints: OpenFreeMap / OpenStreetMap. VPN links are logical overlays. 3D building heights appear only where mapped data exists; these are not photogrammetric building reconstructions.</div>
       </div>
