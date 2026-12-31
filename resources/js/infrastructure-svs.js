@@ -919,7 +919,8 @@ async function initializeSatelliteMap() {
         routeOverlay.appendChild(group);
         return {segment,casing,red};
       });
-      map.getCanvasContainer().prepend(routeOverlay);
+      // Insert after the WebGL canvas so the SVG is visible; markers are appended afterwards and stay on top.
+      map.getCanvasContainer().appendChild(routeOverlay);
       const updateRouteOverlay=()=>{
         const width=map.getContainer().clientWidth;
         const height=map.getContainer().clientHeight;
