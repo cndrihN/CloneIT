@@ -544,19 +544,17 @@ function addTerrainBackdrop(parent) {
   const positions=[],colors=[],indices=[];
   const forest=new THREE.Color('#45634a');
   const grass=new THREE.Color('#718254');
-  const soil=new THREE.Color('#8c7652');
   for(let row=0;row<=rows;row++){
     for(let col=0;col<=columns;col++){
       const x=(col/columns-.5)*width;
       const z=(row/rows-.5)*depth;
-      const radius=Math.hypot(x,z);
-      const ridge=Math.max(0,Math.min(1,(radius-7.2)/11));
       const waves=Math.sin(x*.31+z*.13)*.42+Math.cos(z*.39-x*.16)*.28+Math.sin((x+z)*.72)*.11;
-      const height=-.52+ridge*(.42+waves);
+      // Keep the site/compound ground low-relief. Real mountain ranges come
+      // from the regional DEM, not a synthetic ridge ring around each city.
+      const height=-.52+waves*.025;
       positions.push(x,height,z);
       const patch=(Math.sin(x*.57+z*.34)*.5+.5);
-      const color=forest.clone().lerp(grass,Math.max(0,Math.min(1,patch*.72+ridge*.18)));
-      if(height>.05)color.lerp(soil,.2);
+      const color=forest.clone().lerp(grass,Math.max(0,Math.min(1,patch*.72)));
       colors.push(color.r,color.g,color.b);
       if(col<columns&&row<rows){
         const a=row*(columns+1)+col,b=a+1,c=a+columns+1,d=c+1;
@@ -1218,7 +1216,7 @@ async function initializeSatelliteMap() {
       bearing:-17,
       antialias:true,
       // The Three.js terrain renderer samples this live satellite canvas as its ground texture.
-      canvasContextAttributes:{antialias:true,preserveDrawingBuffer:true},
+      canvasContextAttributes:{antialias:true},
       attributionControl:{compact:true},
       style:{
         version:8,
@@ -1241,14 +1239,6 @@ async function initializeSatelliteMap() {
             encoding:'terrarium',
             attribution:'Terrain © AWS Elevation Tiles / Mapzen'
           },
-          terrainShadeSource:{
-            type:'raster-dem',
-            tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
-            tileSize:256,
-            maxzoom:15,
-            encoding:'terrarium',
-            attribution:'Terrain shading © AWS Elevation Tiles / Mapzen'
-          }
         },
         layers:[
           {id:'satellite-imagery',type:'raster',source:'satellite',paint:{
@@ -1283,7 +1273,7 @@ async function initializeSatelliteMap() {
         map.addLayer({
           id:'svs-terrain-hillshade',
           type:'hillshade',
-          source:'terrainShadeSource',
+          source:'terrainSource',
           paint:{
             'hillshade-illumination-direction':315,
             'hillshade-illumination-altitude':42,
@@ -1319,7 +1309,10 @@ async function initializeSatelliteMap() {
       }
 
       map.addSource('osm-fallback',{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© OpenStreetMap contributors'});
-      map.addLayer({id:'osm-fallback-layer',type:'raster',source:'osm-fallback',layout:{visibility:'none'},paint:{'raster-opacity':1}});
+      map.addLayer({
+        id:'osm-fallback-layer',type:'raster',source:'osm-fallback',
+        paint:{'raster-opacity':1,'raster-fade-duration':0}
+      },'satellite-imagery');
 
       // OpenFreeMap vector tiles add mapped towns, waterways, roads and building footprints
       // on top of the Esri satellite layer. Building heights appear where OSM has height data.
@@ -1603,18 +1596,10 @@ async function initializeSatelliteMap() {
       }
       byId('infra-map-buildings').classList.add('active');
     });
-    let satelliteFallbackActivated=false;
     map.on('error',event=>{
+      // A transient error for one tile must never switch off the full satellite
+      // layer. The OSM underlay fills uncovered tile areas without removing imagery.
       console.warn('SVS map tile or vector source:',event.error||event);
-      if((event.sourceId||'')==='satellite' && !satelliteFallbackActivated) {
-        satelliteFallbackActivated=true;
-        try {
-          map.setLayoutProperty('satellite-imagery','visibility','none');
-          map.setLayoutProperty('osm-fallback-layer','visibility','visible');
-          mapStatus.dataset.state='warning';
-          mapStatus.textContent='Satellite imagery unavailable; showing OpenStreetMap with site markers and 3D terrain.';
-        } catch(fallbackError) { console.warn('SVS basemap fallback:',fallbackError); }
-      }
     });
     map.on('idle',()=>{
       if(mapStatus.dataset.state==='loading') {
@@ -2481,8 +2466,7 @@ function addSVSHighResolutionDetailPatch(map,world,parent,provinceBounds,detailB
       const lng=mercX/SVS_MERCATOR_RADIUS*180/Math.PI;
       const point=worldProject(provinceBounds,lng,lat);
       const elevation=sampleSVSElevation(map,lng,lat,dem.zoom);
-      landOpacity[vertex]=svsIsPointInPNG(lng,lat)
-          ?Math.max(0,Math.min(1,(elevation-.3)/3.2)):0;
+      landOpacity[vertex]=svsIsPointInPNG(lng,lat)?1:0;
       positions[vertex*3]=point.x;positions[vertex*3+1]=elevation*provinceBounds.verticalScale+(cityScale ? .095 : .045);positions[vertex*3+2]=point.z;
       const uv=svsSatelliteTextureUV(imagery,lng,lat);
       uvs[vertex*2]=uv.u;uvs[vertex*2+1]=uv.v;vertex++;
@@ -2580,8 +2564,7 @@ async function createSVSRealWorldTerrain(map,world,token){
       const lng=mercX/SVS_MERCATOR_RADIUS*180/Math.PI;
       const elevation=sampleSVSElevation(map,lng,lat,baseDem.zoom);
       minElevation=Math.min(minElevation,elevation);maxElevation=Math.max(maxElevation,elevation);
-      landOpacity[vertex]=svsIsPointInPNG(lng,lat)
-          ?Math.max(0,Math.min(1,(elevation-.3)/3.2)):0;
+      landOpacity[vertex]=svsIsPointInPNG(lng,lat)?1:0;
       positions[vertex*3]=(mercX-provinceBounds.centerX)*provinceBounds.horizontalScale;
       positions[vertex*3+1]=elevation*provinceBounds.verticalScale;
       positions[vertex*3+2]=-(mercY-provinceBounds.centerY)*provinceBounds.horizontalScale;
@@ -3105,7 +3088,7 @@ function initializeSVSGameWorld(){
   const renderer=new THREE.WebGLRenderer({
     canvas,antialias:true,alpha:false,powerPreference:'high-performance'
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,compact?2:2.4));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,compact?1.8:2));
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.outputColorSpace=THREE.SRGBColorSpace;
