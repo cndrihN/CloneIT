@@ -566,6 +566,9 @@ function selectSite(id, moveMap = true) {
   document.querySelectorAll('[data-map-site]').forEach(button => {
     button.classList.toggle('active',button.dataset.mapSite===id);
   });
+  document.querySelectorAll('.infra-map-marker').forEach(marker => {
+    marker.classList.toggle('is-active',marker.dataset.siteId===id);
+  });
   if (moveMap && window.svsMap) {
     window.svsMap.flyTo({center:[site.lng,site.lat],zoom:13.2,pitch:62,bearing:-18,duration:1300});
   }
@@ -694,11 +697,18 @@ async function initializeSatelliteMap() {
         }
       });
 
+      // VPN route endpoints reuse the same WGS84 longitude/latitude pairs as the site pins.
+      const siteCoordinate=site=>[site.lng,site.lat];
+      const siteCoordinates={
+        kokopo:siteCoordinate(sites.kokopo),
+        hagen:siteCoordinate(sites.hagen),
+        lae:siteCoordinate(sites.lae)
+      };
       map.addSource('vpn-lines',{type:'geojson',data:{
         type:'FeatureCollection',
         features:[
-          {type:'Feature',properties:{name:'Kokopo ↔ Lae HO WireGuard'},geometry:{type:'LineString',coordinates:[[sites.kokopo.lng,sites.kokopo.lat],[sites.lae.lng,sites.lae.lat]]}},
-          {type:'Feature',properties:{name:'Hagen ↔ Lae HO WireGuard'},geometry:{type:'LineString',coordinates:[[sites.hagen.lng,sites.hagen.lat],[sites.lae.lng,sites.lae.lat]]}}
+          {type:'Feature',properties:{name:'Kokopo ↔ Lae HO WireGuard'},geometry:{type:'LineString',coordinates:[siteCoordinates.kokopo,siteCoordinates.lae]}},
+          {type:'Feature',properties:{name:'Hagen ↔ Lae HO WireGuard'},geometry:{type:'LineString',coordinates:[siteCoordinates.hagen,siteCoordinates.lae]}}
         ]
       }});
       map.addLayer({
@@ -716,7 +726,8 @@ async function initializeSatelliteMap() {
         const marker=document.createElement('button');
         marker.type='button';
         marker.className='infra-map-marker';
-        marker.innerHTML='<span>'+String(index+1)+'</span>';
+        marker.dataset.siteId=site.id;
+        marker.innerHTML='<svg class="infra-map-pin" viewBox="0 0 40 48" width="40" height="48" aria-hidden="true"><path d="M20 47C17 42.5 2 27.5 2 18.5 2 8.8 10.1 1 20 1s18 7.8 18 17.5C38 27.5 23 42.5 20 47Z" fill="#ef4444" stroke="#ffffff" stroke-width="2"/><text x="20" y="23" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="800" fill="#ffffff">'+String(index+1)+'</text></svg>';
         marker.title=site.title+' · '+site.lat.toFixed(7)+', '+site.lng.toFixed(7);
         marker.setAttribute('aria-label','Select '+site.title+' installation');
         marker.addEventListener('click',()=>{
@@ -724,7 +735,7 @@ async function initializeSatelliteMap() {
           selectSite(site.id,false);
         });
         markerButtons.push(marker);
-        new maplibregl.Marker({element:marker,anchor:'bottom'})
+        new maplibregl.Marker({element:marker,anchor:'bottom',offset:[0,0]})
           .setLngLat([site.lng,site.lat])
           .setPopup(new maplibregl.Popup({offset:20}).setHTML(
             '<strong>'+site.title+'</strong><br>'+site.region+'<br><small>'+site.lat.toFixed(7)+', '+site.lng.toFixed(7)+'</small>'
