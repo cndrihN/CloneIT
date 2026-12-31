@@ -3160,6 +3160,10 @@ async function loadSVSViewportDetail(world,snapshot){
 
 function scheduleSVSViewportDetail(world,force=false){
   if(!world||!world.isBuilt)return;
+  // A selected branch owns the pending local satellite/DEM patch. OrbitControls
+  // emits change events throughout camera fly-to; a generic viewport request
+  // must not increment visibleDetailRequest and cancel that site-focus load.
+  if(world.pendingSiteDetailRequest)return;
   const snapshot=svsViewportDetailSnapshot(world);
   if(!snapshot)return;
   if(!force&&world.visibleDetailBounds&&world.visibleDetailZoom){
