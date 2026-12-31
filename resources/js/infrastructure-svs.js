@@ -2603,6 +2603,9 @@ async function createSVSRealWorldTerrain(map,world,token){
       world.siteBuildingGroups[detail.site.id]=siteGroup;
       world.buildingCount+=built.count;
       world.roadCount+=roadLayer.count;
+      detail.renderedBuildingCount=built.count;
+      detail.renderedRoadCount=roadLayer.count;
+      detail.featureDemZoom=demZoom;
       if(buildingWays.length)world.footprintSites++;
       applySVSSiteRoofDetail(detail);
     });
