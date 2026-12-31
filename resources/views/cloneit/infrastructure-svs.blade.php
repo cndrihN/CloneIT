@@ -614,11 +614,11 @@ body.cv-site .infra-page .infra-world-links-legend i{
           <button type="button" id="infra-map-tilt" class="active">3D tilt: on</button>
           <button type="button" id="infra-map-buildings" class="active">3D buildings: on</button>
           <button type="button" id="infra-map-globe">Globe view: off</button>
-          <button type="button" id="infra-world-mode" aria-pressed="false">3D game world</button>
+          <button type="button" id="infra-world-mode" class="active" aria-pressed="true">Satellite map</button>
         </div>
         <div class="infra-map-viewport">
-          <div id="infra-map" role="application" aria-label="Real satellite imagery map with elevation terrain, mapped roads, waterways and 3D building footprints for SVS Kokopo, Lae Head Office and Hagen"></div>
-          <div id="infra-game-world" hidden role="application" aria-label="Orbitable Three.js 3D landscape of real Papua New Guinea satellite imagery and elevation terrain">
+          <div id="infra-map" class="infra-map-source-hidden" role="application" aria-label="Real satellite imagery map with elevation terrain, mapped roads, waterways and 3D building footprints for SVS Kokopo, Lae Head Office and Hagen"></div>
+          <div id="infra-game-world" role="application" aria-label="Orbitable Three.js 3D landscape of real Papua New Guinea satellite imagery and elevation terrain">
             <canvas id="infra-game-world-canvas" aria-label="Interactive real 3D terrain with satellite-textured landscape and mapped buildings"></canvas>
             <div class="infra-game-world-hud">
               <div><b id="infra-world-focus-label">PAPUA NEW GUINEA · REGIONAL OVERVIEW</b><small>REAL SATELLITE TEXTURE · 3D ELEVATION MESH · MAPPED BUILDINGS</small></div>
@@ -635,7 +635,7 @@ body.cv-site .infra-page .infra-world-links-legend i{
             </div>
           </div>
         </div>
-        <div class="infra-map-status" id="infra-map-status" data-state="loading" role="status" aria-live="polite">Loading satellite imagery, elevation, waterways and 3D building data…</div>
+        <div class="infra-map-status" id="infra-map-status" data-state="loading" role="status" aria-live="polite">Preparing the cached 3D regional terrain and HD city views for Kokopo, Lae HO and Hagen…</div>
         <div class="infra-map-attribution">Satellite imagery: <a href="https://www.esri.com/en-us/arcgis/products/arcgis-world-imagery" target="_blank" rel="noopener">Esri World Imagery</a>. Elevation: AWS Terrarium terrain tiles. Roads, waterways, place names and building footprints: OpenFreeMap / OpenStreetMap. VPN links are logical overlays. 3D building heights appear only where mapped data exists; these are not photogrammetric building reconstructions.</div>
       </div>
     </div>
