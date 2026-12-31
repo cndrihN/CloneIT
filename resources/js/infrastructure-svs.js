@@ -1960,7 +1960,7 @@ async function loadSVSSatelliteTexture(bounds,token,preferredZoom=null,maxTiles=
   const failedTileKeys=[];
   for(let i=0;i<tiles.length;i+=12){
     await Promise.allSettled(tiles.slice(i,i+12).map(async tile=>{
-      if(token!==svsWorldBuildToken)return;
+      if(token!==null&&token!==svsWorldBuildToken)return;
       try{
         let bitmap=svsSatelliteBitmapCache.get(tile.key);
         if(!bitmap){
