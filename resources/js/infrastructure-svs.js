@@ -2746,21 +2746,35 @@ async function createSVSRealWorldTerrain(map,world,token){
       depthWrite:false,toneMapped:false
     })
   };
-  // Build each VPN tunnel as one true straight segment between the exact
-  // branch pin anchors. Sampling terrain elevations and fitting a spline here
-  // makes the line bend with hills; the tunnel overlay must remain direct.
-  [['kokopo','lae'],['hagen','lae']].forEach(([from,to])=>{
+  // Three elevated, smoothly arcing links form the branch VPN triangle:
+  // Lae ↔ Kokopo, Lae ↔ Hagen and Hagen ↔ Kokopo. Each quadratic arc rises
+  // above the terrain so the red route reads clearly over ridges and valleys.
+  [['lae','kokopo'],['lae','hagen'],['hagen','kokopo']].forEach(([from,to],index)=>{
+    const fromSite=sites[from],toSite=sites[to];
     const fromMarker=world.sitePositions?.[from];
     const toMarker=world.sitePositions?.[to];
-    if(!fromMarker||!toMarker)return;
+    if(!fromSite||!toSite||!fromMarker||!toMarker)return;
     const start=new THREE.Vector3(
       fromMarker.point.x,fromMarker.point.y,fromMarker.point.z
     );
     const end=new THREE.Vector3(
       toMarker.point.x,toMarker.point.y,toMarker.point.z
     );
-    const curve=new THREE.LineCurve3(start,end);
-    world.vpnRouteSpecs.push({from,to,curve});
+    const midpoint=start.clone().lerp(end,.5);
+    const midpointLng=(fromSite.lng+toSite.lng)*.5;
+    const midpointLat=(fromSite.lat+toSite.lat)*.5;
+    const terrainY=sampleSVSElevation(
+      map,midpointLng,midpointLat,baseDem.zoom
+    )*provinceBounds.verticalScale;
+    const horizontalDistance=Math.hypot(end.x-start.x,end.z-start.z);
+    const arcHeight=THREE.MathUtils.clamp(horizontalDistance*.085,4.5,15);
+    const control=new THREE.Vector3(
+      midpoint.x,
+      Math.max(terrainY,(start.y+end.y)*.5)+arcHeight*2,
+      midpoint.z
+    );
+    const curve=new THREE.QuadraticBezierCurve3(start,control,end);
+    world.vpnRouteSpecs.push({from,to,curve,index});
   });
   updateSVSVPNRouteQuality(world,world.camera.position.distanceTo(world.controls.target));
 
@@ -3316,11 +3330,18 @@ function focusSVSWorldSite(id='all',animate=true){
     const marker=world.sitePositions[svsWorldActiveSite];
     if(!marker){console.warn('SVS site marker unavailable:',svsWorldActiveSite);return;}
     target=new THREE.Vector3(marker.point.x,marker.point.y,marker.point.z);
-    // Approximate 300 metres above local terrain. This is AGL rather than
-    // absolute sea-level altitude, so the Hagen camera never starts underground.
-    const altitude=300*world.bounds.horizontalScale;
+    // Frame the whole city and the surrounding mountain/coastal landscape,
+    // rather than dropping the camera onto the branch building. This is
+    // expressed as visible ground coverage, so it stays consistent on mobile
+    // portrait and desktop landscape viewports.
+    const site=sites[svsWorldActiveSite];
+    const latitudeScale=Math.max(.2,Math.cos((site?.lat||0)*Math.PI/180));
+    const visibleGroundHeight=18000;
+    const halfFov=THREE.MathUtils.degToRad(world.camera.fov*.5);
+    const focusDistance=(visibleGroundHeight*world.bounds.horizontalScale/latitudeScale)/
+      (2*Math.tan(halfFov));
     const direction=new THREE.Vector3(.58,.76,.52).normalize();
-    position=target.clone().add(direction.multiplyScalar(altitude/direction.y));
+    position=target.clone().add(direction.multiplyScalar(focusDistance));
     world.controls.minDistance=Math.max(.0004,world.bounds.horizontalScale*80);
     world.controls.maxDistance=world.cameraDistance*2.4;
     world.controls.maxPolarAngle=Math.PI*.49;
