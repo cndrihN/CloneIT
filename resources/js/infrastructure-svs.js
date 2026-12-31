@@ -1993,12 +1993,12 @@ function addSVSWorldBuildings(map,parent,bounds,osmBuildings,demZoom){
     const cx=projected.reduce((sum,p)=>sum+p.x,0)/projected.length;
     const cz=projected.reduce((sum,p)=>sum+p.z,0)/projected.length;
     if(Math.abs(cx)>bounds.width*.52||Math.abs(cz)>bounds.depth*.52)continue;
-    const dedupe=Math.round(cx*5)+':'+Math.round(cz*5);
+    const dedupe=Math.round(cx*100)+':'+Math.round(cz*100);
     if(seen.has(dedupe))continue;seen.add(dedupe);
     const minX=Math.min(...projected.map(p=>p.x)),maxX=Math.max(...projected.map(p=>p.x));
     const minZ=Math.min(...projected.map(p=>p.z)),maxZ=Math.max(...projected.map(p=>p.z));
     const width=maxX-minX,depth=maxZ-minZ,area=width*depth;
-    if(area<.012||area>180)continue;
+    if(area<.000025||area>180)continue;
 
     const kind=String(tags.building||'yes').toLowerCase();
     const rawHeight=parseFloat(String(tags.height||tags['building:height']||''));
@@ -2010,7 +2010,7 @@ function addSVSWorldBuildings(map,parent,bounds,osmBuildings,demZoom){
        kind==='apartments'||kind==='office'?12:
        kind==='school'||kind==='hospital'?8:4.8);
     height=Math.max(3.2,Math.min(68,height));
-    const heightWorld=Math.max(.22,height*bounds.verticalScale*5.2);
+    const heightWorld=Math.max(.025,height*bounds.horizontalScale*1.35);
     const shape=new THREE.Shape();
     projected.forEach((point,index)=>index===0?shape.moveTo(point.x,-point.z):shape.lineTo(point.x,-point.z));
     shape.closePath();
