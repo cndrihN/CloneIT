@@ -610,6 +610,144 @@ function buildKokopoCompound() {
   sign.scale.set(3.1,.66,1);sign.position.set(-2.2,1.05,4.18);modelRoot.add(sign);
 }
 
+function addHighlandsPine(parent,x,z,scale=1) {
+  const tree=new THREE.Group();tree.position.set(x,0,z);tree.scale.setScalar(scale);
+  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.2,2.65,9),ownedMat('#654b36',.96));
+  trunk.position.y=1.32;trunk.castShadow=true;tree.add(trunk);
+  const needles=ownedMat('#355b49',.94);
+  for(let tier=0;tier<4;tier++){
+    const crown=new THREE.Mesh(new THREE.ConeGeometry(1.0-tier*.16,1.55-tier*.1,10,2),needles);
+    crown.position.y=1.5+tier*.62;crown.castShadow=true;crown.receiveShadow=true;tree.add(crown);
+  }
+  parent.add(tree);siteTrees.push(tree);return tree;
+}
+
+function buildHighlandsCompound() {
+  addTerrainBackdrop(modelRoot);
+  const concrete=ownedMat('#aab4aa',.96);
+  const retaining=ownedMat('#777f78',.98);
+  const wall=ownedMat('#a9b5a8',.9);
+  const roof=ownedMat('#303d3b',.58,.16);
+  const trim=ownedMat('#d0d7cb',.7);
+  const glass=ownedMat('#527c7b',.22,.32);
+  const dark=ownedMat('#263b35',.55,.12);
+
+  // Raised terrace and stepped retaining edges, distinct from the Kokopo site.
+  addBox(modelRoot,12.3,.28,9.7,0,-.2,0,concrete);
+  addBox(modelRoot,12.55,.34,.26,0,-.05,4.84,retaining);
+  addBox(modelRoot,12.55,.34,.26,0,-.05,-4.84,retaining);
+  addBox(modelRoot,.26,.34,9.6,-6.15,-.05,0,retaining);
+  addBox(modelRoot,.26,.34,9.6,6.15,-.05,0,retaining);
+
+  buildingRoot=new THREE.Group();
+  buildingRoot.name='SVS Hagen highlands branch shell';
+  modelRoot.add(buildingRoot);
+  // Broad, raised highlands branch block with a steep metal roof and sheltered porch.
+  addBox(buildingRoot,5.7,2.72,4.7,0,1.46,0,wall);
+  addBox(buildingRoot,5.86,.24,4.86,0,.12,0,retaining);
+  addBox(buildingRoot,5.95,.12,4.94,0,2.85,0,trim);
+  const roofA=new THREE.Mesh(new THREE.BoxGeometry(3.45,.2,5.25),roof);
+  roofA.position.set(-1.45,3.58,0);roofA.rotation.z=.55;roofA.castShadow=true;buildingRoot.add(roofA);
+  const roofB=new THREE.Mesh(new THREE.BoxGeometry(3.45,.2,5.25),roof);
+  roofB.position.set(1.45,3.58,0);roofB.rotation.z=-.55;roofB.castShadow=true;buildingRoot.add(roofB);
+  const ridge=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,5.35,10),dark);
+  ridge.rotation.x=Math.PI/2;ridge.position.set(0,4.43,0);buildingRoot.add(ridge);
+  for(const side of [-1,1]){
+    const fascia=new THREE.Mesh(new THREE.BoxGeometry(3.65,.12,.13),dark);
+    fascia.position.set(side*1.5,3.54,2.62);fascia.rotation.z=-side*.55;buildingRoot.add(fascia);
+    for(let seam=0;seam<5;seam++){
+      const x=side*(.38+seam*.43);
+      const rib=new THREE.Mesh(new THREE.BoxGeometry(.035,.035,5.12),trim);
+      rib.position.set(x,4.28-Math.abs(x)*.55,0);rib.rotation.z=-side*.55;buildingRoot.add(rib);
+    }
+  }
+  // Recessed double windows, front door and canopy.
+  addBox(buildingRoot,2.5,.16,1.42,0,2.72,2.92,roof);
+  for(const x of [-1.08,1.08]){
+    addBox(buildingRoot,.16,2.55,.18,x,1.3,3.42,trim);
+    addBox(buildingRoot,1.0,.92,.07,x,1.82,2.39,glass);
+    addBox(buildingRoot,1.08,.08,.1,x,2.33,2.39,trim);
+    addBox(buildingRoot,1.08,.08,.1,x,1.31,2.39,trim);
+    addBox(buildingRoot,.075,1.1,.1,x-.55,1.82,2.39,trim);
+    addBox(buildingRoot,.075,1.1,.1,x+.55,1.82,2.39,trim);
+  }
+  addBox(buildingRoot,1.0,2.0,.12,0,1.08,2.42,dark);
+  addBox(buildingRoot,.15,.36,.04,.31,1.1,2.5,trim);
+  for(const z of [-1.25,.45]){
+    addBox(buildingRoot,.08,.85,1.0,2.88,1.74,z,glass);
+    for(let slat=0;slat<4;slat++)addBox(buildingRoot,.1,.045,.94,2.94,1.42+slat*.2,z,dark,false);
+  }
+  addDish(buildingRoot,3.65);
+
+  // PNG highlands-style conifers, shrubs, concrete steps and perimeter fencing.
+  for(const [x,z,scale] of [[-5.1,-3.7,.88],[-5.2,3.6,.82],[5.05,-3.65,.94],[5.1,3.65,.84],[0,-5.7,.78]])addHighlandsPine(modelRoot,x,z,scale);
+  for(const [x,z] of [[-3.6,-3.7],[3.65,-3.7],[-3.6,3.65],[3.65,3.65]]){
+    const shrub=new THREE.Mesh(new THREE.IcosahedronGeometry(.34,1),ownedMat('#52775c',.98));
+    shrub.position.set(x,.2,z);shrub.scale.set(1,.58,.9);modelRoot.add(shrub);
+  }
+  addBox(modelRoot,2.1,.12,2.0,0,-.02,3.85,concrete,false);
+  for(let step=0;step<4;step++)addBox(modelRoot,1.9,.12,.36,0,-.02+step*.13,4.35+step*.39,retaining,false);
+  addCompoundFence(modelRoot);
+  const siteLabel=makeLabel('SVS HAGEN · HIGHLANDS BRANCH','#eff6ee','#263a2e');
+  siteLabel.scale.set(3.4,.7,1);siteLabel.position.set(-2.25,1.15,4.75);modelRoot.add(siteLabel);
+}
+
+function buildLaeOfficeCompound() {
+  addTerrainBackdrop(modelRoot);
+  const concrete=ownedMat('#aeb8b0',.94);
+  const paving=ownedMat('#707b77',.97);
+  const trim=ownedMat('#d1d9d2',.58,.2);
+  addBox(modelRoot,13.4,.28,10.8,0,-.2,0,concrete);
+  addBox(modelRoot,13.55,.12,10.95,0,-.06,0,ownedMat('#d0d3c7',.96),false);
+
+  buildingRoot=new THREE.Group();
+  buildingRoot.name='SVS Lae Head Office tower shell';
+  modelRoot.add(buildingRoot);
+  addOffice(buildingRoot);
+  // Add continuous vertical sun-breakers and facade bands to the existing tower.
+  for(let side of [-1,1]){
+    for(let fin=0;fin<4;fin++){
+      const x=side*(2.05+fin*.22);
+      addBox(buildingRoot,.08,7.55,.14,x,4.05,2.42,trim,false);
+    }
+    addBox(buildingRoot,.14,7.8,.14,side*2.8,4.05,2.33,ownedMat('#263b3b',.58,.18),false);
+  }
+  for(let floor=0;floor<6;floor++){
+    const y=1.1+floor*1.05;
+    addBox(buildingRoot,5.5,.045,.12,0,y+.49,2.4,trim,false);
+  }
+  // Roof plant screen and compact ventilation units near the Starlink terminal.
+  const plant=ownedMat('#7d8c87',.82);
+  addBox(buildingRoot,2.05,.55,1.45,-1.45,8.75,-1.05,plant);
+  addBox(buildingRoot,2.14,.1,1.54,-1.45,9.08,-1.05,roofMat);
+  for(let unit=0;unit<3;unit++){
+    addBox(buildingRoot,.42,.28,.38,-2.05+unit*.6,9.24,-1.05,trim);
+    addBox(buildingRoot,.28,.035,.24,-2.05+unit*.6,9.4,-1.05,roofMat,false);
+  }
+
+  // Head office forecourt, reception stairs, access ramp and illuminated columns.
+  addBox(modelRoot,2.8,.12,2.3,0,-.005,3.7,paving,false);
+  for(let tier=0;tier<4;tier++)addBox(modelRoot,2.7,.13,.42,0,.02+tier*.13,4.65+tier*.42,concrete,false);
+  addBox(modelRoot,.12,.13,3.2,-2.8,.02,1.4,concrete,false);
+  addBox(modelRoot,.12,.13,3.2,2.8,.02,1.4,concrete,false);
+  for(const x of [-3.35,3.35]){
+    addBox(modelRoot,.28,3.2,.28,x,1.4,2.6,trim);
+    addBox(modelRoot,.42,.14,.42,x,3.06,2.6,ownedMat('#293b39',.42,.28));
+    const light=new THREE.Mesh(new THREE.BoxGeometry(.2,.12,.2),new THREE.MeshBasicMaterial({color:'#f2dfa9'}));
+    light.position.set(x,3.14,2.6);modelRoot.add(light);
+  }
+  addBox(modelRoot,13.5,.38,.18,0,.12,-5.35,concrete);
+  addBox(modelRoot,.18,.38,10.7,-6.65,.12,0,concrete);
+  addBox(modelRoot,.18,.38,10.7,6.65,.12,0,concrete);
+  for(const x of [-4.9,4.9]){
+    addBox(modelRoot,1.2,.12,1.2,x,.02,3.25,ownedMat('#5e7a61',.96),false);
+    addTree(modelRoot,x,3.15,.62);
+  }
+  addBox(modelRoot,1.8,.12,1.5,-4.6,.02,-3.5,paving,false);
+  const siteLabel=makeLabel('SVS LAE · HEAD OFFICE / VPN HUB','#f1f7f1','#233630');
+  siteLabel.scale.set(3.8,.72,1);siteLabel.position.set(-3.2,1.05,5.25);modelRoot.add(siteLabel);
+}
+
 function clearModel() {
   if(modelRoot) {
     scene.remove(modelRoot);
@@ -644,18 +782,10 @@ function buildModel(site) {
   clearModel();
   if(site.id==='kokopo') {
     buildKokopoCompound();
+  } else if(site.id==='hagen') {
+    buildHighlandsCompound();
   } else {
-    addBox(modelRoot,11.2,.22,8.7,0,-.17,0,groundMat);
-    buildingRoot=new THREE.Group();
-    buildingRoot.name=site.building==='office'?'SVS Head Office building shell':'SVS branch building shell';
-    modelRoot.add(buildingRoot);
-    if(site.building==='office') addOffice(buildingRoot); else addHouse(buildingRoot);
-    addBox(modelRoot,1.5,.09,.9,-3.8,-.035,2.4,trimMat,false);
-    addTree(modelRoot,-4.5,-2.8,.82);
-    addTree(modelRoot,4.5,-2.7,.9);
-    addTree(modelRoot,-4.6,2.8,.78);
-    addTree(modelRoot,4.4,2.7,.82);
-    addTree(modelRoot,-3.4,0,.55);
+    buildLaeOfficeCompound();
   }
   const dishY=site.building==='office'?8.66:4.28;
   const dishPoint=new THREE.Vector3(.55,dishY,.1);
@@ -718,7 +848,8 @@ function setInteriorMode(open,animate=true) {
     controls.autoRotate=autoRotate;
     byId('infra-rotate-toggle').classList.toggle('active',autoRotate);
     byId('infra-rotate-toggle').textContent='Auto rotation: '+(autoRotate?'on':'off');
-    animateCameraTo([10.8,8.2,12.8],[0,1.9,0],animate?1200:0);
+    if(activeSite.building==='office')animateCameraTo([13.2,10.8,15.8],[0,4.0,0],animate?1300:0);
+    else animateCameraTo([10.8,8.2,12.8],[0,1.9,0],animate?1200:0);
   }
   byId('infra-explore-interior').textContent=interiorMode?'Exterior view':'Explore interior';
   byId('infra-explore-interior').classList.toggle('active',interiorMode);
@@ -823,7 +954,8 @@ try {
 function resetModel() {
   if (!camera || !controls) return;
   if(interiorMode)setInteriorMode(false,true);
-  else animateCameraTo([10,8,12],[0,2.2,0],900);
+  else if(activeSite.building==='office')animateCameraTo([13.2,10.8,15.8],[0,4.0,0],1050);
+  else animateCameraTo([10.8,8.2,12.8],[0,1.9,0],900);
 }
 function selectSite(id, moveMap = true) {
   const site = sites[id] || sites.kokopo;
