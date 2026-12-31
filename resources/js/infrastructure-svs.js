@@ -1212,6 +1212,8 @@ async function initializeSatelliteMap() {
       pitch:54,
       bearing:-17,
       antialias:true,
+      // The Three.js terrain renderer samples this live satellite canvas as its ground texture.
+      canvasContextAttributes:{antialias:true,preserveDrawingBuffer:true},
       attributionControl:{compact:true},
       style:{
         version:8,
@@ -1605,29 +1607,38 @@ async function initializeSatelliteMap() {
     document.querySelectorAll('[data-map-site]').forEach(button=>button.addEventListener('click',()=>{
       const id=button.dataset.mapSite;
       document.querySelectorAll('[data-map-site]').forEach(item=>item.classList.toggle('active',item===button));
+      if(svsGameWorldActive){
+        if(id!=='all')selectSite(id,false);
+        focusSVSWorldSite(id);
+        return;
+      }
       if(id==='all') {
         map.fitBounds([[sites.hagen.lng,sites.hagen.lat],[sites.kokopo.lng,sites.kokopo.lat]],{
           padding:{top:52,bottom:52,left:48,right:48},
-          duration:950,
-          maxZoom:5.25,
-          pitch:svsGameWorldActive?68:52,
-          bearing:svsGameWorldActive?-17:-17
+          duration:950,maxZoom:5.25,pitch:52,bearing:-17
         });
-        if(svsGameWorldActive) updateSVSWorldFocusLabel('all');
       } else {
         const site=sites[id];
         selectSite(id,false);
-        map.flyTo({
-          center:[site.lng,site.lat],
-          zoom:16.4,
-          pitch:svsGameWorldActive?72:68,
-          bearing:-18,
-          duration:1600
-        });
-        if(svsGameWorldActive) updateSVSWorldFocusLabel(id);
+        map.flyTo({center:[site.lng,site.lat],zoom:16.4,pitch:68,bearing:-18,duration:1600});
       }
     }));
     byId('infra-map-tilt').addEventListener('click',()=>{
+      if(svsGameWorldActive&&svsGameWorld){
+        const tilted=byId('infra-map-tilt').classList.contains('active');
+        const world=svsGameWorld;
+        if(tilted){
+          world.controls.maxPolarAngle=.12;
+          world.camera.position.set(world.controls.target.x,world.controls.target.y+world.cameraDistance,world.controls.target.z+.01);
+        }else{
+          world.controls.maxPolarAngle=Math.PI*.485;
+          world.camera.position.set(world.controls.target.x+world.cameraDistance*.46,world.controls.target.y+world.cameraDistance*.72,world.controls.target.z+world.cameraDistance*.72);
+        }
+        world.controls.update();
+        byId('infra-map-tilt').textContent='3D tilt: '+(tilted?'off':'on');
+        byId('infra-map-tilt').classList.toggle('active',!tilted);
+        return;
+      }
       const tilted=map.getPitch()<20;
       map.easeTo({pitch:tilted?62:0,bearing:tilted?-18:0,duration:850});
       byId('infra-map-tilt').textContent='3D tilt: '+(tilted?'on':'off');
@@ -1636,10 +1647,12 @@ async function initializeSatelliteMap() {
     byId('infra-map-buildings').addEventListener('click',()=>{
       const visible=map.getLayoutProperty('svs-3d-buildings','visibility')!=='none';
       map.setLayoutProperty('svs-3d-buildings','visibility',visible?'none':'visible');
+      if(svsGameWorldActive&&svsGameWorld)svsGameWorld.buildings.visible=!visible;
       byId('infra-map-buildings').textContent='3D buildings: '+(visible?'off':'on');
       byId('infra-map-buildings').classList.toggle('active',!visible);
     });
     byId('infra-map-globe').addEventListener('click',()=>{
+      if(svsGameWorldActive)return;
       const current=map.getProjection()?.type||'mercator';
       const globe=current!=='globe';
       map.setProjection({type:globe?'globe':'mercator'});
@@ -1661,49 +1674,499 @@ refreshSitePanel(activeSite);
 
 
 /* -------------------------------------------------------------------------
- * SVS REAL 3D SATELLITE WORLD
+ * SVS REALISTIC 3D SATELLITE WORLD
  *
- * The 3D world uses the same real MapLibre scene as the satellite map:
- * Esri World Imagery draped over AWS Terrarium elevation, with OpenFreeMap
- * roads, waterways, place labels and mapped 3D building footprints.
- * Nothing in the regional landscape is procedurally invented.
+ * Three.js renders a true orbitable terrain mesh. The mesh uses the live
+ * Esri satellite map canvas as its texture and samples AWS Terrarium elevation
+ * through MapLibre. Real OpenFreeMap building footprints are extruded into
+ * 3D meshes at site zoom levels; roads, rivers, coastlines and vegetation
+ * remain aligned to the satellite texture.
  * ---------------------------------------------------------------------- */
+let svsGameWorld=null;
 let svsGameWorldActive=false;
+let svsWorldBuildToken=0;
+let svsWorldActiveSite='all';
 
-function updateSVSWorldFocusLabel(id='all'){
-  const label=byId('infra-world-focus-label');
-  if(!label)return;
-  if(id==='all'){
-    label.textContent='PAPUA NEW GUINEA · REGIONAL OVERVIEW';
-    return;
-  }
-  const site=sites[id];
-  label.textContent=site?site.title.toUpperCase()+' · REAL SATELLITE TERRAIN':'PAPUA NEW GUINEA · REGIONAL OVERVIEW';
+const SVS_WORLD_SIZE=640;
+const SVS_MERCATOR_RADIUS=6378137;
+const svsMercatorX=lng=>SVS_MERCATOR_RADIUS*lng*Math.PI/180;
+const svsMercatorY=lat=>SVS_MERCATOR_RADIUS*Math.log(Math.tan(Math.PI/4+lat*Math.PI/360));
+const svsLatitudeFromMercator=y=>(2*Math.atan(Math.exp(y/SVS_MERCATOR_RADIUS))-Math.PI/2)*180/Math.PI;
+
+function makeSVSWorldLabel(textValue){
+  const canvas=document.createElement('canvas');
+  canvas.width=640;canvas.height=144;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='rgba(9,22,29,.86)';
+  ctx.beginPath();ctx.roundRect(7,7,626,130,22);ctx.fill();
+  ctx.strokeStyle='rgba(232,245,236,.26)';ctx.lineWidth=3;ctx.stroke();
+  ctx.fillStyle='#f7fbf6';ctx.font='700 42px Arial,sans-serif';
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(textValue,320,73,580);
+  const texture=new THREE.CanvasTexture(canvas);
+  texture.colorSpace=THREE.SRGBColorSpace;
+  const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthWrite:false}));
+  sprite.scale.set(22,5,1);
+  sprite.userData.disposeTexture=texture;
+  return sprite;
 }
 
-function focusSVSGameWorld(id='all',animate=true){
-  const map=satelliteMapInstance;
-  if(!map||!map.loaded())return;
-  if(id==='all'||!sites[id]){
-    updateSVSWorldFocusLabel('all');
-    map.fitBounds([[sites.hagen.lng,sites.hagen.lat],[sites.kokopo.lng,sites.kokopo.lat]],{
-      padding:{top:52,bottom:52,left:48,right:48},
-      duration:animate?950:0,
-      maxZoom:5.25,
-      pitch:68,
-      bearing:-17
-    });
-    return;
-  }
-  const site=sites[id];
-  updateSVSWorldFocusLabel(id);
-  map.flyTo({
-    center:[site.lng,site.lat],
-    zoom:16.4,
-    pitch:72,
-    bearing:-18,
-    duration:animate?1500:0
+function disposeSVSWorldGroup(group){
+  if(!group)return;
+  group.traverse(object=>{
+    if(object.geometry)object.geometry.dispose();
+    if(object.material){
+      const materials=Array.isArray(object.material)?object.material:[object.material];
+      materials.forEach(material=>{
+        if(material.map)material.map.dispose();
+        material.dispose();
+      });
+    }
   });
+  group.clear();
+}
+
+function worldMercatorBounds(map){
+  const bounds=map.getBounds();
+  const westX=svsMercatorX(bounds.getWest());
+  const eastX=svsMercatorX(bounds.getEast());
+  const southY=svsMercatorY(bounds.getSouth());
+  const northY=svsMercatorY(bounds.getNorth());
+  const spanX=eastX-westX,spanY=northY-southY;
+  const horizontalScale=SVS_WORLD_SIZE/Math.max(spanX,spanY);
+  const verticalMultiplier=Math.max(spanX,spanY)>150000?18:1.35;
+  return {
+    westX,eastX,southY,northY,spanX,spanY,
+    centerX:(westX+eastX)/2,
+    centerY:(southY+northY)/2,
+    width:spanX*horizontalScale,
+    depth:spanY*horizontalScale,
+    horizontalScale,
+    verticalScale:horizontalScale*verticalMultiplier
+  };
+}
+
+function worldProject(bounds,lng,lat){
+  const mx=svsMercatorX(lng),my=svsMercatorY(lat);
+  return {
+    x:(mx-bounds.centerX)*bounds.horizontalScale,
+    z:-(my-bounds.centerY)*bounds.horizontalScale,
+    u:(mx-bounds.westX)/bounds.spanX,
+    v:(my-bounds.southY)/bounds.spanY
+  };
+}
+
+function sampleSVSElevation(map,lng,lat){
+  const value=map.queryTerrainElevation([lng,lat]);
+  // MapLibre returns the configured terrain exaggeration. Remove the map's
+  // 1.65 display multiplier before applying the Three.js terrain scale.
+  return Number.isFinite(value)?Math.max(0,value/1.65):0;
+}
+
+function addSVSWorldSiteMarker(parent,site,bounds,map){
+  const point=worldProject(bounds,site.lng,site.lat);
+  if(Math.abs(point.x)>bounds.width*.55||Math.abs(point.z)>bounds.depth*.55)return null;
+  const ground=sampleSVSElevation(map,site.lng,site.lat)*bounds.verticalScale;
+  const group=new THREE.Group();
+  group.position.set(point.x,ground,point.z);
+  group.userData.worldSiteId=site.id;
+
+  const pole=new THREE.Mesh(
+    new THREE.CylinderGeometry(.65,.9,8,10),
+    new THREE.MeshStandardMaterial({color:'#e7efed',metalness:.25,roughness:.44})
+  );
+  pole.position.y=5;pole.castShadow=true;group.add(pole);
+
+  const pin=new THREE.Mesh(
+    new THREE.SphereGeometry(2.6,18,14),
+    new THREE.MeshStandardMaterial({color:'#ef4444',emissive:'#5c0909',emissiveIntensity:.18,roughness:.32})
+  );
+  pin.position.y=10;pin.castShadow=true;group.add(pin);
+
+  const label=makeSVSWorldLabel(site.title.toUpperCase());
+  label.position.set(0,18,0);
+  group.add(label);
+  parent.add(group);
+  return {group,point:{x:point.x,y:ground,z:point.z}};
+}
+
+function addSVSWorldBuildings(map,parent,bounds){
+  const buildingGroup=new THREE.Group();
+  buildingGroup.name='Mapped OpenStreetMap buildings';
+  const features=map.queryRenderedFeatures({layers:['svs-3d-buildings']});
+  const seen=new Set();
+  const roofMaterials=[
+    new THREE.MeshStandardMaterial({color:'#a8b0aa',roughness:.86}),
+    new THREE.MeshStandardMaterial({color:'#8c9993',roughness:.84}),
+    new THREE.MeshStandardMaterial({color:'#b9b7a8',roughness:.9}),
+    new THREE.MeshStandardMaterial({color:'#777f7b',roughness:.84})
+  ];
+  const wallMaterials=[
+    new THREE.MeshStandardMaterial({color:'#9ca9a1',roughness:.93}),
+    new THREE.MeshStandardMaterial({color:'#bac1b8',roughness:.93}),
+    new THREE.MeshStandardMaterial({color:'#8e9b94',roughness:.94})
+  ];
+
+  const heightFor=properties=>{
+    const raw=Number(properties.render_height??properties.height);
+    if(Number.isFinite(raw)&&raw>0)return Math.min(90,Math.max(3,raw));
+    const levels=Number(properties['building:levels']??properties.levels);
+    return Number.isFinite(levels)&&levels>0?Math.min(75,Math.max(3,levels*3)):3.5;
+  };
+
+  let added=0;
+  for(const feature of features){
+    if(added>=1200)break;
+    const geometry=feature.geometry;
+    if(!geometry||!['Polygon','MultiPolygon'].includes(geometry.type))continue;
+    const polygons=geometry.type==='Polygon'?[geometry.coordinates]:geometry.coordinates;
+    const properties=feature.properties||{};
+    const heightWorld=heightFor(properties)*bounds.verticalScale;
+    if(heightWorld<.08)continue;
+
+    for(const polygon of polygons){
+      if(added>=1200)break;
+      const outer=polygon?.[0];
+      if(!outer||outer.length<4)continue;
+      const projected=outer.map(pair=>worldProject(bounds,pair[0],pair[1]));
+      const centerX=projected.reduce((sum,p)=>sum+p.x,0)/projected.length;
+      const centerZ=projected.reduce((sum,p)=>sum+p.z,0)/projected.length;
+      if(Math.abs(centerX)>bounds.width*.51||Math.abs(centerZ)>bounds.depth*.51)continue;
+
+      const key=Math.round(centerX*2)+':'+Math.round(centerZ*2)+':'+Math.round(heightWorld*2);
+      if(seen.has(key))continue;
+      seen.add(key);
+
+      const shape=new THREE.Shape();
+      projected.forEach((point,index)=>{
+        if(index===0)shape.moveTo(point.x,-point.z);
+        else shape.lineTo(point.x,-point.z);
+      });
+      shape.closePath();
+
+      for(let ringIndex=1;ringIndex<polygon.length;ringIndex++){
+        const ring=polygon[ringIndex];
+        if(!ring||ring.length<4)continue;
+        const hole=new THREE.Path();
+        ring.forEach((pair,index)=>{
+          const point=worldProject(bounds,pair[0],pair[1]);
+          if(index===0)hole.moveTo(point.x,-point.z);
+          else hole.lineTo(point.x,-point.z);
+        });
+        hole.closePath();shape.holes.push(hole);
+      }
+
+      const buildingGeometry=new THREE.ExtrudeGeometry(shape,{
+        depth:heightWorld,bevelEnabled:false,curveSegments:1,steps:1
+      });
+      buildingGeometry.rotateX(-Math.PI/2);
+      const centerLng=outer.reduce((sum,p)=>sum+p[0],0)/outer.length;
+      const centerLat=outer.reduce((sum,p)=>sum+p[1],0)/outer.length;
+      const baseHeight=sampleSVSElevation(map,centerLng,centerLat)*bounds.verticalScale;
+      const kind=String(properties.building||'');
+      const roof=kind==='industrial'||kind==='warehouse'?roofMaterials[1]:roofMaterials[(added*7)%roofMaterials.length];
+      const wall=wallMaterials[added%wallMaterials.length];
+      const mesh=new THREE.Mesh(buildingGeometry,[wall,roof]);
+      mesh.position.y=baseHeight;
+      mesh.castShadow=true;mesh.receiveShadow=true;
+      mesh.userData.osmBuilding=true;
+      buildingGroup.add(mesh);
+      added++;
+    }
+  }
+
+  parent.add(buildingGroup);
+  return {group:buildingGroup,count:added};
+}
+
+function createSVSRealWorldTerrain(map,world,token){
+  const bounds=worldMercatorBounds(map);
+  const canvas=map.getCanvas();
+  map.redraw();
+
+  const texture=new THREE.CanvasTexture(canvas);
+  texture.colorSpace=THREE.SRGBColorSpace;
+  texture.anisotropy=world.renderer.capabilities.getMaxAnisotropy();
+  texture.minFilter=THREE.LinearMipmapLinearFilter;
+  texture.magFilter=THREE.LinearFilter;
+  texture.generateMipmaps=true;
+  texture.needsUpdate=true;
+
+  const cols=window.matchMedia('(max-width:760px)').matches?76:112;
+  const rows=Math.max(52,Math.round(cols*bounds.spanY/bounds.spanX));
+  const positions=new Float32Array((cols+1)*(rows+1)*3);
+  const uvs=new Float32Array((cols+1)*(rows+1)*2);
+  const indices=[];
+  let vertex=0,minElevation=Infinity,maxElevation=-Infinity;
+
+  for(let row=0;row<=rows;row++){
+    const fractionY=row/rows;
+    const mercY=bounds.northY-fractionY*bounds.spanY;
+    const lat=svsLatitudeFromMercator(mercY);
+    for(let col=0;col<=cols;col++){
+      const fractionX=col/cols;
+      const mercX=bounds.westX+fractionX*bounds.spanX;
+      const lng=mercX/SVS_MERCATOR_RADIUS*180/Math.PI;
+      const elevation=sampleSVSElevation(map,lng,lat);
+      minElevation=Math.min(minElevation,elevation);
+      maxElevation=Math.max(maxElevation,elevation);
+
+      positions[vertex*3]=(mercX-bounds.centerX)*bounds.horizontalScale;
+      positions[vertex*3+1]=elevation*bounds.verticalScale;
+      positions[vertex*3+2]=-(mercY-bounds.centerY)*bounds.horizontalScale;
+
+      uvs[vertex*2]=fractionX;
+      uvs[vertex*2+1]=1-fractionY;
+      vertex++;
+    }
+  }
+
+  for(let row=0;row<rows;row++){
+    for(let col=0;col<cols;col++){
+      const a=row*(cols+1)+col,b=a+1,c=a+(cols+1),d=c+1;
+      indices.push(a,c,b,b,c,d);
+    }
+  }
+
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.BufferAttribute(positions,3));
+  geometry.setAttribute('uv',new THREE.BufferAttribute(uvs,2));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+
+  const material=new THREE.MeshStandardMaterial({
+    map:texture,roughness:.98,metalness:0,side:THREE.DoubleSide
+  });
+  const terrain=new THREE.Mesh(geometry,material);
+  terrain.name='Esri satellite imagery over sampled AWS elevation terrain';
+  terrain.receiveShadow=true;
+  terrain.castShadow=false;
+
+  disposeSVSWorldGroup(world.contentGroup);
+  world.contentGroup=new THREE.Group();
+  world.contentGroup.add(terrain);
+  world.scene.add(world.contentGroup);
+  world.bounds=bounds;
+  world.cameraDistance=Math.max(bounds.width,bounds.depth)*1.13;
+  world.terrainTexture=texture;
+  world.terrainStats={minElevation,maxElevation};
+  world.buildings=addSVSWorldBuildings(map,world.contentGroup,bounds).group;
+
+  world.sitePositions={};
+  Object.values(sites).forEach(site=>{
+    const marker=addSVSWorldSiteMarker(world.contentGroup,site,bounds,map);
+    if(marker)world.sitePositions[site.id]=marker;
+  });
+
+  // Draw the real site-to-site VPN relationships above the terrain. These are
+  // illustrative network overlays; the land underneath remains surveyed data.
+  const visibleSites=Object.keys(world.sitePositions);
+  const vpnMaterial=new THREE.MeshBasicMaterial({color:'#ee3038'});
+  const casingMaterial=new THREE.MeshBasicMaterial({color:'#fff8f7',transparent:true,opacity:.92});
+  const paths=[];
+  [['kokopo','lae'],['hagen','lae']].forEach(([from,to])=>{
+    const start=world.sitePositions[from],end=world.sitePositions[to];
+    if(!start||!end)return;
+    const a=new THREE.Vector3(start.point.x,start.point.y+5,start.point.z);
+    const b=new THREE.Vector3(end.point.x,end.point.y+5,end.point.z);
+    const mid=new THREE.Vector3((a.x+b.x)/2,Math.max(a.y,b.y)+Math.max(22,world.cameraDistance*.08),(a.z+b.z)/2);
+    const curve=new THREE.QuadraticBezierCurve3(a,mid,b);
+    world.contentGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve,100,.9,7,false),casingMaterial));
+    for(let dash=0;dash<40;dash++){
+      const p0=curve.getPoint(dash/40),p1=curve.getPoint(Math.min(1,dash/40+.013));
+      const segment=new THREE.CatmullRomCurve3([p0,curve.getPoint(dash/40+.0065),p1]);
+      world.contentGroup.add(new THREE.Mesh(new THREE.TubeGeometry(segment,4,.62,6,false),vpnMaterial));
+    }
+  });
+
+  // A restrained cloud layer adds depth without hiding the satellite landscape.
+  world.clouds=[];
+  const cloudMaterial=new THREE.MeshStandardMaterial({color:'#f6fbf8',roughness:1,transparent:true,opacity:.4,depthWrite:false});
+  const cloudGeometry=new THREE.SphereGeometry(1,12,8);
+  const cloudCount=bounds.width>200?8:3;
+  for(let n=0;n<cloudCount;n++){
+    const cloud=new THREE.Group();
+    const size=Math.max(3,Math.min(15,world.cameraDistance*.018));
+    for(let puff=0;puff<5;puff++){
+      const mesh=new THREE.Mesh(cloudGeometry,cloudMaterial);
+      mesh.position.set((puff-2)*size*.45,(puff%2)*size*.08,Math.sin(puff*1.6)*size*.18);
+      mesh.scale.set(size*.52,size*.17,size*.34);
+      cloud.add(mesh);
+    }
+    cloud.position.set((n/(cloudCount-1||1)-.5)*bounds.width*.82,
+      Math.max(34,maxElevation*bounds.verticalScale+world.cameraDistance*.11),
+      Math.sin(n*1.7)*bounds.depth*.28);
+    world.contentGroup.add(cloud);
+    world.clouds.push({cloud,speed:.2+n*.012});
+  }
+
+  world.contentGroup.traverse(object=>{
+    if(object.isSprite&&object.userData.disposeTexture)world.ownedTextures.push(object.userData.disposeTexture);
+  });
+  updateSVSWorldFocusLabel(world.activeSite||'all');
+  const centerY=(maxElevation*bounds.verticalScale)*.22;
+  world.controls.target.set(0,centerY,0);
+  world.camera.position.set(world.cameraDistance*.45,world.cameraDistance*.78,world.cameraDistance*.78);
+  world.controls.maxDistance=world.cameraDistance*2.8;
+  world.controls.minDistance=Math.max(4,world.cameraDistance*.025);
+  world.controls.maxPolarAngle=Math.PI*.485;
+  world.controls.update();
+
+  const terrainRange=Math.max(0,maxElevation-minElevation);
+  if(terrainRange<3){
+    byId('infra-map-status').dataset.state='warning';
+    byId('infra-map-status').textContent='Satellite texture loaded, but elevation tiles are still loading. Terrain will refresh when the elevation source is ready.';
+  }else{
+    byId('infra-map-status').dataset.state='ready';
+    byId('infra-map-status').textContent='Real 3D terrain ready · Esri satellite texture draped over AWS elevation data, with '+world.buildings.children.length+' mapped 3D buildings where available.';
+  }
+  world.renderer.render(world.scene,world.camera);
+  return bounds;
+}
+
+function initializeSVSGameWorld(){
+  if(svsGameWorld)return svsGameWorld;
+  const container=byId('infra-game-world');
+  const canvas=byId('infra-game-world-canvas');
+  const compact=window.matchMedia('(max-width:760px)').matches||(navigator.hardwareConcurrency||8)<6;
+  const renderer=new THREE.WebGLRenderer({
+    canvas,antialias:true,alpha:false,powerPreference:'high-performance'
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,compact?1.35:1.75));
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.04;
+
+  const scene=new THREE.Scene();
+  scene.background=new THREE.Color('#8bb5c8');
+  scene.fog=new THREE.FogExp2('#9bb8be',.00042);
+
+  const hemisphere=new THREE.HemisphereLight('#e9f4ff','#405b42',1.55);
+  scene.add(hemisphere);
+  const sun=new THREE.DirectionalLight('#fff2d9',2.65);
+  sun.position.set(-190,280,160);
+  sun.castShadow=true;
+  sun.shadow.mapSize.set(compact?768:1280,compact?768:1280);
+  sun.shadow.camera.left=-360;sun.shadow.camera.right=360;
+  sun.shadow.camera.top=320;sun.shadow.camera.bottom=-320;
+  sun.shadow.normalBias=.04;
+  scene.add(sun);
+  const fill=new THREE.DirectionalLight('#85c6e8',.62);
+  fill.position.set(190,130,-180);scene.add(fill);
+
+  const camera=new THREE.PerspectiveCamera(48,1,.3,10000);
+  const controls=new OrbitControls(camera,canvas);
+  controls.enableDamping=true;
+  controls.dampingFactor=.06;
+  controls.enablePan=true;
+  controls.minPolarAngle=.08;
+  controls.maxPolarAngle=Math.PI*.485;
+  controls.minDistance=18;
+  controls.maxDistance=1400;
+  controls.screenSpacePanning=false;
+
+  const world={
+    renderer,scene,camera,controls,container,canvas,
+    contentGroup:new THREE.Group(),
+    buildings:new THREE.Group(),
+    clouds:[],sitePositions:{},bounds:null,
+    terrainTexture:null,terrainStats:null,ownedTextures:[],
+    cameraDistance:520,activeSite:'all',buildToken:0
+  };
+  scene.add(world.contentGroup);
+  svsGameWorld=world;
+
+  const clock=new THREE.Clock();
+  renderer.setAnimationLoop(()=>{
+    if(!svsGameWorldActive||!svsGameWorld)return;
+    const delta=Math.min(clock.getDelta(),.05);
+    controls.update();
+    world.clouds.forEach(({cloud,speed})=>{
+      cloud.position.x+=speed*delta;
+      if(world.bounds&&cloud.position.x>world.bounds.width*.58)cloud.position.x=-world.bounds.width*.58;
+    });
+    renderer.render(scene,camera);
+  });
+
+  const resize=()=>{
+    const width=container.clientWidth,height=container.clientHeight;
+    if(!width||!height)return;
+    renderer.setSize(width,height,false);
+    camera.aspect=width/height;
+    camera.updateProjectionMatrix();
+    renderer.render(scene,camera);
+  };
+  world.resize=resize;
+  world.resizeObserver=new ResizeObserver(resize);
+  world.resizeObserver.observe(container);
+  requestAnimationFrame(resize);
+  return world;
+}
+
+async function rebuildSVSRealWorld(id='all',animate=true){
+  const map=satelliteMapInstance;
+  if(!map||!map.loaded()||!svsGameWorldActive)return;
+  const world=initializeSVSGameWorld();
+  const token=++svsWorldBuildToken;
+  world.buildToken=token;
+  world.activeSite=id;
+  svsWorldActiveSite=id;
+  byId('infra-map-status').dataset.state='loading';
+  byId('infra-map-status').textContent='Building real 3D satellite landscape and sampling elevation…';
+
+  const finish=async()=>{
+    if(token!==svsWorldBuildToken||!svsGameWorldActive)return;
+    try{
+      map.redraw();
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      if(token!==svsWorldBuildToken||!svsGameWorldActive)return;
+      createSVSRealWorldTerrain(map,world,token);
+      if(id!=='all'&&world.sitePositions[id]){
+        const position=world.sitePositions[id].point;
+        world.controls.target.set(position.x,position.y,position.z);
+        world.camera.position.set(position.x+world.cameraDistance*.36,position.y+world.cameraDistance*.58,position.z+world.cameraDistance*.58);
+        world.controls.maxPolarAngle=Math.PI*.485;
+        world.controls.update();
+      }
+      world.resize();
+    }catch(error){
+      console.error('SVS realistic 3D terrain failed:',error);
+      byId('infra-map-status').dataset.state='error';
+      byId('infra-map-status').textContent='The 3D terrain could not be prepared. The real satellite map remains available.';
+    }
+  };
+
+  if(animate){
+    const handleIdle=()=>finish();
+    map.once('idle',handleIdle);
+  }else{
+    map.once('idle',()=>finish());
+  }
+}
+
+function setSVSWorldMapView(id='all',animate=true){
+  const map=satelliteMapInstance;
+  if(!map)return;
+  map.setProjection({type:'mercator'});
+  if(id==='all'||!sites[id]){
+    map.fitBounds([[sites.hagen.lng,sites.hagen.lat],[sites.kokopo.lng,sites.kokopo.lat]],{
+      padding:{top:36,bottom:36,left:36,right:36},
+      duration:animate?850:0,maxZoom:5.25,pitch:0,bearing:0
+    });
+  }else{
+    const site=sites[id];
+    map.flyTo({center:[site.lng,site.lat],zoom:16.1,pitch:0,bearing:0,duration:animate?1150:0});
+  }
+  rebuildSVSRealWorld(id,animate);
+}
+
+function focusSVSWorldSite(id='all'){
+  const world=svsGameWorld;
+  if(!world)return;
+  world.activeSite=id;
+  updateSVSWorldFocusLabel(id);
+  setSVSWorldMapView(id,true);
 }
 
 function setSVSGameWorldMode(enabled){
@@ -1714,36 +2177,42 @@ function setSVSGameWorldMode(enabled){
   const status=byId('infra-map-status');
   const map=satelliteMapInstance;
 
-  // Keep the live satellite map mounted. The "3D world" is a camera preset
-  // and HUD over this exact map, not a second fictional terrain renderer.
-  mapContainer.hidden=false;
   game.hidden=!svsGameWorldActive;
+  mapContainer.classList.toggle('infra-map-source-hidden',svsGameWorldActive);
   button.classList.toggle('active',svsGameWorldActive);
   button.setAttribute('aria-pressed',String(svsGameWorldActive));
   button.textContent=svsGameWorldActive?'Satellite map':'3D game world';
+  byId('infra-map-globe').disabled=svsGameWorldActive;
 
   if(svsGameWorldActive){
-    updateSVSWorldFocusLabel('all');
-    status.dataset.state='ready';
-    status.textContent='3D satellite world ready · real satellite imagery, measured elevation terrain, mapped roads and waterways, and 3D building footprints where available.';
-    const showRealWorld=()=>{
-      if(!svsGameWorldActive||!satelliteMapInstance)return;
-      satelliteMapInstance.resize();
-      focusSVSGameWorld('all');
-    };
-    if(map?.loaded())showRealWorld();
-    else map?.once('load',showRealWorld);
+    const world=initializeSVSGameWorld();
+    world.resize();
+    if(map?.loaded()){
+      map.resize();
+      setSVSWorldMapView(svsWorldActiveSite||'all',false);
+    }else{
+      map?.once('load',()=>setSVSWorldMapView(svsWorldActiveSite||'all',false));
+    }
+    status.dataset.state='loading';
+    status.textContent='Preparing interactive 3D satellite terrain…';
   }else{
+    svsWorldBuildToken++;
     status.dataset.state='ready';
     status.textContent='Satellite imagery ready · real-world imagery with mapped terrain, roads, waterways and building data where available.';
     if(map?.loaded()){
+      mapContainer.classList.remove('infra-map-source-hidden');
       map.resize();
       map.easeTo({pitch:54,bearing:-17,duration:650});
     }
+    byId('infra-map-globe').disabled=false;
+    svsGameWorld?.renderer.setAnimationLoop(null);
+    svsGameWorld?.renderer.render(svsGameWorld.scene,svsGameWorld.camera);
   }
 }
 
 byId('infra-world-mode').addEventListener('click',()=>setSVSGameWorldMode(!svsGameWorldActive));
-byId('infra-world-reset').addEventListener('click',()=>focusSVSGameWorld('all'));
-window.addEventListener('resize',()=>satelliteMapInstance?.resize());
-
+byId('infra-world-reset').addEventListener('click',()=>focusSVSWorldSite('all'));
+window.addEventListener('resize',()=>{
+  satelliteMapInstance?.resize();
+  svsGameWorld?.resize();
+});
