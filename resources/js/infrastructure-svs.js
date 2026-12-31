@@ -1227,9 +1227,9 @@ async function initializeSatelliteMap() {
             type:'raster',
             tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
             tileSize:256,
-            // PNG site coverage is populated through z19; deeper Esri requests return empty tiles here.
-            // Keep the real imagery source capped and let MapLibre overscale it rather than show blank tiles.
-            maxzoom:19,
+            // Verified Esri imagery around all three SVS sites is available through z17.
+            // At z18–19 Esri returns HTTP 200 placeholder tiles, so overscale real z17 imagery.
+            maxzoom:17,
             attribution:'Imagery © Esri, Maxar, Earthstar Geographics; place and building data © OpenStreetMap contributors / OpenFreeMap and contributors'
           },
           terrainSource:{
@@ -1555,6 +1555,7 @@ async function initializeSatelliteMap() {
       map.once('idle',updateRouteOverlay);
       updateRouteOverlay();
 
+      const siteMapMarkers=[];
       Object.values(sites).forEach((site,index)=>{
         const marker=document.createElement('button');
         marker.type='button';
@@ -1572,12 +1573,23 @@ async function initializeSatelliteMap() {
           selectSite(site.id,false);
         });
         markerButtons.push(marker);
-        new maplibregl.Marker({element:marker,anchor:'bottom',offset:[0,0]})
+        const mapMarker=new maplibregl.Marker({element:marker,anchor:'bottom',offset:[0,0]})
           .setLngLat([site.lng,site.lat])
           .setPopup(new maplibregl.Popup({offset:20}).setHTML(
             '<strong>'+site.starlinkLabel+'</strong><br>'+site.region+'<br><small>'+site.lat.toFixed(7)+', '+site.lng.toFixed(7)+'</small>'
           )).addTo(map);
+        siteMapMarkers.push({marker:mapMarker,site});
       });
+      const syncSiteMarkerAltitudes=()=>{
+        siteMapMarkers.forEach(({marker,site})=>{
+          if(typeof marker.setAltitude!=='function')return;
+          const elevation=map.queryTerrainElevation([site.lng,site.lat],{exaggerated:false});
+          if(Number.isFinite(elevation))marker.setAltitude(elevation);
+        });
+      };
+      map.on('idle',syncSiteMarkerAltitudes);
+      map.on('moveend',syncSiteMarkerAltitudes);
+      syncSiteMarkerAltitudes();
       svsMapLayersReady=true;
       map.resize();
       map.fitBounds([[sites.hagen.lng,sites.hagen.lat],[sites.kokopo.lng,sites.kokopo.lat]],{
@@ -1914,6 +1926,7 @@ async function loadSVSTerrariumTiles(bounds,map,token,zoomOverride=null){
   };
 }
 
+const SVS_MAX_REAL_IMAGERY_ZOOM=17;
 const svsSatelliteBitmapCache=new Map();
 
 function svsTileRangeForBounds(bounds,zoom){
@@ -1929,10 +1942,10 @@ function svsTileRangeForBounds(bounds,zoom){
 }
 
 async function loadSVSSatelliteTexture(bounds,token,preferredZoom=null,maxTiles=225){
-  let zoom=preferredZoom??17;
+  let zoom=Math.min(preferredZoom??17,SVS_MAX_REAL_IMAGERY_ZOOM);
   let range=svsTileRangeForBounds(bounds,zoom);
   while(range.columns*range.rows>maxTiles&&zoom>9){zoom--;range=svsTileRangeForBounds(bounds,zoom);}
-  while(range.columns*range.rows<Math.max(36,Math.floor(maxTiles*.55))&&zoom<18){
+  while(range.columns*range.rows<Math.max(36,Math.floor(maxTiles*.55))&&zoom<SVS_MAX_REAL_IMAGERY_ZOOM){
     const candidate=svsTileRangeForBounds(bounds,zoom+1);
     if(candidate.columns*candidate.rows>maxTiles)break;
     zoom++;range=candidate;
@@ -2563,7 +2576,10 @@ function addSVSHighResolutionDetailPatch(map,world,parent,provinceBounds,detailB
       // Lae and Kokopo. Positive Terrarium elevation identifies those land
       // cells; retain the outline for near-sea-level DEM noise.
       const outlineLand=svsIsPointInPNG(lng,lat);
-      landOpacity[vertex]=(elevation>0.35||(outlineLand&&elevation>-.5))?1:0;
+      // A camera-following satellite patch represents both land and water.
+      // Do not reuse the coarse national coastline mask here: it omits Lae's
+      // low coastal ground and makes the local satellite city patch transparent.
+      landOpacity[vertex]=1;
       positions[vertex*3]=point.x;positions[vertex*3+1]=elevation*provinceBounds.verticalScale+(cityScale ? .095 : .045);positions[vertex*3+2]=point.z;
       const uv=svsSatelliteTextureUV(imagery,lng,lat);
       uvs[vertex*2]=uv.u;uvs[vertex*2+1]=uv.v;vertex++;
@@ -2909,6 +2925,47 @@ function svsIsNearKnownSVSSite(lng,lat,radius=4400){
   );
 }
 
+function refreshSVSWorldSiteGroundAnchors(world,map,demZoom){
+  if(!world?.sitePositions||!world.bounds)return;
+  let activeGroundDelta=0;
+  Object.values(sites).forEach(site=>{
+    const marker=world.sitePositions[site.id];
+    if(!marker?.group||!marker.point)return;
+    const nextY=sampleSVSElevation(map,site.lng,site.lat,demZoom)*world.bounds.verticalScale;
+    const delta=nextY-marker.point.y;
+    marker.group.position.y=nextY;
+    marker.point.y=nextY;
+    if(world.activeSite===site.id)activeGroundDelta=delta;
+  });
+  // Keep the selected camera target attached to the same GPS point as the pin.
+  if(activeGroundDelta){
+    world.controls.target.y+=activeGroundDelta;
+    world.camera.position.y+=activeGroundDelta;
+    world.controls.update();
+  }
+  // The red logical VPN lines terminate at the updated terrain-height anchors.
+  (world.vpnRouteSpecs||[]).forEach(spec=>{
+    const from=world.sitePositions[spec.from]?.point;
+    const to=world.sitePositions[spec.to]?.point;
+    if(!from||!to||!spec.curve)return;
+    const start=new THREE.Vector3(from.x,from.y,from.z);
+    const end=new THREE.Vector3(to.x,to.y,to.z);
+    const midpoint=start.clone().lerp(end,.5);
+    const fromSite=sites[spec.from],toSite=sites[spec.to];
+    const terrainY=sampleSVSElevation(map,(fromSite.lng+toSite.lng)*.5,(fromSite.lat+toSite.lat)*.5,demZoom)*world.bounds.verticalScale;
+    const distance=Math.hypot(end.x-start.x,end.z-start.z);
+    const arcHeight=THREE.MathUtils.clamp(distance*.085,4.5,15);
+    spec.curve.v0.copy(start);
+    spec.curve.v1.set(midpoint.x,Math.max(terrainY,(start.y+end.y)*.5)+arcHeight*2,midpoint.z);
+    spec.curve.v2.copy(end);
+  });
+  if(world.vpnRouteGroup){
+    world.vpnLineRadius=0;
+    updateSVSVPNRouteQuality(world,world.camera.position.distanceTo(world.controls.target));
+  }
+  world.renderer?.render(world.scene,world.camera);
+}
+
 function rebuildSVSSiteFeaturesForElevation(world,siteId,demZoom,imagery){
   const detail=world?.siteData?.[siteId];
   if(!world||!detail||detail.featureDemZoom===demZoom)return;
@@ -3026,7 +3083,7 @@ function svsViewportDetailSnapshot(world){
   const metersPerPixel=patchWidth/Math.max(720,world.canvas.clientWidth||1024);
   const zoom=THREE.MathUtils.clamp(Math.round(Math.log2(
     156543.03392*Math.cos(center.lat*Math.PI/180)/Math.max(.15,metersPerPixel)
-  )),10,19);
+  ))+1,10,SVS_MAX_REAL_IMAGERY_ZOOM);
   // Use a near-native elevation level. The old zoom-3 offset kept city
   // topography on coarse 100m+ cells even while imagery was already zoomed in.
   const demZoom=THREE.MathUtils.clamp(zoom-1,11,15);
@@ -3065,6 +3122,7 @@ async function loadSVSViewportDetail(world,snapshot){
   const dem=demResult.status==='fulfilled'
     ?demResult.value
     :{zoom:world.terrainStats?.demZoom||8,tiles:0};
+  refreshSVSWorldSiteGroundAnchors(world,satelliteMapInstance,dem.zoom);
   const patch=addSVSHighResolutionDetailPatch(
     satelliteMapInstance,world,world.contentGroup,world.bounds,snapshot.bounds,dem,imagery
   );
@@ -3122,7 +3180,20 @@ function scheduleSVSViewportDetail(world,force=false){
 
 function ensureSVSSiteFocusDetail(siteId){
   const world=svsGameWorld;
-  if(world&&world.isBuilt)scheduleSVSViewportDetail(world,true);
+  const site=sites[siteId];
+  if(!world||!world.isBuilt||!site)return;
+  // Always load a georeferenced city mosaic for the selected installation.
+  // This avoids relying on a country-scale camera snapshot and guarantees
+  // that the first Lae/Kokopo/Hagen view has real local satellite imagery.
+  const patchWidth=16000;
+  const bounds=makeSVSWorldBounds(site.lng,site.lat,patchWidth,4.2);
+  const zoom=15,demZoom=15;
+  const range=svsTileRangeForBounds(bounds,zoom);
+  const areaKey='site-focus:'+site.id+':'+zoom+':'+range.minX+':'+range.minY+':'+range.maxX+':'+range.maxY;
+  loadSVSViewportDetail(world,{
+    center:{lng:site.lng,lat:site.lat},patchWidth,zoom,demZoom,bounds,areaKey,
+    radius:Math.min(2600,Math.max(850,patchWidth*.62))
+  });
 }
 
 
@@ -3152,7 +3223,10 @@ function animateSVSWorldCamera(world,position,target,animate=true){
     world.controls.target.copy(target);
     world.controls.update();
     world.renderer.render(world.scene,world.camera);
-    if(world.isBuilt)scheduleSVSViewportDetail(world,true);
+    if(world.isBuilt){
+      if(world.activeSite&&world.activeSite!=='all')ensureSVSSiteFocusDetail(world.activeSite);
+      else scheduleSVSViewportDetail(world,true);
+    }
     return;
   }
   const started=performance.now(),duration=1350;
@@ -3165,7 +3239,10 @@ function animateSVSWorldCamera(world,position,target,animate=true){
     world.controls.update();
     world.renderer.render(world.scene,world.camera);
     if(raw<1)requestAnimationFrame(frame);
-    else if(world.isBuilt)scheduleSVSViewportDetail(world,true);
+    else if(world.isBuilt){
+      if(world.activeSite&&world.activeSite!=='all')ensureSVSSiteFocusDetail(world.activeSite);
+      else scheduleSVSViewportDetail(world,true);
+    }
   };
   requestAnimationFrame(frame);
 }
@@ -3473,7 +3550,7 @@ function focusSVSWorldSite(id='all',animate=true){
     const latitudeScale=Math.max(.2,Math.cos((site?.lat||0)*Math.PI/180));
     // Bring the city into a useful close-up immediately while leaving enough
     // surrounding ground visible to read its coastline and nearby highlands.
-    const visibleGroundHeight=12000;
+    const visibleGroundHeight=6500;
     const halfFov=THREE.MathUtils.degToRad(world.camera.fov*.5);
     const focusDistance=(visibleGroundHeight*world.bounds.horizontalScale/latitudeScale)/
       (2*Math.tan(halfFov));
