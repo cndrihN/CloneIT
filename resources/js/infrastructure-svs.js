@@ -645,6 +645,7 @@ async function initializeSatelliteMap() {
     });
     satelliteMapInstance=map;
     window.svsMap=map;
+    window.__SVS_MAP__=map;
     map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
     map.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-left');
 
@@ -653,6 +654,7 @@ async function initializeSatelliteMap() {
       // Reassert the shared map handle after MapLibre completes initialization.
       satelliteMapInstance=map;
       window.svsMap=map;
+      window.__SVS_MAP__=map;
       try {
         map.setTerrain({source:'terrainSource',exaggeration:1.65});
       } catch(terrainError) {
@@ -834,16 +836,49 @@ async function initializeSatelliteMap() {
           {type:'Feature',properties:{name:'Hagen ↔ Lae HO WireGuard'},geometry:{type:'LineString',coordinates:[siteCoordinates.hagen,siteCoordinates.lae]}}
         ]
       }});
+      // Draw the two WireGuard legs as a high-contrast route above the map's
+      // raster, terrain, road, water and building layers so they remain visible at every zoom.
       map.addLayer({
         id:'vpn-lines-casing',type:'line',source:'vpn-lines',
-        layout:{'line-cap':'round','line-join':'round'},
-        paint:{'line-color':'#ffffff','line-width':7,'line-opacity':.9,'line-dasharray':[2,2]}
+        minzoom:3,
+        layout:{'line-cap':'round','line-join':'round','visibility':'visible'},
+        paint:{
+          'line-color':'#fff7f7',
+          'line-width':['interpolate',['linear'],['zoom'],3,7,6,8,12,9,18,11],
+          'line-opacity':.98,
+          'line-dasharray':[2,2]
+        }
       });
       map.addLayer({
         id:'vpn-lines-layer',type:'line',source:'vpn-lines',
-        layout:{'line-cap':'round','line-join':'round'},
-        paint:{'line-color':'#ef4444','line-width':4,'line-opacity':1,'line-dasharray':[2,2]}
+        minzoom:3,
+        layout:{'line-cap':'round','line-join':'round','visibility':'visible'},
+        paint:{
+          'line-color':'#ef3038',
+          'line-width':['interpolate',['linear'],['zoom'],3,4.5,6,5,12,6,18,7.5],
+          'line-opacity':1,
+          'line-dasharray':[2,2]
+        }
       });
+      // A subtle continuous red underlay guarantees a readable connection between
+      // Kokopo → Lae HO and Lae HO → Hagen even when dash segments fall between pixels.
+      map.addLayer({
+        id:'vpn-lines-visible-core',type:'line',source:'vpn-lines',
+        minzoom:3,
+        layout:{'line-cap':'round','line-join':'round','visibility':'visible'},
+        paint:{
+          'line-color':'#ef3038',
+          'line-width':['interpolate',['linear'],['zoom'],3,2.4,6,2.8,12,3.5,18,4.5],
+          'line-opacity':.98
+        }
+      });
+      // Explicitly promote the route stack above every style layer.
+      map.moveLayer('vpn-lines-casing');
+      map.moveLayer('vpn-lines-visible-core');
+      map.moveLayer('vpn-lines-layer');
+      map.setLayoutProperty('vpn-lines-casing','visibility','visible');
+      map.setLayoutProperty('vpn-lines-visible-core','visibility','visible');
+      map.setLayoutProperty('vpn-lines-layer','visibility','visible');
 
       Object.values(sites).forEach((site,index)=>{
         const marker=document.createElement('button');
