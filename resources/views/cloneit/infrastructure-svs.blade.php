@@ -290,6 +290,51 @@ body.cv-site .infra-page .infra-model-controls .infra-3d-caption span{
   }
 }
 
+
+/* SVS page action colour system: every green action uses Tailwind lime-500. */
+body.cv-site .infra-page :is(
+  .infra-light-btn,
+  .infra-map-actions a:not(.secondary),
+  .infra-map-fallback a,
+  .infra-site-switch button[aria-pressed="true"],
+  .infra-site-switch button.active,
+  .infra-map-controls button.active,
+  .infra-model-controls button.active,
+  .infra-map-marker.is-active
+){
+  color:#17200f!important;
+  background-color:#84cc16!important;
+  border-color:transparent!important;
+}
+body.cv-site .infra-page :is(
+  .infra-light-btn,
+  .infra-map-actions a:not(.secondary),
+  .infra-map-fallback a,
+  .infra-site-switch button[aria-pressed="true"],
+  .infra-site-switch button.active,
+  .infra-map-controls button.active,
+  .infra-model-controls button.active
+):hover{
+  color:#17200f!important;
+  background-color:#65a30d!important;
+}
+body.cv-site .infra-page :is(
+  .infra-light-btn,
+  .infra-map-actions a:not(.secondary),
+  .infra-map-fallback a,
+  .infra-site-switch button[aria-pressed="true"],
+  .infra-site-switch button.active,
+  .infra-map-controls button.active,
+  .infra-model-controls button.active
+):focus-visible{
+  outline:2px solid #a3e635!important;
+  outline-offset:3px;
+  box-shadow:0 0 0 4px color-mix(in srgb,#84cc16 24%,transparent)!important;
+}
+body.cv-site .infra-page .infra-map-marker.is-active{
+  box-shadow:0 0 0 2px var(--infra-surface),0 4px 14px rgba(0,0,0,.35)!important;
+}
+
 </style>
 @endpush
 
