@@ -1744,7 +1744,7 @@ function updateSVSWorldFocusLabel(id='all'){
   const label=byId('infra-world-focus-label');
   if(!label)return;
   if(id==='all'){
-    label.textContent='PAPUA NEW GUINEA · REGIONAL OVERVIEW';
+    label.textContent='PAPUA NEW GUINEA · NATIONAL 3D OVERVIEW';
     return;
   }
   const site=sites[id];
@@ -2857,7 +2857,7 @@ function svsViewportDetailSnapshot(world){
   const metersPerPixel=patchWidth/Math.max(720,world.canvas.clientWidth||1024);
   const zoom=THREE.MathUtils.clamp(Math.round(Math.log2(
     156543.03392*Math.cos(center.lat*Math.PI/180)/Math.max(.15,metersPerPixel)
-  )),9,19);
+  )),10,19);
   const demZoom=THREE.MathUtils.clamp(zoom-3,10,15);
   const bounds=makeSVSWorldBounds(center.lng,center.lat,patchWidth,4.2);
   const tileRange=svsTileRangeForBounds(bounds,zoom);
@@ -3213,7 +3213,7 @@ function focusSVSWorldSite(id='all',animate=true){
       0
     );
     const direction=new THREE.Vector3(.58,.72,.49).normalize();
-    position=target.clone().add(direction.multiplyScalar(world.cameraDistance*1.28));
+    position=target.clone().add(direction.multiplyScalar(world.cameraDistance*.82));
     world.controls.minDistance=Math.max(.0004,world.bounds.horizontalScale*45);
     world.controls.maxDistance=world.cameraDistance*3.1;
     world.controls.maxPolarAngle=Math.PI*.485;
