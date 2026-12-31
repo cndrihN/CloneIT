@@ -1972,7 +1972,6 @@ function initializeSVSGameWorld(){
 
   // Town roads and road shoulders are built as 3D curves following the terrain.
   const roadMat=svsWorldMat('#454e4c',.96),roadMark=svsWorldMat('#cfc8ac',.94);
-  Object.values(sites).forEach((site,index)=>svsWorldBuildTown(scene,site,index));
   // Pale road edging and route lines over the road grid.
   Object.values(svsWorldSitePositions).forEach(pos=>{
     const shoulder=svsWorldCurve(scene,[[pos.x-54,svsWorldHeight(pos.x-54,pos.z+47)+.6,pos.z+47],[pos.x,svsWorldHeight(pos.x,pos.z+47)+.6,pos.z+47],[pos.x+54,svsWorldHeight(pos.x+54,pos.z+47)+.6,pos.z+47]],.12,roadMark,40);

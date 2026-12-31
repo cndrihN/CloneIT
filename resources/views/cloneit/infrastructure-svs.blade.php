@@ -420,6 +420,7 @@ body.cv-site .infra-page .infra-model-wrap:has(.infra-walk-pad:not([hidden])) .i
 /* SVS regional game-world visualisation */
 body.cv-site .infra-page .infra-map-viewport{position:relative;width:100%;min-height:320px;overflow:hidden;border-radius:10px;isolation:isolate;background:#102b3a}
 body.cv-site .infra-page #infra-map{width:100%;height:510px;border-radius:10px;overflow:hidden;background:var(--infra-surface-soft)}
+body.cv-site .infra-page #infra-map[hidden]{display:none!important}
 body.cv-site .infra-page #infra-game-world{position:relative;width:100%;height:510px;overflow:hidden;border-radius:10px;background:#102b3a}
 body.cv-site .infra-page #infra-game-world[hidden]{display:none!important}
 body.cv-site .infra-page #infra-game-world-canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
