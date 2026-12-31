@@ -897,7 +897,10 @@ function setInteriorMode(open,animate=true) {
   byId('infra-explore-interior').textContent=interiorMode?'Exterior view':'Explore interior';
   byId('infra-explore-interior').classList.toggle('active',interiorMode);
 }
-function resetMovementInput(){Object.keys(movementInput).forEach(key=>movementInput[key]=false);}
+function resetMovementInput(){
+  Object.keys(movementInput).forEach(key=>movementInput[key]=false);
+  document.querySelectorAll('[data-walk-move].pressed').forEach(button=>button.classList.remove('pressed'));
+}
 function updateNavigationButtons(){
   document.querySelectorAll('[data-navigation-mode]').forEach(button=>{
     button.classList.toggle('active',button.dataset.navigationMode===navigationMode);
@@ -1026,6 +1029,14 @@ document.addEventListener('keyup',event=>{
   const movement=mapping[event.code];if(movement)movementInput[movement]=false;
   if(event.code==='ShiftLeft'||event.code==='ShiftRight')movementInput.sprint=false;
 });
+function releaseWalkPadPointers(){
+  document.querySelectorAll('[data-walk-move].pressed').forEach(button=>{
+    movementInput[button.dataset.walkMove]=false;
+    button.classList.remove('pressed');
+  });
+}
+document.addEventListener('pointerup',releaseWalkPadPointers,true);
+document.addEventListener('pointercancel',releaseWalkPadPointers,true);
 window.addEventListener('blur',resetMovementInput);
 function animateCameraTo(position,target,duration=1200) {
   if(!camera||!controls)return;
