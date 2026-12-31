@@ -1397,7 +1397,8 @@ async function initializeSatelliteMap() {
         'source-layer':'building',
         type:'fill-extrusion',
         minzoom:13.2,
-        filter:['any',['has','render_height'],['has','height'],['has','building:levels'],['has','levels']],
+        // Include mapped footprints even when OSM has no height tags. The
+        // Three.js builder assigns a conservative low-rise fallback height.
         paint:{
           'fill-extrusion-color':['match',['get','building'],
             'industrial','#8f9b91',
