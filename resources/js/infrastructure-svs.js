@@ -2732,23 +2732,20 @@ async function createSVSRealWorldTerrain(map,world,token){
       depthWrite:false,toneMapped:false
     })
   };
+  // Build each VPN tunnel as one true straight segment between the exact
+  // branch pin anchors. Sampling terrain elevations and fitting a spline here
+  // makes the line bend with hills; the tunnel overlay must remain direct.
   [['kokopo','lae'],['hagen','lae']].forEach(([from,to])=>{
-    const fromSite=sites[from],toSite=sites[to];
-    if(!fromSite||!toSite)return;
-    const points=[];
-    const samples=260;
-    for(let index=0;index<=samples;index++){
-      const t=index/samples;
-      const lng=fromSite.lng+(toSite.lng-fromSite.lng)*t;
-      const lat=fromSite.lat+(toSite.lat-fromSite.lat)*t;
-      const point=worldProject(provinceBounds,lng,lat);
-      const elevation=sampleSVSElevation(
-        map,lng,lat,world.terrainStats?.demZoom||8
-      )*provinceBounds.verticalScale;
-      const lift=Math.max(provinceBounds.horizontalScale*12,.001);
-      points.push(new THREE.Vector3(point.x,elevation+lift,point.z));
-    }
-    const curve=new THREE.CatmullRomCurve3(points,false,'centripetal',.12);
+    const fromMarker=world.sitePositions?.[from];
+    const toMarker=world.sitePositions?.[to];
+    if(!fromMarker||!toMarker)return;
+    const start=new THREE.Vector3(
+      fromMarker.point.x,fromMarker.point.y,fromMarker.point.z
+    );
+    const end=new THREE.Vector3(
+      toMarker.point.x,toMarker.point.y,toMarker.point.z
+    );
+    const curve=new THREE.LineCurve3(start,end);
     world.vpnRouteSpecs.push({from,to,curve});
   });
   updateSVSVPNRouteQuality(world,world.camera.position.distanceTo(world.controls.target));
