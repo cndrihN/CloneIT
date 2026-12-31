@@ -485,6 +485,7 @@ body.cv-site .infra-page .infra-world-links-legend i{
  }
  body.cv-site .infra-page .infra-world-links-legend{max-width:calc(100% - 8px);font-size:8px!important}
 }
+</style>
 @endpush
 
 @section('content')
