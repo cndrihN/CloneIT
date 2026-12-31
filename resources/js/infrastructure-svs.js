@@ -1647,7 +1647,13 @@ async function initializeSatelliteMap() {
     byId('infra-map-buildings').addEventListener('click',()=>{
       const visible=map.getLayoutProperty('svs-3d-buildings','visibility')!=='none';
       map.setLayoutProperty('svs-3d-buildings','visibility',visible?'none':'visible');
-      if(svsGameWorldActive&&svsGameWorld)svsGameWorld.buildings.visible=!visible;
+      if(svsGameWorldActive&&svsGameWorld){
+        svsGameWorld.buildings.visible=!visible;
+        map.redraw();
+        if(svsGameWorld.terrainTexture){
+          map.once('idle',()=>{if(svsGameWorld?.terrainTexture)svsGameWorld.terrainTexture.needsUpdate=true;});
+        }
+      }
       byId('infra-map-buildings').textContent='3D buildings: '+(visible?'off':'on');
       byId('infra-map-buildings').classList.toggle('active',!visible);
     });
@@ -1941,6 +1947,7 @@ function createSVSRealWorldTerrain(map,world,token){
   terrain.receiveShadow=true;
   terrain.castShadow=false;
 
+  world.scene.remove(world.contentGroup);
   disposeSVSWorldGroup(world.contentGroup);
   world.contentGroup=new THREE.Group();
   world.contentGroup.add(terrain);
@@ -2012,13 +2019,8 @@ function createSVSRealWorldTerrain(map,world,token){
   world.controls.update();
 
   const terrainRange=Math.max(0,maxElevation-minElevation);
-  if(terrainRange<3){
-    byId('infra-map-status').dataset.state='warning';
-    byId('infra-map-status').textContent='Satellite texture loaded, but elevation tiles are still loading. Terrain will refresh when the elevation source is ready.';
-  }else{
-    byId('infra-map-status').dataset.state='ready';
-    byId('infra-map-status').textContent='Real 3D terrain ready · Esri satellite texture draped over AWS elevation data, with '+world.buildings.children.length+' mapped 3D buildings where available.';
-  }
+  byId('infra-map-status').dataset.state='ready';
+  byId('infra-map-status').textContent='Real 3D terrain ready · '+Math.round(terrainRange)+' m of sampled elevation relief, Esri satellite texture, and '+world.buildings.children.length+' mapped 3D buildings where available.';
   world.renderer.render(world.scene,world.camera);
   return bounds;
 }
@@ -2205,7 +2207,8 @@ function setSVSGameWorldMode(enabled){
       map.easeTo({pitch:54,bearing:-17,duration:650});
     }
     byId('infra-map-globe').disabled=false;
-    svsGameWorld?.renderer.setAnimationLoop(null);
+    // Keep the renderer loop installed; it idles while this mode is hidden
+    // and resumes automatically when the 3D world is opened again.
     svsGameWorld?.renderer.render(svsGameWorld.scene,svsGameWorld.camera);
   }
 }
