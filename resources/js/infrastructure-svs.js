@@ -2609,13 +2609,12 @@ async function createSVSRealWorldTerrain(map,world,token){
   const provinceBounds=worldMercatorBounds(map,'all');
   // The national-scale base is intentionally lightweight; the z17/z16 city
   // patches provide the close-up clarity around each SVS installation.
-  // Load the national DEM and satellite mosaic together. Zoom 7 provides
-  // enough elevation detail for the whole-country terrain mesh; sharper DEM
-  // and imagery tiles stream around the camera as users zoom into a branch.
-  // The previous zoom-8 DEM required 169 tiles before the first 3D frame.
+  // Keep the first national overview deliberately lightweight. The selected
+  // city is upgraded with higher-zoom imagery and DEM as soon as the camera
+  // settles, so users do not wait for a country-wide high-detail mosaic.
   const [baseDem,baseImagery]=await Promise.all([
     loadSVSTerrariumTiles(provinceBounds,map,token,7),
-    loadSVSSatelliteTexture(provinceBounds,token,8,160)
+    loadSVSSatelliteTexture(provinceBounds,token,8,64)
   ]);
   if(token!==svsWorldBuildToken) return null;
   if(!baseImagery)throw new Error('The regional Esri satellite mosaic could not be prepared.');
@@ -2997,13 +2996,17 @@ function svsViewportDetailSnapshot(world){
   const verticalMeters=verticalWorld/world.bounds.horizontalScale;
   const horizontalMeters=verticalMeters*aspect;
   const visibleMeters=Math.max(verticalMeters,horizontalMeters);
-  const patchWidth=Math.max(850,Math.min(160000,visibleMeters*1.55));
+  // Keep a slim overscan margin: an oversized city patch forces the imagery
+  // loader to drop a zoom level just to stay inside its tile budget.
+  const patchWidth=Math.max(650,Math.min(120000,visibleMeters*1.25));
   if(visibleMeters>180000)return null;
   const metersPerPixel=patchWidth/Math.max(720,world.canvas.clientWidth||1024);
   const zoom=THREE.MathUtils.clamp(Math.round(Math.log2(
     156543.03392*Math.cos(center.lat*Math.PI/180)/Math.max(.15,metersPerPixel)
   )),10,19);
-  const demZoom=THREE.MathUtils.clamp(zoom-3,10,15);
+  // Use a near-native elevation level. The old zoom-3 offset kept city
+  // topography on coarse 100m+ cells even while imagery was already zoomed in.
+  const demZoom=THREE.MathUtils.clamp(zoom-1,11,15);
   const bounds=makeSVSWorldBounds(center.lng,center.lat,patchWidth,4.2);
   const tileRange=svsTileRangeForBounds(bounds,zoom);
   const areaKey=zoom+':'+tileRange.minX+':'+tileRange.minY+':'+tileRange.maxX+':'+tileRange.maxY;
@@ -3016,16 +3019,18 @@ async function loadSVSViewportDetail(world,snapshot){
   world.visibleDetailRequest=sequence;
   const token=world.buildToken;
   world.viewportFeatureKey=snapshot.areaKey;
+  const compact=window.matchMedia('(max-width:760px)').matches||(navigator.hardwareConcurrency||8)<6;
+  const maxImageryTiles=compact?128:192;
   const [demResult,imageryResult]=await Promise.allSettled([
     loadSVSTerrariumTiles(snapshot.bounds,satelliteMapInstance,token,snapshot.demZoom),
-    loadSVSSatelliteTexture(snapshot.bounds,token,snapshot.zoom,128)
+    loadSVSSatelliteTexture(snapshot.bounds,token,snapshot.zoom,maxImageryTiles)
   ]);
   if(token!==svsWorldBuildToken||svsGameWorld!==world||world.visibleDetailRequest!==sequence)return;
   let imagery=imageryResult.status==='fulfilled'?imageryResult.value:null;
   if(!imagery){
     const fallbackZoom=Math.max(9,snapshot.zoom-1);
     console.warn('SVS viewport imagery retrying at lower zoom:',snapshot.zoom,imageryResult.reason);
-    try{imagery=await loadSVSSatelliteTexture(snapshot.bounds,token,fallbackZoom,128);}
+    try{imagery=await loadSVSSatelliteTexture(snapshot.bounds,token,fallbackZoom,maxImageryTiles);}
     catch(error){console.warn('SVS viewport imagery unavailable:',error);}
   }
   if(token!==svsWorldBuildToken||svsGameWorld!==world||world.visibleDetailRequest!==sequence)return;
@@ -3438,7 +3443,9 @@ function focusSVSWorldSite(id='all',animate=true){
     // portrait and desktop landscape viewports.
     const site=sites[svsWorldActiveSite];
     const latitudeScale=Math.max(.2,Math.cos((site?.lat||0)*Math.PI/180));
-    const visibleGroundHeight=18000;
+    // Bring the city into a useful close-up immediately while leaving enough
+    // surrounding ground visible to read its coastline and nearby highlands.
+    const visibleGroundHeight=12000;
     const halfFov=THREE.MathUtils.degToRad(world.camera.fov*.5);
     const focusDistance=(visibleGroundHeight*world.bounds.horizontalScale/latitudeScale)/
       (2*Math.tan(halfFov));
