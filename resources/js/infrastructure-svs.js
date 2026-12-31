@@ -609,7 +609,6 @@ async function initializeSatelliteMap() {
             tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
             tileSize:256,
             maxzoom:23,
-            attribution:
             attribution:'Imagery © Esri, Maxar, Earthstar Geographics; place and building data © OpenStreetMap contributors / OpenFreeMap and contributors'
           },
           terrainSource:{
