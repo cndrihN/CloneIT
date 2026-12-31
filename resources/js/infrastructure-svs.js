@@ -594,7 +594,7 @@ async function initializeSatelliteMap() {
       center:[147.25,-5.35],
       zoom:4.85,
       minZoom:3.5,
-      maxZoom:22,
+      maxZoom:20,
       maxPitch:82,
       pitch:54,
       bearing:-17,
@@ -608,7 +608,9 @@ async function initializeSatelliteMap() {
             type:'raster',
             tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
             tileSize:256,
-            maxzoom:23,
+            // PNG site coverage is populated through z19; deeper Esri requests return empty tiles here.
+            // Keep the real imagery source capped and let MapLibre overscale it rather than show blank tiles.
+            maxzoom:19,
             attribution:'Imagery © Esri, Maxar, Earthstar Geographics; place and building data © OpenStreetMap contributors / OpenFreeMap and contributors'
           },
           terrainSource:{
