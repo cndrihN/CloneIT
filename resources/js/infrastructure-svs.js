@@ -610,7 +610,6 @@ async function initializeSatelliteMap() {
             tileSize:256,
             maxzoom:23,
             attribution:
-            rasterResampling:'linear',
             attribution:'Imagery © Esri, Maxar, Earthstar Geographics; place and building data © OpenStreetMap contributors / OpenFreeMap and contributors'
           },
           terrainSource:{
