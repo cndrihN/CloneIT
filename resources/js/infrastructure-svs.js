@@ -1701,6 +1701,19 @@ const svsMercatorX=lng=>SVS_MERCATOR_RADIUS*lng*Math.PI/180;
 const svsMercatorY=lat=>SVS_MERCATOR_RADIUS*Math.log(Math.tan(Math.PI/4+lat*Math.PI/360));
 const svsLatitudeFromMercator=y=>(2*Math.atan(Math.exp(y/SVS_MERCATOR_RADIUS))-Math.PI/2)*180/Math.PI;
 
+function updateSVSWorldFocusLabel(id='all'){
+  const label=byId('infra-world-focus-label');
+  if(!label)return;
+  if(id==='all'){
+    label.textContent='PAPUA NEW GUINEA · REGIONAL OVERVIEW';
+    return;
+  }
+  const site=sites[id];
+  label.textContent=site
+    ? site.title.toUpperCase()+' · REAL SATELLITE TERRAIN'
+    : 'PAPUA NEW GUINEA · REGIONAL OVERVIEW';
+}
+
 function makeSVSWorldLabel(textValue){
   const canvas=document.createElement('canvas');
   canvas.width=640;canvas.height=144;
