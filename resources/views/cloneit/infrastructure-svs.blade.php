@@ -443,7 +443,48 @@ body.cv-site .infra-page #infra-map-globe:disabled{opacity:.45;cursor:not-allowe
  body.cv-site .infra-page .infra-game-world-hud small{font-size:7px}
  body.cv-site .infra-page .infra-game-world-hud span{font-size:9px}
 }
-</style>
+
+/* Floating 3D camera controls stay inside the terrain viewport. */
+body.cv-site .infra-page .infra-world-camera-controls{
+  position:absolute;z-index:7;right:14px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  padding:9px;border-radius:20px;background:rgba(9,21,29,.78);
+  border:1px solid rgba(232,245,236,.18);backdrop-filter:blur(12px);
+  box-shadow:0 10px 28px rgba(0,0,0,.3);pointer-events:auto;
+}
+body.cv-site .infra-page .infra-world-camera-controls button{
+  display:grid;place-items:center;width:43px;height:43px;min-height:43px!important;
+  margin:0!important;padding:0!important;border:1px solid rgba(238,247,240,.22);
+  border-radius:50%;background:rgba(242,248,243,.12);color:#f6fbf7;
+  font-size:22px;line-height:1;box-shadow:none;cursor:pointer;
+  transition:background .18s ease,transform .18s ease,border-color .18s ease;
+}
+body.cv-site .infra-page .infra-world-camera-controls button:hover{
+  background:#84cc16;color:#172516;border-color:#84cc16;transform:scale(1.05);
+}
+body.cv-site .infra-page .infra-world-camera-controls button:focus-visible{
+  outline:2px solid #bef264;outline-offset:3px;
+}
+body.cv-site .infra-page .infra-world-camera-controls>span{
+  display:block;width:25px;height:1px;margin:2px 0;background:rgba(235,246,238,.28);
+}
+body.cv-site .infra-page .infra-world-links-legend{
+  display:flex;align-items:center;gap:7px;
+  color:#ffe3e3!important;font-weight:750;letter-spacing:.045em;
+}
+body.cv-site .infra-page .infra-world-links-legend i{
+  display:inline-block;flex:0 0 7px;width:7px;height:7px;border-radius:50%;
+  background:#ff3434;box-shadow:0 0 0 3px rgba(255,52,52,.2),0 0 12px rgba(255,52,52,.8);
+}
+@media(max-width:760px){
+ body.cv-site .infra-page .infra-world-camera-controls{
+   top:auto;right:9px;bottom:12px;transform:none;gap:6px;padding:7px;border-radius:17px;
+ }
+ body.cv-site .infra-page .infra-world-camera-controls button{
+   width:39px;height:39px;min-height:39px!important;font-size:20px;
+ }
+ body.cv-site .infra-page .infra-world-links-legend{max-width:calc(100% - 8px);font-size:8px!important}
+}
 @endpush
 
 @section('content')
@@ -581,7 +622,15 @@ body.cv-site .infra-page #infra-map-globe:disabled{opacity:.45;cursor:not-allowe
             <div class="infra-game-world-hud">
               <div><b id="infra-world-focus-label">PAPUA NEW GUINEA · REGIONAL OVERVIEW</b><small>REAL SATELLITE TEXTURE · 3D ELEVATION MESH · MAPPED BUILDINGS</small></div>
               <button type="button" id="infra-world-reset">Reset view</button>
-              <span>Drag to orbit · pinch or scroll to zoom · select a site above to fly closer</span>
+              <span class="infra-world-links-legend"><i aria-hidden="true"></i> RED LOGICAL VPN LINKS · KOKOPO ↔ LAE HO · HAGEN ↔ LAE HO</span>
+              <span>Drag to orbit · use floating +/− to zoom and ↑/↓ to tilt · select a site for city detail</span>
+            </div>
+            <div class="infra-world-camera-controls" role="group" aria-label="3D terrain camera controls">
+              <button type="button" id="infra-world-zoom-in" aria-label="Zoom in" title="Zoom in"><i class="ri-add-line" aria-hidden="true"></i></button>
+              <button type="button" id="infra-world-zoom-out" aria-label="Zoom out" title="Zoom out"><i class="ri-subtract-line" aria-hidden="true"></i></button>
+              <span aria-hidden="true"></span>
+              <button type="button" id="infra-world-tilt-up" aria-label="Tilt camera up" title="Tilt camera up"><i class="ri-arrow-up-s-line" aria-hidden="true"></i></button>
+              <button type="button" id="infra-world-tilt-down" aria-label="Tilt camera down" title="Tilt camera down"><i class="ri-arrow-down-s-line" aria-hidden="true"></i></button>
             </div>
           </div>
         </div>
