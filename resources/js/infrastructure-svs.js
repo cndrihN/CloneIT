@@ -1876,7 +1876,7 @@ async function loadSVSTerrariumTiles(bounds,map,token,zoomOverride=null){
     await Promise.all(requests.slice(i,i+12).map(async tile=>{
       if(token!==svsWorldBuildToken)return;
       const url='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/'+zoom+'/'+tile.x+'/'+tile.y+'.png';
-      const response=await fetchSVSWorldTile(url,12000);
+      const response=await fetchSVSWorldTile(url,18000);
       if(!response.ok)throw new Error('AWS Terrarium tile request failed ('+response.status+') for '+tile.key);
       const bitmap=await createImageBitmap(await response.blob());
       const canvas=document.createElement('canvas');
@@ -1927,7 +1927,7 @@ async function loadSVSSatelliteTexture(bounds,token,preferredZoom=null,maxTiles=
       let bitmap=svsSatelliteBitmapCache.get(tile.key);
       if(!bitmap){
         const url='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/'+zoom+'/'+tile.y+'/'+tile.x;
-        const response=await fetchSVSWorldTile(url,12000);
+        const response=await fetchSVSWorldTile(url,18000);
         if(!response.ok)throw new Error('Esri imagery tile request failed ('+response.status+') for '+tile.key);
         bitmap=await createImageBitmap(await response.blob());
         svsSatelliteBitmapCache.set(tile.key,bitmap);
