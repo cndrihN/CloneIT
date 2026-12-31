@@ -379,7 +379,7 @@ body.cv-site .infra-page .infra-map-marker.is-active{
   border:0!important;
   border-radius:0!important;
   box-shadow:none!important;
-  transform:none!important;
+  /* Preserve MapLibre's inline translate(x,y) transform for exact geographic placement. */
   font-size:12px!important;
   font-weight:800!important;
   line-height:1!important;
