@@ -2056,6 +2056,31 @@ function addSVSWorldBuildings(map,parent,bounds,osmBuildings,demZoom){
   return {group,count:added};
 }
 
+function makeSVSWorldEdgeAlphaTexture(){
+  const canvas=document.createElement('canvas');
+  canvas.width=512;canvas.height=512;
+  const context=canvas.getContext('2d');
+  const image=context.createImageData(canvas.width,canvas.height);
+  const feather=canvas.width*.065;
+  for(let y=0;y<canvas.height;y++){
+    for(let x=0;x<canvas.width;x++){
+      const edge=Math.min(x,y,canvas.width-1-x,canvas.height-1-y);
+      const t=Math.max(0,Math.min(1,edge/feather));
+      const alpha=t*t*(3-2*t);
+      const offset=(y*canvas.width+x)*4;
+      const value=Math.round(alpha*255);
+      image.data[offset]=value;
+      image.data[offset+1]=value;
+      image.data[offset+2]=value;
+      image.data[offset+3]=255;
+    }
+  }
+  context.putImageData(image,0,0);
+  const texture=new THREE.CanvasTexture(canvas);
+  texture.needsUpdate=true;
+  return texture;
+}
+
 function makeSVSDetailAlphaTexture(){
   const canvas=document.createElement('canvas');canvas.width=256;canvas.height=256;
   const ctx=canvas.getContext('2d');
@@ -2179,9 +2204,15 @@ async function createSVSRealWorldTerrain(map,world,token,siteId='all'){
   const texture=new THREE.CanvasTexture(baseImagery.canvas);
   texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=world.renderer.capabilities.getMaxAnisotropy();
   texture.minFilter=THREE.LinearMipmapLinearFilter;texture.magFilter=THREE.LinearFilter;texture.generateMipmaps=true;texture.needsUpdate=true;
-  const terrain=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({map:texture,roughness:.98,metalness:0,side:THREE.DoubleSide}));
-  terrain.name='HD province-scale Esri satellite mosaic over AWS elevation terrain';
+  const worldEdgeAlpha=makeSVSWorldEdgeAlphaTexture();
+  const terrainMaterial=new THREE.MeshStandardMaterial({
+    map:texture,alphaMap:worldEdgeAlpha,transparent:true,depthWrite:false,
+    roughness:.98,metalness:0,side:THREE.DoubleSide
+  });
+  const terrain=new THREE.Mesh(geometry,terrainMaterial);
+  terrain.name='HD province-scale Esri satellite mosaic over AWS elevation terrain with feathered perimeter';
   terrain.receiveShadow=true;
+  world.worldEdgeAlphaTexture=worldEdgeAlpha;
 
   world.scene.remove(world.contentGroup);disposeSVSWorldGroup(world.contentGroup);
   world.contentGroup=new THREE.Group();world.contentGroup.add(terrain);world.scene.add(world.contentGroup);
