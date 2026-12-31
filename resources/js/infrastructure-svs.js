@@ -1897,7 +1897,7 @@ async function loadSVSTerrariumTiles(bounds,map,token,zoomOverride=null){
   const failedTileKeys=[];
   for(let i=0;i<requests.length;i+=12){
     await Promise.allSettled(requests.slice(i,i+12).map(async tile=>{
-      if(token!==svsWorldBuildToken)return;
+      if(token!==null&&token!==svsWorldBuildToken)return;
       try{
         const url='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/'+zoom+'/'+tile.x+'/'+tile.y+'.png';
         const response=await fetchSVSWorldTile(url,12000);
@@ -1919,7 +1919,7 @@ async function loadSVSTerrariumTiles(bounds,map,token,zoomOverride=null){
       }
     }));
   }
-  if(token!==svsWorldBuildToken)return {zoom,loaded:0,tiles:totalTiles,failed:requests.length};
+  if(token!==null&&token!==svsWorldBuildToken)return {zoom,loaded:0,tiles:totalTiles,failed:requests.length};
   return {
     zoom,loaded:requests.length-failedTiles,tiles:totalTiles,
     failed:failedTiles,failedKeys:failedTileKeys
@@ -1995,7 +1995,7 @@ async function loadSVSSatelliteTexture(bounds,token,preferredZoom=null,maxTiles=
       }
     }));
   }
-  if(token!==svsWorldBuildToken)return null;
+  if(token!==null&&token!==svsWorldBuildToken)return null;
   return {
     canvas,zoom,minX:range.minX,minY:range.minY,
     columns:range.columns,rows:range.rows,tiles:tiles.length,
@@ -3097,11 +3097,11 @@ async function loadSVSViewportDetail(world,snapshot){
   if(!world||!snapshot||!world.isBuilt)return;
   const sequence=(world.visibleDetailRequest||0)+1;
   world.visibleDetailRequest=sequence;
-  // Detail tiles belong to the currently active cached world generation.
-  // Do not reuse a stale token copied before the world build finished or was
-  // refreshed; tile workers would silently skip every request and leave the
-  // site status stuck at "Loading".
-  const token=svsWorldBuildToken;
+  // City detail uses its own lifetime, not the country build token. A city
+  // patch remains valid while the same world is on screen, even if the
+  // country cache token was advanced by another initialization event.
+  const detailGeneration=world.detailGeneration||0;
+  const token=null;
   world.viewportFeatureKey=snapshot.areaKey;
   const compact=window.matchMedia('(max-width:760px)').matches||(navigator.hardwareConcurrency||8)<6;
   const maxImageryTiles=compact?128:192;
@@ -3109,7 +3109,7 @@ async function loadSVSViewportDetail(world,snapshot){
     loadSVSTerrariumTiles(snapshot.bounds,satelliteMapInstance,token,snapshot.demZoom),
     loadSVSSatelliteTexture(snapshot.bounds,token,snapshot.zoom,maxImageryTiles)
   ]);
-  if(token!==svsWorldBuildToken||svsGameWorld!==world||world.visibleDetailRequest!==sequence){
+  if(svsGameWorld!==world||(world.detailGeneration||0)!==detailGeneration||world.visibleDetailRequest!==sequence){
     if(svsGameWorld===world&&world.visibleDetailRequest===sequence){
       world.visibleDetailText='Satellite detail refresh was interrupted; select the site again to retry.';
       refreshSVSCachedWorldStatus(world);
@@ -3123,7 +3123,7 @@ async function loadSVSViewportDetail(world,snapshot){
     try{imagery=await loadSVSSatelliteTexture(snapshot.bounds,token,fallbackZoom,maxImageryTiles);}
     catch(error){console.warn('SVS viewport imagery unavailable:',error);}
   }
-  if(token!==svsWorldBuildToken||svsGameWorld!==world||world.visibleDetailRequest!==sequence)return;
+  if(svsGameWorld!==world||(world.detailGeneration||0)!==detailGeneration||world.visibleDetailRequest!==sequence)return;
   if(!imagery){
     world.visibleDetailText='HD imagery unavailable for this area; the country satellite layer remains visible.';
     refreshSVSCachedWorldStatus(world);
@@ -3163,7 +3163,7 @@ async function loadSVSViewportDetail(world,snapshot){
   refreshSVSCachedWorldStatus(world);
   if(snapshot.patchWidth<65000){
     loadSVSViewportMapFeatures(
-      world,snapshot.center,snapshot.radius,dem.zoom,imagery,token,snapshot.areaKey
+      world,snapshot.center,snapshot.radius,dem.zoom,imagery,svsWorldBuildToken,snapshot.areaKey
     );
   }
 }
@@ -3338,7 +3338,7 @@ function initializeSVSGameWorld(){
     buildings:new THREE.Group(),
     clouds:[],sitePositions:{},vpnPulses:[],bounds:null,
     terrainTexture:null,terrainStats:null,ownedTextures:[],
-    cameraDistance:520,activeSite:'all',buildToken:0,
+    cameraDistance:520,activeSite:'all',buildToken:0,detailGeneration:0,
     isBuilt:false,buildPromise:null,buildStats:null,siteData:{},cameraTweenToken:0,pendingFocus:null,
     siteBuildingGroups:{},buildingCount:0,footprintSites:0,buildingLoadComplete:false,buildingsPromise:null,
     cityDetailCount:0,cityDetailLoadComplete:false,cityDetailZoom:0,cityDetailsPromise:null,
@@ -3506,6 +3506,7 @@ async function rebuildSVSRealWorld(id='all',animate=true){
 
   const token=++svsWorldBuildToken;
   world.buildToken=token;
+  world.detailGeneration=(world.detailGeneration||0)+1;
   const status=byId('infra-map-status');
   status.dataset.state='loading';
   status.textContent='Loading one cached 3D world: regional terrain, three city tiles and mapped buildings…';
