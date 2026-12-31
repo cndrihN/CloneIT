@@ -1832,6 +1832,16 @@ function worldProject(bounds,lng,lat){
 const svsTerrariumTileCache=new Map();
 let svsTerrariumTileZoom=0;
 
+async function fetchSVSWorldTile(url,timeoutMs=12000){
+  const controller=new AbortController();
+  const timeout=window.setTimeout(()=>controller.abort(),timeoutMs);
+  try{
+    return await fetch(url,{mode:'cors',cache:'force-cache',signal:controller.signal});
+  }finally{
+    window.clearTimeout(timeout);
+  }
+}
+
 function svsTerrariumTileCoordinate(lng,lat,zoom){
   const count=2**zoom;
   const clampedLat=Math.max(-85.05112878,Math.min(85.05112878,lat));
@@ -1862,7 +1872,7 @@ async function loadSVSTerrariumTiles(bounds,map,token,zoomOverride=null){
     await Promise.all(requests.slice(i,i+12).map(async tile=>{
       if(token!==svsWorldBuildToken)return;
       const url='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/'+zoom+'/'+tile.x+'/'+tile.y+'.png';
-      const response=await fetch(url,{mode:'cors',cache:'force-cache'});
+      const response=await fetchSVSWorldTile(url,12000);
       if(!response.ok)throw new Error('AWS Terrarium tile request failed ('+response.status+') for '+tile.key);
       const bitmap=await createImageBitmap(await response.blob());
       const canvas=document.createElement('canvas');
@@ -1913,7 +1923,7 @@ async function loadSVSSatelliteTexture(bounds,token,preferredZoom=null,maxTiles=
       let bitmap=svsSatelliteBitmapCache.get(tile.key);
       if(!bitmap){
         const url='https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/'+zoom+'/'+tile.y+'/'+tile.x;
-        const response=await fetch(url,{mode:'cors',cache:'force-cache'});
+        const response=await fetchSVSWorldTile(url,12000);
         if(!response.ok)throw new Error('Esri imagery tile request failed ('+response.status+') for '+tile.key);
         bitmap=await createImageBitmap(await response.blob());
         svsSatelliteBitmapCache.set(tile.key,bitmap);
@@ -2475,20 +2485,20 @@ async function createSVSRealWorldTerrain(map,world,token){
         status.textContent='Cached 3D world ready · loading HD city view '+(index+1)+' of 3 · '+site.title+'…';
       }
       const [demResult,imageryResult]=await Promise.allSettled([
-        loadSVSTerrariumTiles(detail.cityBounds,map,token,17),
-        loadSVSSatelliteTexture(detail.cityBounds,token,17,96)
+        loadSVSTerrariumTiles(detail.cityBounds,map,token,16),
+        loadSVSSatelliteTexture(detail.cityBounds,token,16,24)
       ]);
       if(token!==svsWorldBuildToken||svsGameWorld!==world)return;
       detail.cityDem=demResult.status==='fulfilled'?demResult.value:null;
       detail.cityImagery=imageryResult.status==='fulfilled'?imageryResult.value:null;
       if(!detail.cityImagery){
-        console.warn('SVS city imagery unavailable at z17; retrying lower-resolution tile mosaic:',site.id,imageryResult.reason);
-        try{detail.cityImagery=await loadSVSSatelliteTexture(detail.cityBounds,token,16,72);}
+        console.warn('SVS city imagery unavailable at z16; retrying a smaller z15 mosaic:',site.id,imageryResult.reason);
+        try{detail.cityImagery=await loadSVSSatelliteTexture(detail.cityBounds,token,15,18);}
         catch(retryError){console.warn('SVS city imagery retry failed:',site.id,retryError);}
       }
       if(!detail.cityDem){
-        console.warn('SVS city elevation tiles unavailable:',site.id,demResult.reason);
-        try{detail.cityDem=await loadSVSTerrariumTiles(detail.cityBounds,map,token,16);}
+        console.warn('SVS city elevation unavailable at z16; retrying z15:',site.id,demResult.reason);
+        try{detail.cityDem=await loadSVSTerrariumTiles(detail.cityBounds,map,token,15);}
         catch(retryError){console.warn('SVS city elevation retry failed:',site.id,retryError);}
       }
       if(detail.cityDem&&detail.cityImagery){
