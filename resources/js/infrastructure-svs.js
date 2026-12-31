@@ -3190,9 +3190,22 @@ function ensureSVSSiteFocusDetail(siteId){
   const zoom=15,demZoom=15;
   const range=svsTileRangeForBounds(bounds,zoom);
   const areaKey='site-focus:'+site.id+':'+zoom+':'+range.minX+':'+range.minY+':'+range.maxX+':'+range.maxY;
+  if(world.visibleDetailKey===areaKey||world.pendingSiteDetailRequest===areaKey)return;
+  world.pendingSiteDetailRequest=areaKey;
+  world.visibleDetailText='Loading '+site.starlinkLabel+' local satellite imagery · Esri zoom '+zoom+'…';
+  refreshSVSCachedWorldStatus(world);
   loadSVSViewportDetail(world,{
     center:{lng:site.lng,lat:site.lat},patchWidth,zoom,demZoom,bounds,areaKey,
     radius:Math.min(2600,Math.max(850,patchWidth*.62))
+  }).catch(error=>{
+    console.warn('SVS site-focus satellite detail failed:',site.id,error);
+    if(world.pendingSiteDetailRequest===areaKey){
+      world.pendingSiteDetailRequest=null;
+      world.visibleDetailText='HD city imagery unavailable for '+site.starlinkLabel+'; country satellite layer retained.';
+      refreshSVSCachedWorldStatus(world);
+    }
+  }).finally(()=>{
+    if(world.pendingSiteDetailRequest===areaKey)world.pendingSiteDetailRequest=null;
   });
 }
 
@@ -3564,6 +3577,7 @@ function focusSVSWorldSite(id='all',animate=true){
   world.camera.far=6000;
   world.camera.updateProjectionMatrix();
   animateSVSWorldCamera(world,position,target,animate);
+  if(svsWorldActiveSite!=='all')ensureSVSSiteFocusDetail(svsWorldActiveSite);
 }
 
 function setSVSWorldMapView(id='all',animate=true){
