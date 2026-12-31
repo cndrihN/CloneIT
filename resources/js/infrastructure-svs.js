@@ -7,23 +7,24 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 const sites = {
   kokopo: {
     id: 'kokopo', short: 'KOKOPO', title: 'SVS Kokopo', region: 'Branch site · East New Britain',
-    lat: -4.3452134, lng: 152.3045279, building: 'branch', router: 'WireGuard VPN client',
+    lat: -4.3452134, lng: 152.3045279, building: 'branch', pinColor: '#3B82F6', starlinkLabel: 'SVS Kokopo Starlink', router: 'WireGuard VPN client',
     subnet: '192.168.20.0/24',
     description: 'Starlink is the branch WAN. The Starlink router runs in bypass mode and hands the connection to a MikroTik WireGuard client.'
   },
   hagen: {
     id: 'hagen', short: 'HAGEN', title: 'SVS Hagen', region: 'Branch site · Western Highlands',
-    lat: -5.8602167, lng: 144.2263705, building: 'branch', router: 'WireGuard VPN client',
+    lat: -5.8602167, lng: 144.2263705, building: 'branch', pinColor: '#A855F7', starlinkLabel: 'SVS Hagen Starlink', router: 'WireGuard VPN client',
     subnet: '192.168.30.0/24',
     description: 'Starlink provides the branch WAN. A bypass-mode Starlink router feeds the Hagen MikroTik, which forms the WireGuard client tunnel to Lae Head Office.'
   },
   lae: {
     id: 'lae', short: 'LAE HO', title: 'SVS Head Office', region: 'Central hub · Lae, Morobe',
-    lat: -6.7377059, lng: 146.9873815, building: 'office', router: 'WireGuard VPN server / central hub',
+    lat: -6.7377059, lng: 146.9873815, building: 'office', pinColor: '#EC4899', starlinkLabel: 'SVS HO Starlink', router: 'WireGuard VPN server / central hub',
     subnet: 'Servers 192.168.10.0/24 · Office 192.168.11.0/24 · Wi-Fi 192.168.12.0/24',
     description: 'Lae Head Office hosts the larger MikroTik RB1100AHx4 Dude Edition. It terminates both branch WireGuard tunnels and routes traffic between Kokopo and Hagen.'
   }
 };
+const SVS_LOCATION_PIN_PATH='M11 19.9451C6.50005 19.4476 3 15.6326 3 11C3 6.02944 7.02944 2 12 2C16.9706 2 21 6.02944 21 11C21 15.6326 17.5 19.4476 13 19.9451V24H11V19.9451Z';
 let activeSite = sites.kokopo;
 let satelliteMapInstance = null;
 let svsMapLayersReady = false;
@@ -1561,9 +1562,11 @@ async function initializeSatelliteMap() {
         marker.style.zIndex='3';
         marker.dataset.siteId=site.id;
         marker.classList.toggle('is-active',site.id===activeSite.id);
-        marker.innerHTML='<svg class="infra-map-pin" viewBox="0 0 40 48" width="40" height="48" aria-hidden="true"><path d="M20 47C17 42.5 2 27.5 2 18.5 2 8.8 10.1 1 20 1s18 7.8 18 17.5C38 27.5 23 42.5 20 47Z" fill="#ef4444" stroke="#ffffff" stroke-width="2"/><text x="20" y="23" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="800" fill="#ffffff">'+String(index+1)+'</text></svg>';
-        marker.title=site.title+' · '+site.lat.toFixed(7)+', '+site.lng.toFixed(7);
-        marker.setAttribute('aria-label','Select '+site.title+' installation');
+        marker.style.setProperty('--infra-pin-color',site.pinColor);
+        marker.style.color=site.pinColor;
+        marker.innerHTML='<svg class="infra-map-pin" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 19.9451C6.50005 19.4476 3 15.6326 3 11C3 6.02944 7.02944 2 12 2C16.9706 2 21 6.02944 21 11C21 15.6326 17.5 19.4476 13 19.9451V24H11V19.9451Z"></path></svg>';
+        marker.title=site.starlinkLabel+' · '+site.lat.toFixed(7)+', '+site.lng.toFixed(7);
+        marker.setAttribute('aria-label','Select '+site.starlinkLabel+' location');
         marker.addEventListener('click',()=>{
           markerButtons.forEach(button=>button.classList.toggle('is-active',button===marker));
           selectSite(site.id,false);
@@ -1572,7 +1575,7 @@ async function initializeSatelliteMap() {
         new maplibregl.Marker({element:marker,anchor:'bottom',offset:[0,0]})
           .setLngLat([site.lng,site.lat])
           .setPopup(new maplibregl.Popup({offset:20}).setHTML(
-            '<strong>'+site.title+'</strong><br>'+site.region+'<br><small>'+site.lat.toFixed(7)+', '+site.lng.toFixed(7)+'</small>'
+            '<strong>'+site.starlinkLabel+'</strong><br>'+site.region+'<br><small>'+site.lat.toFixed(7)+', '+site.lng.toFixed(7)+'</small>'
           )).addTo(map);
       });
       svsMapLayersReady=true;
@@ -2019,26 +2022,36 @@ function addSVSWorldSiteMarker(parent,site,bounds,map,demZoom){
   group.position.set(point.x,ground,point.z);
   group.userData.worldSiteId=site.id;
 
-  // Dedicated high-detail red pin geometry; screen-scaled by the camera loop.
+  // Render the exact supplied SVG silhouette as a high-resolution billboard.
+  // The bottom of the SVG is anchored directly to this site's exact GPS point.
   const pinGroup=new THREE.Group();
+  const pinCanvas=document.createElement('canvas');
+  pinCanvas.width=240;pinCanvas.height=240;
+  const pinContext=pinCanvas.getContext('2d');
+  pinContext.clearRect(0,0,pinCanvas.width,pinCanvas.height);
+  pinContext.scale(10,10);
+  pinContext.fillStyle=site.pinColor;
+  pinContext.fill(new Path2D(SVS_LOCATION_PIN_PATH));
+  const pinTexture=new THREE.CanvasTexture(pinCanvas);
+  pinTexture.colorSpace=THREE.SRGBColorSpace;
+  pinTexture.minFilter=THREE.LinearMipmapLinearFilter;
+  pinTexture.magFilter=THREE.LinearFilter;
+  pinTexture.generateMipmaps=true;
+  pinTexture.anisotropy=4;
+  pinTexture.needsUpdate=true;
   const pinMaterial=new THREE.MeshBasicMaterial({
-    color:'#ef3038',depthTest:false,depthWrite:false,transparent:true,toneMapped:false
+    map:pinTexture,transparent:true,depthTest:false,depthWrite:false,
+    toneMapped:false,side:THREE.DoubleSide
   });
-  const pinTip=new THREE.Mesh(new THREE.ConeGeometry(.34,.86,48,2),pinMaterial);
-  pinTip.rotation.z=Math.PI;
-  pinTip.position.y=.43;
-  pinTip.renderOrder=110;
-  pinTip.frustumCulled=false;
-  pinGroup.add(pinTip);
-  const pinHead=new THREE.Mesh(new THREE.SphereGeometry(.52,48,32),pinMaterial);
-  pinHead.position.y=1.06;
-  pinHead.renderOrder=111;
-  pinHead.frustumCulled=false;
-  pinGroup.add(pinHead);
-  pinGroup.userData.baseHeight=1.58;
+  const pinSprite=new THREE.Mesh(new THREE.PlaneGeometry(1.8,1.8),pinMaterial);
+  pinSprite.position.y=.9;
+  pinSprite.renderOrder=110;
+  pinSprite.frustumCulled=false;
+  pinGroup.add(pinSprite);
+  pinGroup.userData.baseHeight=1.8;
   group.add(pinGroup);
 
-  const label=makeSVSWorldLabel(site.title.toUpperCase());
+  const label=makeSVSWorldLabel(site.starlinkLabel.toUpperCase());
   label.position.set(0,3.35,0);
   label.scale.set(17,3.8,1);
   group.add(label);
@@ -3300,7 +3313,10 @@ function initializeSVSGameWorld(){
     if(world.vpnRouteGroup)world.vpnRouteGroup.visible=true;
     updateSVSVPNRouteQuality(world,cameraDistance);
     Object.values(world.sitePositions||{}).forEach(marker=>{
-      if(marker.pinGroup)marker.pinGroup.scale.setScalar(pinScale);
+      if(marker.pinGroup){
+        marker.pinGroup.scale.setScalar(pinScale);
+        marker.pinGroup.quaternion.copy(camera.quaternion);
+      }
       marker.group.visible=cameraDistance>.000001;
       if(marker.label)marker.label.visible=cameraDistance>world.cameraDistance*.025;
     });
