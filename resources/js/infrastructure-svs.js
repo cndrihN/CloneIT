@@ -530,6 +530,7 @@ function addTerrainBackdrop(parent) {
 function addCompoundFence(parent) {
   const postMat=ownedMat('#4a5b4b',.78);
   const railMat=ownedMat('#7a8a75',.82);
+  const capMat=ownedMat('#263630',.56,.12);
   const posts=[];
   for(let x=-5.35;x<=5.36;x+=1.05){
     if(Math.abs(x)<.95)continue;posts.push([x,-4.12]);
@@ -551,7 +552,7 @@ function addCompoundFence(parent) {
   // Open entrance gate with two illuminated masonry pillars.
   for(const x of [-.96,.96]){
     addBox(parent,.28,1.15,.28,x,.35,4.12,concrete);
-    addBox(parent,.38,.12,.38,x,.98,4.12,fascia);
+    addBox(parent,.38,.12,.38,x,.98,4.12,capMat);
     const light=new THREE.Mesh(new THREE.SphereGeometry(.075,10,8),new THREE.MeshBasicMaterial({color:'#d9f1ad'}));
     light.position.set(x,1.08,4.12);parent.add(light);
   }
@@ -559,7 +560,8 @@ function addCompoundFence(parent) {
 
 function addBollard(parent,x,z) {
   const metal=ownedMat('#394b4a',.38,.7);
-  addBox(parent,.28,.11,.28,x,.055,z,fascia,false);
+  const base=ownedMat('#263630',.56,.12);
+  addBox(parent,.28,.11,.28,x,.055,z,base,false);
   const body=new THREE.Mesh(new THREE.CylinderGeometry(.075,.095,.62,10),metal);
   body.position.set(x,.39,z);body.castShadow=true;parent.add(body);
   const glow=new THREE.Mesh(new THREE.SphereGeometry(.095,10,8),new THREE.MeshBasicMaterial({color:'#e4f3c2'}));
@@ -567,6 +569,7 @@ function addBollard(parent,x,z) {
 }
 
 function buildKokopoCompound() {
+  const concrete=ownedMat('#b5bbb0',.96);
   addTerrainBackdrop(modelRoot);
   addBox(modelRoot,11.2,.22,8.7,0,-.17,0,groundMat);
   // Subtle perimeter kerb creates a raised site pad.
