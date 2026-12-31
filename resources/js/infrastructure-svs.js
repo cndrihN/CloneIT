@@ -55,6 +55,7 @@ const canvas = byId('infra-model-canvas');
 const modelWrap = canvas.parentElement;
 let renderer, camera, scene, controls, modelRoot, animatedPath, signalDots = [], resizeObserver;
 let autoRotate = true;
+let autoRotateBeforeInterior = true;
 const clock = new THREE.Clock();
 
 function mat(color, roughness = .7, metalness = 0) {
@@ -313,7 +314,12 @@ function makeLabel(textValue, color = '#dce8df', background = '#1c2a20') {
   ctx.fill();
   ctx.globalAlpha=1;
   ctx.fillStyle=color;
-  ctx.font='700 42px Arial, sans-serif';
+  let fontSize=42;
+  ctx.font='700 '+fontSize+'px Arial, sans-serif';
+  while(ctx.measureText(textValue).width>458 && fontSize>22){
+    fontSize-=2;
+    ctx.font='700 '+fontSize+'px Arial, sans-serif';
+  }
   ctx.textAlign='center';
   ctx.textBaseline='middle';
   ctx.fillText(textValue,256,66);
@@ -598,7 +604,7 @@ function buildKokopoCompound() {
   addBollard(modelRoot,-1.48,3.42);
   addBollard(modelRoot,1.48,3.42);
   const sign=makeLabel('SVS KOKOPO · BRANCH SITE','#f1f6ee','#1b3026');
-  sign.scale.set(3.35,.72,1);sign.position.set(-3.1,1.2,4.2);modelRoot.add(sign);
+  sign.scale.set(3.1,.66,1);sign.position.set(-2.2,1.05,4.18);modelRoot.add(sign);
 }
 
 function clearModel() {
@@ -674,12 +680,18 @@ function setInteriorMode(open,animate=true) {
   roofMat.transparent=interiorMode;roofMat.opacity=interiorMode?.08:1;roofMat.depthWrite=!interiorMode;roofMat.needsUpdate=true;
   glassMat.transparent=interiorMode;glassMat.opacity=interiorMode?.35:1;glassMat.depthWrite=!interiorMode;glassMat.needsUpdate=true;
   if(interiorMode) {
+    autoRotateBeforeInterior=autoRotate;
     autoRotate=false;controls.autoRotate=false;
     byId('infra-rotate-toggle').classList.remove('active');
     byId('infra-rotate-toggle').textContent='Auto rotation: off';
-    animateCameraTo(activeSite.building==='office'?[0.2,3.4,9.1]:[0.1,2.05,7.3],activeSite.building==='office'?[0,2.0,-.2]:[0,1.3,-.1],animate?1500:0);
+    // Move the inspection camera inside the building so the front door does not block the equipment.
+    animateCameraTo(activeSite.building==='office'?[0.15,3.05,1.38]:[0.1,1.95,1.38],activeSite.building==='office'?[0,2.0,-.55]:[0,1.15,-.55],animate?1500:0);
   } else {
-    animateCameraTo([10,8,12],[0,2.2,0],animate?1200:0);
+    autoRotate=autoRotateBeforeInterior;
+    controls.autoRotate=autoRotate;
+    byId('infra-rotate-toggle').classList.toggle('active',autoRotate);
+    byId('infra-rotate-toggle').textContent='Auto rotation: '+(autoRotate?'on':'off');
+    animateCameraTo([10.8,8.2,12.8],[0,1.9,0],animate?1200:0);
   }
   byId('infra-explore-interior').textContent=interiorMode?'Exterior view':'Explore interior';
   byId('infra-explore-interior').classList.toggle('active',interiorMode);
