@@ -1635,7 +1635,7 @@ async function initializeSatelliteMap() {
           world.controls.maxPolarAngle=.12;
           world.camera.position.set(world.controls.target.x,world.controls.target.y+world.cameraDistance,world.controls.target.z+.01);
         }else{
-          world.controls.maxPolarAngle=Math.PI*.485;
+          world.controls.maxPolarAngle=Math.PI*.492;
           world.camera.position.set(world.controls.target.x+world.cameraDistance*.46,world.controls.target.y+world.cameraDistance*.72,world.controls.target.z+world.cameraDistance*.72);
         }
         world.controls.update();
@@ -1809,7 +1809,9 @@ function worldMercatorBounds(map,siteId='all'){
     width:SVS_WORLD_SIZE,depth:SVS_WORLD_SIZE,horizontalScale,
     // Slightly stronger relief at national scale keeps PNG's central range,
     // volcanic ridges and coastal highlands legible from the eagle-eye view.
-    verticalScale:horizontalScale*5.6,
+    // Moderate relief exaggeration preserves the PNG mountain ranges while
+    // keeping comparatively flat towns from looking like steep hill fields.
+    verticalScale:horizontalScale*2.4,
     groundWidthMeters:span*Math.cos(centerLat*Math.PI/180),
     centerLng:centerX/SVS_MERCATOR_RADIUS*180/Math.PI,centerLat
   };
@@ -1876,24 +1878,37 @@ async function loadSVSTerrariumTiles(bounds,map,token,zoomOverride=null){
     const key=zoom+'/'+x+'/'+y;
     if(!svsTerrariumTileCache.has(key))requests.push({x,y,key});
   }
+  let failedTiles=0;
+  const failedTileKeys=[];
   for(let i=0;i<requests.length;i+=12){
-    await Promise.all(requests.slice(i,i+12).map(async tile=>{
+    await Promise.allSettled(requests.slice(i,i+12).map(async tile=>{
       if(token!==svsWorldBuildToken)return;
-      const url='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/'+zoom+'/'+tile.x+'/'+tile.y+'.png';
-      const response=await fetchSVSWorldTile(url,18000);
-      if(!response.ok)throw new Error('AWS Terrarium tile request failed ('+response.status+') for '+tile.key);
-      const bitmap=await createImageBitmap(await response.blob());
-      const canvas=document.createElement('canvas');
-      canvas.width=bitmap.width;canvas.height=bitmap.height;
-      const ctx=canvas.getContext('2d',{willReadFrequently:true});
-      ctx.drawImage(bitmap,0,0);
-      const image=ctx.getImageData(0,0,bitmap.width,bitmap.height);
-      svsTerrariumTileCache.set(tile.key,{width:bitmap.width,height:bitmap.height,data:image.data});
-      bitmap.close?.();
+      try{
+        const url='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/'+zoom+'/'+tile.x+'/'+tile.y+'.png';
+        const response=await fetchSVSWorldTile(url,12000);
+        if(!response.ok)throw new Error('AWS Terrarium tile request failed ('+response.status+')');
+        const bitmap=await createImageBitmap(await response.blob());
+        const tileCanvas=document.createElement('canvas');
+        tileCanvas.width=bitmap.width;tileCanvas.height=bitmap.height;
+        const ctx=tileCanvas.getContext('2d',{willReadFrequently:true});
+        ctx.drawImage(bitmap,0,0);
+        const image=ctx.getImageData(0,0,bitmap.width,bitmap.height);
+        svsTerrariumTileCache.set(tile.key,{width:bitmap.width,height:bitmap.height,data:image.data});
+        bitmap.close?.();
+      }catch(error){
+        failedTiles++;
+        if(failedTileKeys.length<8)failedTileKeys.push(tile.key);
+        // Missing tiles fall back to MapLibre's live DEM query at sample time.
+        // A single timeout must not cancel the entire 3D world build.
+        console.warn('SVS elevation tile unavailable; using live terrain fallback for '+tile.key,error?.message||error);
+      }
     }));
   }
-  if(token!==svsWorldBuildToken)return {zoom,loaded:0,tiles:totalTiles};
-  return {zoom,loaded:requests.length,tiles:totalTiles};
+  if(token!==svsWorldBuildToken)return {zoom,loaded:0,tiles:totalTiles,failed:requests.length};
+  return {
+    zoom,loaded:requests.length-failedTiles,tiles:totalTiles,
+    failed:failedTiles,failedKeys:failedTileKeys
+  };
 }
 
 const svsSatelliteBitmapCache=new Map();
@@ -1925,27 +1940,51 @@ async function loadSVSSatelliteTexture(bounds,token,preferredZoom=null,maxTiles=
   ctx.fillStyle='#607a73';ctx.fillRect(0,0,canvas.width,canvas.height);
   const tiles=[];
   for(let x=range.minX;x<=range.maxX;x++)for(let y=range.minY;y<=range.maxY;y++)tiles.push({x,y,key:zoom+'/'+x+'/'+y});
+  let failedTiles=0;
+  const failedTileKeys=[];
   for(let i=0;i<tiles.length;i+=12){
-    await Promise.all(tiles.slice(i,i+12).map(async tile=>{
+    await Promise.allSettled(tiles.slice(i,i+12).map(async tile=>{
       if(token!==svsWorldBuildToken)return;
-      let bitmap=svsSatelliteBitmapCache.get(tile.key);
-      if(!bitmap){
-        const url='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/'+zoom+'/'+tile.y+'/'+tile.x;
-        const response=await fetchSVSWorldTile(url,18000);
-        if(!response.ok)throw new Error('Esri imagery tile request failed ('+response.status+') for '+tile.key);
-        bitmap=await createImageBitmap(await response.blob());
-        svsSatelliteBitmapCache.set(tile.key,bitmap);
-        if(svsSatelliteBitmapCache.size>700){
-          const oldest=svsSatelliteBitmapCache.keys().next().value;
-          svsSatelliteBitmapCache.get(oldest)?.close?.();
-          svsSatelliteBitmapCache.delete(oldest);
+      try{
+        let bitmap=svsSatelliteBitmapCache.get(tile.key);
+        if(!bitmap){
+          const urls=[
+            'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/'+zoom+'/'+tile.y+'/'+tile.x,
+            'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/'+zoom+'/'+tile.y+'/'+tile.x
+          ];
+          let lastError=null;
+          for(const url of urls){
+            try{
+              const response=await fetchSVSWorldTile(url,12000);
+              if(!response.ok)throw new Error('Esri imagery tile returned HTTP '+response.status);
+              bitmap=await createImageBitmap(await response.blob());
+              break;
+            }catch(error){lastError=error;}
+          }
+          if(!bitmap)throw lastError||new Error('No satellite tile source responded.');
+          svsSatelliteBitmapCache.set(tile.key,bitmap);
+          if(svsSatelliteBitmapCache.size>700){
+            const oldest=svsSatelliteBitmapCache.keys().next().value;
+            svsSatelliteBitmapCache.get(oldest)?.close?.();
+            svsSatelliteBitmapCache.delete(oldest);
+          }
         }
+        ctx.drawImage(bitmap,(tile.x-range.minX)*256,(tile.y-range.minY)*256,256,256);
+      }catch(error){
+        failedTiles++;
+        if(failedTileKeys.length<8)failedTileKeys.push(tile.key);
+        // Keep the prefilled terrain tone for a missed tile rather than
+        // rejecting the complete satellite mosaic or exposing a black patch.
+        console.warn('SVS satellite tile unavailable; retaining terrain fallback for '+tile.key,error?.message||error);
       }
-      ctx.drawImage(bitmap,(tile.x-range.minX)*256,(tile.y-range.minY)*256,256,256);
     }));
   }
   if(token!==svsWorldBuildToken)return null;
-  return {canvas,zoom,minX:range.minX,minY:range.minY,columns:range.columns,rows:range.rows,tiles:tiles.length};
+  return {
+    canvas,zoom,minX:range.minX,minY:range.minY,
+    columns:range.columns,rows:range.rows,tiles:tiles.length,
+    failed:failedTiles,failedKeys:failedTileKeys
+  };
 }
 
 function svsSatelliteTextureUV(imagery,lng,lat){
@@ -2063,7 +2102,9 @@ async function fetchSVSBuildingFootprints(site,token){
     'way["building"](around:2200,'+site.lat+','+site.lng+');'+
     'way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|track|path|footway|cycleway)$"](around:4200,'+site.lat+','+site.lng+');'+
     ');out tags geom;';
-  const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+  // Prefer CORS-enabled public instances; the former primary endpoint often
+  // blocks browser-origin requests and forces a slow retry for each site.
+  const endpoints=['https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
   let lastError=null;
   for(const endpoint of endpoints){
     if(token!==svsWorldBuildToken)return [];
@@ -2440,7 +2481,9 @@ function makeSVSOceanTexture(){
 }
 
 function addSVSOceanSurface(world,parent,bounds){
-  const extent=Math.max(bounds.width,bounds.depth)*14;
+  // Keep a broad coastal horizon without letting an oversized sea plane
+  // dominate the view when the camera is tilted close to street or water level.
+  const extent=Math.max(bounds.width,bounds.depth)*3.2;
   const texture=makeSVSOceanTexture();
   const material=new THREE.MeshStandardMaterial({map:texture,color:'#b8d5da',roughness:.38,metalness:.12,side:THREE.DoubleSide});
   const ocean=new THREE.Mesh(new THREE.PlaneGeometry(extent,extent),material);
@@ -2856,7 +2899,9 @@ async function fetchSVSViewportMapFeatures(lng,lat,radius,token){
     'way["building"](around:'+buildingRadius+','+lat+','+lng+');'+
     'way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|track|path|footway|cycleway)$"](around:'+roadRadius+','+lat+','+lng+');'+
     ');out tags geom;';
-  const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+  // Prefer CORS-enabled public instances; the former primary endpoint often
+  // blocks browser-origin requests and forces a slow retry for each site.
+  const endpoints=['https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
   let lastError=null;
   for(const endpoint of endpoints){
     if(token!==svsWorldBuildToken)return [];
@@ -3112,7 +3157,7 @@ function initializeSVSGameWorld(){
   const fill=new THREE.DirectionalLight('#85c6e8',.62);
   fill.position.set(190,130,-180);scene.add(fill);
 
-  const camera=new THREE.PerspectiveCamera(48,1,.00005,30000);
+  const camera=new THREE.PerspectiveCamera(48,1,.004,6000);
   const controls=new OrbitControls(camera,canvas);
   controls.enableDamping=true;
   controls.dampingFactor=.075;
@@ -3128,8 +3173,8 @@ function initializeSVSGameWorld(){
     TWO:THREE.TOUCH.DOLLY_PAN
   };
   controls.minPolarAngle=.08;
-  controls.maxPolarAngle=Math.PI*.485;
-  controls.minDistance=18;
+  controls.maxPolarAngle=Math.PI*.492;
+  controls.minDistance=.008;
   controls.maxDistance=1400;
   controls.screenSpacePanning=true;
   controls.listenToKeyEvents(window);
@@ -3214,6 +3259,23 @@ function initializeSVSGameWorld(){
       beam.geometry.computeBoundingSphere();
     });
     renderer.render(scene,camera);
+  });
+
+  canvas.addEventListener('webglcontextlost',event=>{
+    event.preventDefault();
+    const status=byId('infra-map-status');
+    if(status){
+      status.dataset.state='warning';
+      status.textContent='3D graphics paused by the browser. Restoring the satellite terrain renderer…';
+    }
+  });
+  canvas.addEventListener('webglcontextrestored',()=>{
+    world.resize?.();
+    const status=byId('infra-map-status');
+    if(status&&world.isBuilt){
+      status.dataset.state='ready';
+      refreshSVSCachedWorldStatus(world);
+    }
   });
 
   const resize=()=>{
@@ -3309,10 +3371,10 @@ function focusSVSWorldSite(id='all',animate=true){
     );
     const direction=new THREE.Vector3(.58,.72,.49).normalize();
     position=target.clone().add(direction.multiplyScalar(world.cameraDistance*.82));
-    world.controls.minDistance=Math.max(.0004,world.bounds.horizontalScale*45);
+    world.controls.minDistance=Math.max(.008,world.bounds.horizontalScale*22);
     world.controls.maxDistance=world.cameraDistance*3.1;
-    world.controls.maxPolarAngle=Math.PI*.485;
-    world.camera.near=Math.max(.00004,world.bounds.horizontalScale*.08);
+    world.controls.maxPolarAngle=Math.PI*.492;
+    world.camera.near=Math.max(.004,world.bounds.horizontalScale*.22);
   }else{
     const marker=world.sitePositions[svsWorldActiveSite];
     if(!marker){console.warn('SVS site marker unavailable:',svsWorldActiveSite);return;}
@@ -3329,12 +3391,12 @@ function focusSVSWorldSite(id='all',animate=true){
       (2*Math.tan(halfFov));
     const direction=new THREE.Vector3(.58,.76,.52).normalize();
     position=target.clone().add(direction.multiplyScalar(focusDistance));
-    world.controls.minDistance=Math.max(.0004,world.bounds.horizontalScale*80);
+    world.controls.minDistance=Math.max(.008,world.bounds.horizontalScale*9);
     world.controls.maxDistance=world.cameraDistance*2.4;
     world.controls.maxPolarAngle=Math.PI*.49;
-    world.camera.near=Math.max(.000025,world.bounds.horizontalScale*.06);
+    world.camera.near=Math.max(.004,world.bounds.horizontalScale*.22);
   }
-  world.camera.far=30000;
+  world.camera.far=6000;
   world.camera.updateProjectionMatrix();
   animateSVSWorldCamera(world,position,target,animate);
 }
@@ -3367,7 +3429,7 @@ function tiltSVSWorld(delta){
   if(!world)return;
   const offset=world.camera.position.clone().sub(world.controls.target);
   const spherical=new THREE.Spherical().setFromVector3(offset);
-  spherical.phi=THREE.MathUtils.clamp(spherical.phi+delta,.055,Math.PI*.49);
+  spherical.phi=THREE.MathUtils.clamp(spherical.phi+delta,.055,Math.PI*.492);
   offset.setFromSpherical(spherical);
   world.camera.position.copy(world.controls.target).add(offset);
   world.controls.update();
