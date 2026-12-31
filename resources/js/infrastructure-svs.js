@@ -572,7 +572,7 @@ function selectSite(id, moveMap = true) {
   });
   const mapInstance=satelliteMapInstance || window.svsMap;
   if (moveMap && mapInstance) {
-    mapInstance.flyTo({center:[site.lng,site.lat],zoom:13.2,pitch:62,bearing:-18,duration:1300});
+    mapInstance.flyTo({center:[site.lng,site.lat],zoom:15.8,pitch:66,bearing:-18,duration:1500});
   }
 }
 document.querySelectorAll('[data-site]').forEach(button => button.addEventListener('click',() => selectSite(button.dataset.site)));
@@ -589,11 +589,13 @@ async function initializeSatelliteMap() {
   const mapStatus=byId('infra-map-status');
   const mapContainer=byId('infra-map');
   try {
-    const maplibregl=await import('https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs');
     const map=new maplibregl.Map({
       container:'infra-map',
       center:[147.25,-5.35],
       zoom:4.85,
+      minZoom:3.5,
+      maxZoom:22,
+      maxPitch:82,
       pitch:54,
       bearing:-17,
       antialias:true,
@@ -606,7 +608,9 @@ async function initializeSatelliteMap() {
             type:'raster',
             tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
             tileSize:256,
-            maxzoom:19,
+            maxzoom:23,
+            attribution:
+            rasterResampling:'linear',
             attribution:'Imagery © Esri, Maxar, Earthstar Geographics; place and building data © OpenStreetMap contributors / OpenFreeMap and contributors'
           },
           terrainSource:{
@@ -616,10 +620,25 @@ async function initializeSatelliteMap() {
             maxzoom:15,
             encoding:'terrarium',
             attribution:'Terrain © AWS Elevation Tiles / Mapzen'
+          },
+          terrainShadeSource:{
+            type:'raster-dem',
+            tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+            tileSize:256,
+            maxzoom:15,
+            encoding:'terrarium',
+            attribution:'Terrain shading © AWS Elevation Tiles / Mapzen'
           }
         },
         layers:[
-          {id:'satellite-imagery',type:'raster',source:'satellite',paint:{'raster-opacity':1}}
+          {id:'satellite-imagery',type:'raster',source:'satellite',paint:{
+            'raster-opacity':1,
+            'raster-fade-duration':0,
+            'raster-contrast':0.06,
+            'raster-saturation':0.04,
+            'raster-brightness-min':0.015,
+            'raster-brightness-max':0.985
+          }}
         ]
       }
     });
@@ -634,9 +653,48 @@ async function initializeSatelliteMap() {
       satelliteMapInstance=map;
       window.svsMap=map;
       try {
-        map.setTerrain({source:'terrainSource',exaggeration:1.25});
+        map.setTerrain({source:'terrainSource',exaggeration:1.65});
       } catch(terrainError) {
         console.warn('SVS terrain layer unavailable:',terrainError);
+      }
+
+      try {
+        map.addLayer({
+          id:'svs-terrain-hillshade',
+          type:'hillshade',
+          source:'terrainShadeSource',
+          paint:{
+            'hillshade-illumination-direction':315,
+            'hillshade-illumination-altitude':42,
+            'hillshade-exaggeration':0.38,
+            'hillshade-shadow-color':'#263b35',
+            'hillshade-highlight-color':'#edf4df',
+            'hillshade-accent-color':'#728b78'
+          }
+        });
+      } catch(hillshadeError) {
+        console.warn('SVS hillshade layer unavailable:',hillshadeError);
+      }
+
+      try {
+        map.setSky({
+          'sky-color':'#8fc8f1',
+          'sky-horizon-blend':0.42,
+          'horizon-color':'#eaf3ef',
+          'horizon-fog-blend':0.22,
+          'fog-color':'#d5e3e5',
+          'fog-ground-blend':0.12,
+          'atmosphere-blend':['interpolate',['linear'],['zoom'],0,1,7,0.85,11,0.25,14,0]
+        });
+        map.setFog({
+          range:[0.8,10],
+          color:'#dce9e8',
+          'horizon-blend':0.16,
+          'space-color':'#14283a',
+          'star-intensity':0
+        });
+      } catch(atmosphereError) {
+        console.warn('SVS atmospheric sky/fog unavailable:',atmosphereError);
       }
 
       map.addSource('osm-fallback',{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© OpenStreetMap contributors'});
@@ -680,26 +738,84 @@ async function initializeSatelliteMap() {
         paint:{'line-color':'#68c4e8','line-width':['interpolate',['linear'],['zoom'],7,1,15,3.2],'line-opacity':.82}
       });
       map.addLayer({
+        id:'svs-road-casing',
+        source:'openfreemap',
+        'source-layer':'transportation',
+        type:'line',
+        minzoom:9,
+        layout:{'line-cap':'round','line-join':'round'},
+        paint:{
+          'line-color':'rgba(24,38,35,.78)',
+          'line-width':['interpolate',['linear'],['zoom'],9,.8,13,1.8,17,5.2,20,8],
+          'line-opacity':.58
+        }
+      });
+      map.addLayer({
         id:'svs-roads',
         source:'openfreemap',
         'source-layer':'transportation',
         type:'line',
-        minzoom:10,
-        paint:{'line-color':'#f1d4a8','line-width':['interpolate',['linear'],['zoom'],10,.35,16,2.2],'line-opacity':.58}
+        minzoom:9,
+        layout:{'line-cap':'round','line-join':'round'},
+        paint:{
+          'line-color':['match',['get','class'],
+            'motorway','#f3c27d',
+            'trunk','#f5d19a',
+            'primary','#f5d9a6',
+            'secondary','#f1e2bd',
+            'tertiary','#e8e3d4',
+            'minor','#e3e2d8',
+            'service','#d9ddd3',
+            '#e8e4d8'
+          ],
+          'line-width':['interpolate',['linear'],['zoom'],
+            9,.35,12,.8,15,1.65,18,3.2,20,4.2
+          ],
+          'line-opacity':.96
+        }
       });
       map.addLayer({
         id:'svs-3d-buildings',
         source:'openfreemap',
         'source-layer':'building',
         type:'fill-extrusion',
-        minzoom:13.5,
-        filter:['any',['has','render_height'],['has','height'],['has','building:levels']],
+        minzoom:13.2,
+        filter:['any',['has','render_height'],['has','height'],['has','building:levels'],['has','levels']],
         paint:{
-          'fill-extrusion-color':'#a8b6a0',
-          'fill-extrusion-height':['to-number',['coalesce',['get','render_height'],['get','height'],['*',['to-number',['get','building:levels'],1],3]],0],
+          'fill-extrusion-color':['match',['get','building'],
+            'industrial','#8f9b91',
+            'warehouse','#9aa79a',
+            'commercial','#c6c7b5',
+            'retail','#c7c4b2',
+            'apartments','#b7c1b0',
+            'house','#c8cbb7',
+            'residential','#c4c8b7',
+            '#aebcae'
+          ],
+          'fill-extrusion-height':['to-number',['coalesce',['get','render_height'],['get','height'],['*',['to-number',['coalesce',['get','building:levels'],['get','levels'],1]],3]],3],
           'fill-extrusion-base':['to-number',['coalesce',['get','render_min_height'],['get','min_height'],0],0],
-          'fill-extrusion-opacity':.86,
+          'fill-extrusion-opacity':.94,
           'fill-extrusion-vertical-gradient':true
+        }
+      });
+      map.addLayer({
+        id:'svs-road-labels',
+        source:'openfreemap',
+        'source-layer':'transportation_name',
+        type:'symbol',
+        minzoom:14.2,
+        layout:{
+          'symbol-placement':'line',
+          'text-field':['coalesce',['get','name:en'],['get','name']],
+          'text-font':['Noto Sans Regular'],
+          'text-size':['interpolate',['linear'],['zoom'],14,9,18,12,21,14],
+          'text-max-angle':35,
+          'text-padding':3
+        },
+        paint:{
+          'text-color':'#fff8dc',
+          'text-halo-color':'rgba(22,32,28,.92)',
+          'text-halo-width':1.5
         }
       });
 
@@ -786,7 +902,7 @@ async function initializeSatelliteMap() {
       } else {
         const site=sites[id];
         selectSite(id,false);
-        map.flyTo({center:[site.lng,site.lat],zoom:15.5,pitch:65,bearing:-18,duration:1300});
+        map.flyTo({center:[site.lng,site.lat],zoom:16.4,pitch:68,bearing:-18,duration:1600});
       }
     }));
     byId('infra-map-tilt').addEventListener('click',()=>{
