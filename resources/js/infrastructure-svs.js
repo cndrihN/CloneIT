@@ -1952,8 +1952,8 @@ function initializeSVSGameWorld(){
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
   const scene=new THREE.Scene();
   scene.fog=new THREE.FogExp2('#b7d0d1',.00072);
-  const camera=new THREE.PerspectiveCamera(55,1,.5,1400);
-  camera.position.set(0,520,700);
+  const camera=new THREE.PerspectiveCamera(50,1,.5,2200);
+  camera.position.set(250,420,90);
   scene.add(new THREE.HemisphereLight('#e6f4ff','#445d42',1.6));
   const sun=new THREE.DirectionalLight('#fff1d7',3.1);
   sun.position.set(-150,260,170);sun.castShadow=true;
@@ -1963,7 +1963,7 @@ function initializeSVSGameWorld(){
   const fill=new THREE.DirectionalLight('#8ec8e8',.75);fill.position.set(210,120,-190);scene.add(fill);
 
   // Deep blue sky dome with a luminous tropical horizon and distant stars.
-  const sky=new THREE.Mesh(new THREE.SphereGeometry(780,32,20),new THREE.ShaderMaterial({
+  const sky=new THREE.Mesh(new THREE.SphereGeometry(2400,48,32),new THREE.ShaderMaterial({
     side:THREE.BackSide,depthWrite:false,
     vertexShader:'varying vec3 vSkyPosition; void main(){vec4 worldPosition=modelMatrix*vec4(position,1.0);vSkyPosition=worldPosition.xyz;gl_Position=projectionMatrix*viewMatrix*worldPosition;}',
     fragmentShader:'varying vec3 vSkyPosition; void main(){float h=normalize(vSkyPosition).y;vec3 horizon=vec3(0.69,0.84,0.88);vec3 upper=vec3(0.17,0.39,0.57);vec3 zenith=vec3(0.055,0.14,0.25);vec3 col=mix(horizon,upper,smoothstep(-0.08,0.64,h));col=mix(col,zenith,smoothstep(0.52,1.0,h));gl_FragColor=vec4(col,1.0);}'
@@ -2113,7 +2113,7 @@ function focusSVSWorldSite(id){
   if(!svsGameWorld)return;
   const world=svsGameWorld,controls=world.controls,camera=world.camera;
   if(id==='all'||!svsWorldSitePositions[id]){
-    controls.target.set(0,8,0);camera.position.set(0,520,700);
+    controls.target.set(0,8,0);camera.position.set(250,420,90);
     byId('infra-world-focus-label').textContent='PAPUA NEW GUINEA · REGIONAL OVERVIEW';
   }else{
     const pos=svsWorldSitePositions[id],height=svsWorldHeight(pos.x,pos.z);
