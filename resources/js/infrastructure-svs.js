@@ -3104,7 +3104,7 @@ async function loadSVSViewportDetail(world,snapshot){
   const token=null;
   world.viewportFeatureKey=snapshot.areaKey;
   const compact=window.matchMedia('(max-width:760px)').matches||(navigator.hardwareConcurrency||8)<6;
-  const maxImageryTiles=compact?128:192;
+  const maxImageryTiles=Number.isFinite(snapshot.maxImageryTiles)?snapshot.maxImageryTiles:(compact?128:192);
   const [demResult,imageryResult]=await Promise.allSettled([
     loadSVSTerrariumTiles(snapshot.bounds,satelliteMapInstance,token,snapshot.demZoom),
     loadSVSSatelliteTexture(snapshot.bounds,token,snapshot.zoom,maxImageryTiles)
@@ -3202,9 +3202,12 @@ function ensureSVSSiteFocusDetail(siteId){
   // Always load a georeferenced city mosaic for the selected installation.
   // This avoids relying on a country-scale camera snapshot and guarantees
   // that the first Lae/Kokopo/Hagen view has real local satellite imagery.
-  const patchWidth=16000;
+  // Keep the focused-site patch close to the actual 6.5 km camera footprint.
+  // A 12 km square with z14 DEM and a 64-tile imagery budget gives all three
+  // cities a complete high-detail mosaic without a large sequential tile queue.
+  const patchWidth=12000;
   const bounds=makeSVSWorldBounds(site.lng,site.lat,patchWidth,4.2);
-  const zoom=15,demZoom=15;
+  const zoom=15,demZoom=14;
   const range=svsTileRangeForBounds(bounds,zoom);
   const areaKey='site-focus:'+site.id+':'+zoom+':'+range.minX+':'+range.minY+':'+range.maxX+':'+range.maxY;
   if(world.visibleDetailKey===areaKey||world.pendingSiteDetailRequest===areaKey)return;
@@ -3213,7 +3216,7 @@ function ensureSVSSiteFocusDetail(siteId){
   world.visibleDetailText='Loading '+site.starlinkLabel+' local satellite imagery · Esri zoom '+zoom+'…';
   refreshSVSCachedWorldStatus(world);
   loadSVSViewportDetail(world,{
-    center:{lng:site.lng,lat:site.lat},patchWidth,zoom,demZoom,bounds,areaKey,
+    center:{lng:site.lng,lat:site.lat},patchWidth,zoom,demZoom,bounds,areaKey,maxImageryTiles:64,
     radius:Math.min(2600,Math.max(850,patchWidth*.62))
   }).catch(error=>{
     console.warn('SVS site-focus satellite detail failed:',site.id,error);
