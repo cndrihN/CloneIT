@@ -107,26 +107,111 @@ function addRouterRack(parent, x, z, hub = false) {
   return rack;
 }
 function addHouse(parent) {
-  addBox(parent, 5.1, 2.8, 4.2, 0, 1.47, 0, wallMat);
+  const facade=ownedMat('#d9ded1',.92);
+  const shadedFacade=ownedMat('#aeb9ad',.94);
+  const fascia=ownedMat('#202b28',.62,.12);
+  const windowFrame=ownedMat('#e9ede4',.48,.08);
+  const concrete=ownedMat('#aeb8ad',.96);
+  const timber=ownedMat('#755b43',.78);
+  const warmMetal=ownedMat('#aebbb4',.34,.65);
+  const darkGlass=new THREE.MeshPhysicalMaterial({color:'#416d70',roughness:.18,metalness:.28,transmission:.08});
+  modelOwnedMaterials.push(darkGlass);
+
+  // Main masonry shell and raised foundation.
+  addBox(parent,5.12,2.82,4.24,0,1.48,0,wallMat);
+  addBox(parent,5.3,.24,4.42,0,.16,0,shadedFacade);
+  addBox(parent,5.42,.12,4.55,0,.045,0,concrete,false);
+  addBox(parent,5.22,.1,4.32,0,2.83,0,trimMat,false);
+
   // Front and rear gable ends.
-  const gableShape = new THREE.Shape();
-  gableShape.moveTo(-2.55,0); gableShape.lineTo(0,1.48); gableShape.lineTo(2.55,0); gableShape.closePath();
-  const gableGeo = new THREE.ShapeGeometry(gableShape);
-  for (const z of [-2.11,2.11]) {
-    const gable = new THREE.Mesh(gableGeo, wallMat);
-    gable.position.set(0,2.87,z);
-    if (z < 0) gable.rotation.y = Math.PI;
-    parent.add(gable);
+  const gableShape=new THREE.Shape();
+  gableShape.moveTo(-2.56,0);gableShape.lineTo(0,1.48);gableShape.lineTo(2.56,0);gableShape.closePath();
+  const gableGeo=new THREE.ShapeGeometry(gableShape);
+  for(const z of [-2.13,2.13]){
+    const gable=new THREE.Mesh(gableGeo,facade);
+    gable.position.set(0,2.84,z);
+    if(z<0)gable.rotation.y=Math.PI;
+    gable.castShadow=true;gable.receiveShadow=true;parent.add(gable);
+    // Gable bargeboards frame the roof silhouette.
+    for(const side of [-1,1]){
+      const beam=new THREE.Mesh(new THREE.BoxGeometry(3.36,.105,.105),fascia);
+      beam.position.set(side*1.32,3.59,z+(z>0?.035:-.035));
+      beam.rotation.z=side===-1?.49:-.49;
+      beam.castShadow=true;parent.add(beam);
+    }
   }
-  const roofLeft = new THREE.Mesh(new THREE.BoxGeometry(3.05,.16,4.6), roofMat);
-  roofLeft.position.set(-1.33,3.54,0); roofLeft.rotation.z = .49; roofLeft.castShadow = true; parent.add(roofLeft);
-  const roofRight = new THREE.Mesh(new THREE.BoxGeometry(3.05,.16,4.6), roofMat);
-  roofRight.position.set(1.33,3.54,0); roofRight.rotation.z = -.49; roofRight.castShadow = true; parent.add(roofRight);
-  // Front windows and door, kept simple and architectural.
-  addBox(parent,.82,.78,.08,-1.45,1.75,2.16,glassMat,false);
-  addBox(parent,.82,.78,.08,1.45,1.75,2.16,glassMat,false);
-  addBox(parent,.9,1.92,.1,0,.98,2.18,darkMat,false);
+
+  // Dark standing-seam roof with eaves, ridge cap and fine seam ribs.
+  const roofLeft=new THREE.Mesh(new THREE.BoxGeometry(3.18,.19,4.72),roofMat);
+  roofLeft.position.set(-1.34,3.56,0);roofLeft.rotation.z=.49;roofLeft.castShadow=true;roofLeft.receiveShadow=true;parent.add(roofLeft);
+  const roofRight=new THREE.Mesh(new THREE.BoxGeometry(3.18,.19,4.72),roofMat);
+  roofRight.position.set(1.34,3.56,0);roofRight.rotation.z=-.49;roofRight.castShadow=true;roofRight.receiveShadow=true;parent.add(roofRight);
+  const ridge=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,4.82,10),fascia);
+  ridge.rotation.x=Math.PI/2;ridge.position.set(0,4.21,0);parent.add(ridge);
+  for(const side of [-1,1]){
+    for(let seam=0;seam<7;seam++){
+      const x=side*(.24+seam*.39);
+      const rib=new THREE.Mesh(new THREE.BoxGeometry(.026,.035,4.62),fascia);
+      rib.position.set(x,4.19-Math.abs(x)*.49,0);
+      rib.rotation.z=-side*.49;
+      rib.castShadow=true;parent.add(rib);
+    }
+    const gutter=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,4.78,10),warmMetal);
+    gutter.rotation.x=Math.PI/2;gutter.position.set(side*2.88,2.95,0);parent.add(gutter);
+    const downpipe=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,2.75,9),warmMetal);
+    downpipe.position.set(side*2.83,1.48,1.92);parent.add(downpipe);
+  }
+
+  // Front entrance porch, canopy and two support columns.
+  addBox(parent,2.15,.15,1.12,0,2.73,2.73,roofMat);
+  addBox(parent,2.28,.1,1.18,0,2.82,2.72,fascia);
+  for(const x of [-.92,.92]){
+    addBox(parent,.16,2.65,.16,x,1.36,3.16,windowFrame);
+    addBox(parent,.22,.14,.22,x,.13,3.16,concrete,false);
+    addBox(parent,.22,.12,.22,x,2.68,3.16,concrete,false);
+  }
+  addBox(parent,1.05,.18,1.32,0,.11,2.78,concrete,false);
+  addBox(parent,1.2,.14,.48,0,.055,3.52,concrete,false);
+
+  // Recessed front door with casing, transom and handle.
+  addBox(parent,1.04,2.02,.12,0,1.05,2.19,darkMat,false);
+  addBox(parent,1.16,2.15,.09,0,1.11,2.16,windowFrame,false);
+  addBox(parent,.82,1.78,.055,0,1.05,2.255,darkMat,false);
+  addBox(parent,.22,.34,.035,.25,1.42,2.292,warmMetal,false);
+  const knob=new THREE.Mesh(new THREE.SphereGeometry(.045,12,10),warmMetal);
+  knob.position.set(.32,.98,2.32);parent.add(knob);
+  addBox(parent,1.12,.32,.07,0,2.22,2.2,darkGlass,false);
+
+  // Front windows: recessed glazing, four-piece frames, mullions and projecting sills.
+  for(const x of [-1.52,1.52]){
+    addBox(parent,1.04,.9,.065,x,1.78,2.18,darkGlass,false);
+    addBox(parent,1.14,.09,.13,x,2.27,2.18,windowFrame,false);
+    addBox(parent,1.14,.09,.13,x,1.29,2.18,windowFrame,false);
+    addBox(parent,.09,1.0,.13,x-.56,1.78,2.18,windowFrame,false);
+    addBox(parent,.09,1.0,.13,x+.56,1.78,2.18,windowFrame,false);
+    addBox(parent,.045,.88,.08,x,1.78,2.235,fascia,false);
+    addBox(parent,1.26,.13,.28,x,1.22,2.28,concrete,false);
+    addBox(parent,.9,.05,.05,x,1.78,2.28,windowFrame,false);
+  }
+
+  // Side elevation windows and louvres.
+  for(const z of [-1.15,.65]){
+    addBox(parent,.08,.72,.92,2.58,1.76,z,darkGlass,false);
+    addBox(parent,.1,.82,.09,2.62,1.76,z-.5,windowFrame,false);
+    addBox(parent,.1,.82,.09,2.62,1.76,z+.5,windowFrame,false);
+    for(let slat=0;slat<4;slat++)addBox(parent,.045,.035,.82,2.65,1.48+slat*.18,z,fascia,false);
+  }
+
+  // Roof-mounted Starlink terminal with a rigid mast and visible mounting foot.
+  addBox(parent,.38,.1,.38,.55,4.17,.1,warmMetal);
   addDish(parent,3.62);
+
+  // Exterior service light, entry step and equipment conduit.
+  addBox(parent,.2,.26,.1,-.83,2.12,2.22,fascia,false);
+  const lamp=new THREE.Mesh(new THREE.BoxGeometry(.11,.14,.035),new THREE.MeshBasicMaterial({color:'#f6df9a'}));
+  lamp.position.set(-.83,2.12,2.29);parent.add(lamp);
+  const conduit=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,1.75,8),warmMetal);
+  conduit.position.set(2.61,1.05,-1.7);parent.add(conduit);
 }
 function addOffice(parent) {
   addBox(parent,5.25,7.8,4.3,0,3.93,0,wallMat);
@@ -384,6 +469,134 @@ function buildInterior(site) {
   roomTitle.position.set(0,site.building==='office'?5.9:3.05,-1.45);
   interiorRoot.add(roomTitle);
 }
+function addPalmTree(parent,x,z,scale=1) {
+  const palm=new THREE.Group();
+  palm.position.set(x,0,z);palm.scale.setScalar(scale);
+  const trunkCurve=new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0,0,0),new THREE.Vector3(.08,.85,0),
+    new THREE.Vector3(.18,1.75,.02),new THREE.Vector3(.12,2.7,.04)
+  ]);
+  const trunk=new THREE.Mesh(new THREE.TubeGeometry(trunkCurve,18,.15,9,false),ownedMat('#806146',.94));
+  trunk.castShadow=true;trunk.receiveShadow=true;palm.add(trunk);
+  const crown=new THREE.Group();crown.position.set(.12,2.68,.04);palm.add(crown);
+  for(let i=0;i<9;i++){
+    const angle=i/9*Math.PI*2;
+    const direction=new THREE.Vector3(Math.cos(angle),-.42+((i%3)-1)*.055,Math.sin(angle));
+    const length=1.6+(i%3)*.16;
+    const leaf=new THREE.Mesh(new THREE.ConeGeometry(.13,length,7,2),ownedMat(i%2?'#397a50':'#4d8b57',.92));
+    leaf.position.copy(direction.clone().multiplyScalar(length*.42));
+    leaf.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction.clone().normalize());
+    leaf.castShadow=true;crown.add(leaf);
+  }
+  const coconuts=new THREE.Mesh(new THREE.SphereGeometry(.18,10,8),ownedMat('#7c6840',.9));
+  coconuts.position.set(0,-.05,0);crown.add(coconuts);
+  parent.add(palm);siteTrees.push(palm);
+  return palm;
+}
+
+function addTerrainBackdrop(parent) {
+  const width=42,depth=38,columns=54,rows=48;
+  const positions=[],colors=[],indices=[];
+  const forest=new THREE.Color('#45634a');
+  const grass=new THREE.Color('#718254');
+  const soil=new THREE.Color('#8c7652');
+  for(let row=0;row<=rows;row++){
+    for(let col=0;col<=columns;col++){
+      const x=(col/columns-.5)*width;
+      const z=(row/rows-.5)*depth;
+      const radius=Math.hypot(x,z);
+      const ridge=Math.max(0,Math.min(1,(radius-7.2)/11));
+      const waves=Math.sin(x*.31+z*.13)*.42+Math.cos(z*.39-x*.16)*.28+Math.sin((x+z)*.72)*.11;
+      const height=-.52+ridge*(.42+waves);
+      positions.push(x,height,z);
+      const patch=(Math.sin(x*.57+z*.34)*.5+.5);
+      const color=forest.clone().lerp(grass,Math.max(0,Math.min(1,patch*.72+ridge*.18)));
+      if(height>.05)color.lerp(soil,.2);
+      colors.push(color.r,color.g,color.b);
+      if(col<columns&&row<rows){
+        const a=row*(columns+1)+col,b=a+1,c=a+columns+1,d=c+1;
+        indices.push(a,c,b,b,c,d);
+      }
+    }
+  }
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  geometry.setIndex(indices);geometry.computeVertexNormals();
+  const terrain=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,flatShading:true}));
+  terrain.position.y=-.04;terrain.receiveShadow=true;parent.add(terrain);
+}
+
+function addCompoundFence(parent) {
+  const postMat=ownedMat('#4a5b4b',.78);
+  const railMat=ownedMat('#7a8a75',.82);
+  const posts=[];
+  for(let x=-5.35;x<=5.36;x+=1.05){
+    if(Math.abs(x)<.95)continue;posts.push([x,-4.12]);
+    posts.push([x,4.12]);
+  }
+  for(let z=-3.1;z<=3.11;z+=1.05){posts.push([-5.35,z]);posts.push([5.35,z]);}
+  posts.forEach(([x,z])=>{
+    addBox(parent,.12,.88,.12,x,.28,z,postMat);
+    addBox(parent,.18,.1,.18,x,.75,z,trimMat,false);
+  });
+  const segments=[[-5.35,-4.12,5.35,-4.12],[-5.35,4.12,-.9,4.12],[.9,4.12,5.35,4.12],[-5.35,-4.12,-5.35,4.12],[5.35,-4.12,5.35,4.12]];
+  segments.forEach(([x1,z1,x2,z2])=>{
+    const dx=x2-x1,dz=z2-z1,length=Math.hypot(dx,dz),angle=Math.atan2(dz,dx);
+    for(const y of [.18,.57]){
+      const rail=new THREE.Mesh(new THREE.BoxGeometry(length,.07,.07),railMat);
+      rail.position.set((x1+x2)/2,y,(z1+z2)/2);rail.rotation.y=-angle;parent.add(rail);
+    }
+  });
+  // Open entrance gate with two illuminated masonry pillars.
+  for(const x of [-.96,.96]){
+    addBox(parent,.28,1.15,.28,x,.35,4.12,concrete);
+    addBox(parent,.38,.12,.38,x,.98,4.12,fascia);
+    const light=new THREE.Mesh(new THREE.SphereGeometry(.075,10,8),new THREE.MeshBasicMaterial({color:'#d9f1ad'}));
+    light.position.set(x,1.08,4.12);parent.add(light);
+  }
+}
+
+function addBollard(parent,x,z) {
+  const metal=ownedMat('#394b4a',.38,.7);
+  addBox(parent,.28,.11,.28,x,.055,z,fascia,false);
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(.075,.095,.62,10),metal);
+  body.position.set(x,.39,z);body.castShadow=true;parent.add(body);
+  const glow=new THREE.Mesh(new THREE.SphereGeometry(.095,10,8),new THREE.MeshBasicMaterial({color:'#e4f3c2'}));
+  glow.position.set(x,.72,z);parent.add(glow);
+}
+
+function buildKokopoCompound() {
+  addTerrainBackdrop(modelRoot);
+  addBox(modelRoot,11.2,.22,8.7,0,-.17,0,groundMat);
+  // Subtle perimeter kerb creates a raised site pad.
+  const kerb=ownedMat('#b5b8a6',.96);
+  addBox(modelRoot,11.35,.12,.18,0,-.05,4.31,kerb,false);
+  addBox(modelRoot,11.35,.12,.18,0,-.05,-4.31,kerb,false);
+  addBox(modelRoot,.18,.12,8.6,-5.57,-.05,0,kerb,false);
+  addBox(modelRoot,.18,.12,8.6,5.57,-.05,0,kerb,false);
+  addHouse(modelRoot);
+  addCompoundFence(modelRoot);
+  // Entry walkway and a small service driveway along the west elevation.
+  addBox(modelRoot,1.65,.075,2.35,0,-.015,3.25,concrete,false);
+  addBox(modelRoot,1.25,.065,4.3,-3.9,-.02,.15,ownedMat('#888f86',.98),false);
+  for(let i=0;i<6;i++)addBox(modelRoot,1.24,.018,.08,-3.9,.018,-1.6+i*.55,ownedMat('#c5c6b9',.98),false);
+  // Tropical palms, small shrubs and landscape rocks.
+  addPalmTree(modelRoot,-4.35,-2.72,.8);
+  addPalmTree(modelRoot,4.38,-2.68,.82);
+  addPalmTree(modelRoot,-4.35,2.7,.74);
+  addPalmTree(modelRoot,4.35,2.72,.78);
+  for(const [x,z,scale] of [[-3.15,-3.2,.6],[3.15,-3.15,.64],[-3.2,3.22,.58],[3.2,3.22,.6]]){
+    const shrub=new THREE.Mesh(new THREE.IcosahedronGeometry(.34,1),ownedMat('#5b875b',.96));
+    shrub.position.set(x,.19,z);shrub.scale.set(1,.62,.85);shrub.castShadow=true;modelRoot.add(shrub);
+    addBox(modelRoot,.62,.08,.62,x,.02,z,concrete,false);
+  }
+  addBollard(modelRoot,-1.48,3.42);
+  addBollard(modelRoot,1.48,3.42);
+  const sign=makeLabel('SVS KOKOPO · BRANCH SITE','#f1f6ee','#1b3026');
+  sign.scale.set(3.35,.72,1);sign.position.set(-3.1,1.2,4.2);modelRoot.add(sign);
+}
+
 function clearModel() {
   if(modelRoot) {
     scene.remove(modelRoot);
@@ -415,14 +628,18 @@ function clearModel() {
 }
 function buildModel(site) {
   clearModel();
-  addBox(modelRoot,11.2,.22,8.7,0,-.17,0,groundMat);
-  if(site.building==='office') addOffice(modelRoot); else addHouse(modelRoot);
-  addBox(modelRoot,1.5,.09,.9,-3.8,-.035,2.4,trimMat,false);
-  addTree(modelRoot,-4.5,-2.8,.82);
-  addTree(modelRoot,4.5,-2.7,.9);
-  addTree(modelRoot,-4.6,2.8,.78);
-  addTree(modelRoot,4.4,2.7,.82);
-  addTree(modelRoot,-3.4,0,.55);
+  if(site.id==='kokopo') {
+    buildKokopoCompound();
+  } else {
+    addBox(modelRoot,11.2,.22,8.7,0,-.17,0,groundMat);
+    if(site.building==='office') addOffice(modelRoot); else addHouse(modelRoot);
+    addBox(modelRoot,1.5,.09,.9,-3.8,-.035,2.4,trimMat,false);
+    addTree(modelRoot,-4.5,-2.8,.82);
+    addTree(modelRoot,4.5,-2.7,.9);
+    addTree(modelRoot,-4.6,2.8,.78);
+    addTree(modelRoot,4.4,2.7,.82);
+    addTree(modelRoot,-3.4,0,.55);
+  }
   const dishY=site.building==='office'?8.66:4.28;
   const dishPoint=new THREE.Vector3(.55,dishY,.1);
   const routerZ=-.3;
@@ -502,29 +719,38 @@ canvas.addEventListener('pointerup',event=>{
 
 
 try {
-  renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,2.5));
+  renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
+  const compactHardware=window.matchMedia('(max-width: 760px)').matches || (navigator.hardwareConcurrency||8)<6;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1,compactHardware?1.65:2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.12;
   scene = new THREE.Scene();
-  scene.background = new THREE.Color('#edf0e9');
-  scene.fog = new THREE.Fog('#edf0e9',18,34);
-  camera = new THREE.PerspectiveCamera(39,1,.1,100);
-  camera.position.set(10,8,12);
-  scene.add(new THREE.HemisphereLight('#ffffff','#7d8977',2.05));
-  const keyLight = new THREE.DirectionalLight('#fff7e7',2.6);
-  keyLight.position.set(8,13,8); keyLight.castShadow=true; keyLight.shadow.mapSize.set(2048,2048); scene.add(keyLight);
-  const fillLight = new THREE.DirectionalLight('#cbd9c1',.8); fillLight.position.set(-8,6,-7); scene.add(fillLight);
+  scene.background = new THREE.Color('#a9c8d2');
+  scene.fog = new THREE.FogExp2('#b8c9bd',.018);
+  camera = new THREE.PerspectiveCamera(42,1,.1,120);
+  camera.position.set(10.8,8.2,12.8);
+  scene.add(new THREE.HemisphereLight('#e8f5ff','#51634b',1.75));
+  const keyLight = new THREE.DirectionalLight('#fff1d6',3.05);
+  keyLight.position.set(9,16,7); keyLight.castShadow=true;
+  keyLight.shadow.mapSize.set(compactHardware?1024:2048,compactHardware?1024:2048);
+  keyLight.shadow.camera.left=-18;keyLight.shadow.camera.right=18;keyLight.shadow.camera.top=18;keyLight.shadow.camera.bottom=-18;
+  keyLight.shadow.bias=-.00035;keyLight.shadow.normalBias=.025;scene.add(keyLight);
+  const fillLight = new THREE.DirectionalLight('#a8d5e3',.95);
+  fillLight.position.set(-9,8,-8);scene.add(fillLight);
+  const rimLight = new THREE.DirectionalLight('#d5f0c9',.55);
+  rimLight.position.set(2,7,12);scene.add(rimLight);
   controls = new OrbitControls(camera,renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = .055;
-  controls.minDistance = 6;
-  controls.maxDistance = 26;
-  controls.maxPolarAngle = Math.PI/2.04;
-  controls.target.set(0,2.2,0);
+  controls.minDistance = 4.8;
+  controls.maxDistance = 32;
+  controls.maxPolarAngle = Math.PI/2.015;
+  controls.target.set(0,1.9,0);
   controls.autoRotate = true;
-  controls.autoRotateSpeed = .72;
+  controls.autoRotateSpeed = .48;
   buildModel(activeSite);
   function resizeModel() {
     const width=modelWrap.clientWidth, height=modelWrap.clientHeight;
