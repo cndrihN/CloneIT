@@ -691,7 +691,7 @@ function buildHighlandsCompound() {
   for(let step=0;step<4;step++)addBox(modelRoot,1.9,.12,.36,0,-.02+step*.13,4.35+step*.39,retaining,false);
   addCompoundFence(modelRoot);
   const siteLabel=makeLabel('SVS HAGEN · HIGHLANDS BRANCH','#eff6ee','#263a2e');
-  siteLabel.scale.set(3.4,.7,1);siteLabel.position.set(-2.25,1.15,4.75);modelRoot.add(siteLabel);
+  siteLabel.scale.set(2.95,.62,1);siteLabel.position.set(0,.92,4.77);modelRoot.add(siteLabel);
 }
 
 function buildLaeOfficeCompound() {
@@ -747,7 +747,7 @@ function buildLaeOfficeCompound() {
   }
   addBox(modelRoot,1.8,.12,1.5,-4.6,.02,-3.5,paving,false);
   const siteLabel=makeLabel('SVS LAE · HEAD OFFICE / VPN HUB','#f1f7f1','#233630');
-  siteLabel.scale.set(3.8,.72,1);siteLabel.position.set(-3.2,1.05,5.25);modelRoot.add(siteLabel);
+  siteLabel.scale.set(3.45,.66,1);siteLabel.position.set(0,.9,5.2);modelRoot.add(siteLabel);
 }
 
 function clearModel() {
