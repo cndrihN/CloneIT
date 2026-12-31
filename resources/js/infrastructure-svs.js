@@ -1989,15 +1989,77 @@ function addSVSWorldSiteMarker(parent,site,bounds,map,demZoom){
   const point=worldProject(bounds,site.lng,site.lat);
   if(Math.abs(point.x)>bounds.width*.55||Math.abs(point.z)>bounds.depth*.55)return null;
   const ground=sampleSVSElevation(map,site.lng,site.lat,demZoom)*bounds.verticalScale;
-  const group=new THREE.Group();group.position.set(point.x,ground,point.z);group.userData.worldSiteId=site.id;
-  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.12,.17,1.25,12),new THREE.MeshStandardMaterial({color:'#e7efed',metalness:.25,roughness:.44}));
-  pole.position.y=.72;pole.castShadow=true;group.add(pole);
-  const pin=new THREE.Mesh(new THREE.SphereGeometry(.48,20,16),new THREE.MeshStandardMaterial({color:'#ef4444',emissive:'#5c0909',emissiveIntensity:.18,roughness:.32}));
-  pin.position.y=1.48;pin.castShadow=true;group.add(pin);
+  const group=new THREE.Group();
+  group.position.set(point.x,ground,point.z);
+  group.userData.worldSiteId=site.id;
+
+  // Dedicated high-detail red pin geometry; screen-scaled by the camera loop.
+  const pinGroup=new THREE.Group();
+  const pinMaterial=new THREE.MeshBasicMaterial({
+    color:'#ef3038',depthTest:false,depthWrite:false,transparent:true,toneMapped:false
+  });
+  const pinTip=new THREE.Mesh(new THREE.ConeGeometry(.34,.86,48,2),pinMaterial);
+  pinTip.rotation.z=Math.PI;
+  pinTip.position.y=.43;
+  pinTip.renderOrder=110;
+  pinTip.frustumCulled=false;
+  pinGroup.add(pinTip);
+  const pinHead=new THREE.Mesh(new THREE.SphereGeometry(.52,48,32),pinMaterial);
+  pinHead.position.y=1.06;
+  pinHead.renderOrder=111;
+  pinHead.frustumCulled=false;
+  pinGroup.add(pinHead);
+  pinGroup.userData.baseHeight=1.58;
+  group.add(pinGroup);
+
   const label=makeSVSWorldLabel(site.title.toUpperCase());
-  label.position.set(0,3.35,0);label.scale.set(17,3.8,1);group.add(label);
+  label.position.set(0,3.35,0);
+  label.scale.set(17,3.8,1);
+  group.add(label);
   parent.add(group);
-  return {group,label,point:{x:point.x,y:ground,z:point.z}};
+  return {group,label,pinGroup,point:{x:point.x,y:ground,z:point.z}};
+}
+
+function updateSVSVPNRouteQuality(world,cameraDistance){
+  if(!world?.vpnRouteGroup||!world.vpnRouteSpecs?.length)return;
+  const height=Math.max(1,world.canvas?.clientHeight||600);
+  const halfFov=THREE.MathUtils.degToRad((world.camera?.fov||48)*.5);
+  const worldPerPixel=(2*Math.max(.000001,cameraDistance)*Math.tan(halfFov))/height;
+  const radius=Math.max((world.bounds?.horizontalScale||.0001)*.32,worldPerPixel*1.35);
+  if(world.vpnLineRadius&&Math.abs(radius/world.vpnLineRadius-1)<.09)return;
+  world.vpnLineRadius=radius;
+  world.vpnRouteGroup.children.forEach(child=>child.geometry?.dispose());
+  world.vpnRouteGroup.clear();
+  world.vpnPulses=[];
+  world.vpnRouteSpecs.forEach(({curve})=>{
+    const casing=new THREE.Mesh(
+      new THREE.TubeGeometry(curve,420,radius*2.05,12,false),
+      world.vpnRouteMaterials.casing
+    );
+    casing.name='White anti-alias casing for WireGuard route';
+    casing.renderOrder=100;
+    casing.frustumCulled=false;
+    world.vpnRouteGroup.add(casing);
+    const route=new THREE.Mesh(
+      new THREE.TubeGeometry(curve,420,radius,12,false),
+      world.vpnRouteMaterials.route
+    );
+    route.name='High-definition red WireGuard route';
+    route.renderOrder=101;
+    route.frustumCulled=false;
+    world.vpnRouteGroup.add(route);
+    for(let pulse=0;pulse<3;pulse++){
+      const mesh=new THREE.Mesh(
+        new THREE.SphereGeometry(radius*2.4,24,18),
+        world.vpnRouteMaterials.pulse
+      );
+      mesh.renderOrder=102;
+      mesh.frustumCulled=false;
+      world.vpnRouteGroup.add(mesh);
+      world.vpnPulses.push({mesh,curve,phase:pulse/3});
+    }
+  });
+  world.vpnRouteGroup.visible=true;
 }
 
 const svsOSMBuildingCache=new Map();
@@ -2651,36 +2713,45 @@ async function createSVSRealWorldTerrain(map,world,token){
 
   world.vpnPulses=[];
   const vpnRouteGroup=new THREE.Group();
-  vpnRouteGroup.name='Regional-only logical WireGuard route overlays';
+  vpnRouteGroup.name='Always-visible high-definition WireGuard route overlays';
+  vpnRouteGroup.renderOrder=100;
   world.contentGroup.add(vpnRouteGroup);
   world.vpnRouteGroup=vpnRouteGroup;
-  const vpnRadius=Math.max(.001,Math.min(.05,provinceBounds.horizontalScale*12));
-  const vpnMaterial=new THREE.MeshBasicMaterial({color:'#ff2525'});
-  const casingMaterial=new THREE.MeshBasicMaterial({color:'#ffb6b6',transparent:true,opacity:.24});
-  const pulseMaterial=new THREE.MeshBasicMaterial({color:'#fff2ef'});
+  world.vpnRouteSpecs=[];
+  world.vpnRouteMaterials={
+    casing:new THREE.MeshBasicMaterial({
+      color:'#fff7f7',transparent:true,opacity:.98,depthTest:false,
+      depthWrite:false,toneMapped:false
+    }),
+    route:new THREE.MeshBasicMaterial({
+      color:'#ef3038',transparent:true,opacity:1,depthTest:false,
+      depthWrite:false,toneMapped:false
+    }),
+    pulse:new THREE.MeshBasicMaterial({
+      color:'#fffafa',transparent:true,opacity:1,depthTest:false,
+      depthWrite:false,toneMapped:false
+    })
+  };
   [['kokopo','lae'],['hagen','lae']].forEach(([from,to])=>{
-    const aSite=world.sitePositions[from],bSite=world.sitePositions[to];
-    if(!aSite||!bSite)return;
-    const a=new THREE.Vector3(aSite.point.x,aSite.point.y+5,aSite.point.z);
-    const b=new THREE.Vector3(bSite.point.x,bSite.point.y+5,bSite.point.z);
-    const mid=new THREE.Vector3(
-      (a.x+b.x)/2,
-      Math.max(a.y,b.y)+Math.max(22,world.cameraDistance*.08),
-      (a.z+b.z)/2
-    );
-    const curve=new THREE.QuadraticBezierCurve3(a,mid,b);
-    vpnRouteGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve,100,vpnRadius,8,false),casingMaterial));
-    for(let dash=0;dash<52;dash++){
-      const p0=curve.getPoint(dash/52),p1=curve.getPoint(Math.min(1,dash/52+.0105));
-      const segment=new THREE.CatmullRomCurve3([p0,curve.getPoint(dash/52+.00525),p1]);
-      vpnRouteGroup.add(new THREE.Mesh(new THREE.TubeGeometry(segment,3,vpnRadius*.58,7,false),vpnMaterial));
+    const fromSite=sites[from],toSite=sites[to];
+    if(!fromSite||!toSite)return;
+    const points=[];
+    const samples=260;
+    for(let index=0;index<=samples;index++){
+      const t=index/samples;
+      const lng=fromSite.lng+(toSite.lng-fromSite.lng)*t;
+      const lat=fromSite.lat+(toSite.lat-fromSite.lat)*t;
+      const point=worldProject(provinceBounds,lng,lat);
+      const elevation=sampleSVSElevation(
+        map,lng,lat,world.terrainStats?.demZoom||8
+      )*provinceBounds.verticalScale;
+      const lift=Math.max(provinceBounds.horizontalScale*12,.001);
+      points.push(new THREE.Vector3(point.x,elevation+lift,point.z));
     }
-    for(let pulse=0;pulse<3;pulse++){
-      const mesh=new THREE.Mesh(new THREE.SphereGeometry(vpnRadius*2.2,12,10),pulseMaterial);
-      vpnRouteGroup.add(mesh);
-      world.vpnPulses.push({mesh,curve,phase:pulse/3});
-    }
+    const curve=new THREE.CatmullRomCurve3(points,false,'centripetal',.12);
+    world.vpnRouteSpecs.push({from,to,curve});
   });
+  updateSVSVPNRouteQuality(world,world.camera.position.distanceTo(world.controls.target));
 
   // Start city overlays in the background. The regional world and camera can
   // be used immediately; each branch's HD imagery is added as soon as it lands.
@@ -3088,12 +3159,20 @@ function initializeSVSGameWorld(){
     }
     const cameraDistance=camera.position.distanceTo(controls.target);
     const showRegionalContext=world.activeSite==='all'&&cameraDistance>world.cameraDistance*.16;
-    if(world.vpnRouteGroup)world.vpnRouteGroup.visible=showRegionalContext;
+    const viewportHeight=Math.max(1,world.canvas?.clientHeight||600);
+    const worldPerPixel=(2*Math.max(.000001,cameraDistance)*
+      Math.tan(THREE.MathUtils.degToRad(camera.fov*.5)))/viewportHeight;
+    const pinScale=Math.max(
+      (world.bounds?.horizontalScale||.0001)*.45,
+      worldPerPixel*36/1.58
+    );
+    // Pins and VPN paths stay visible over terrain and roof meshes at all zoom levels.
+    if(world.vpnRouteGroup)world.vpnRouteGroup.visible=true;
+    updateSVSVPNRouteQuality(world,cameraDistance);
     Object.values(world.sitePositions||{}).forEach(marker=>{
-      const scale=Math.max(.018,Math.min(1,cameraDistance/Math.max(1,world.cameraDistance*.9)));
-      marker.group.scale.setScalar(scale);
-      marker.group.visible=showRegionalContext&&cameraDistance>.12;
-      if(marker.label)marker.label.visible=showRegionalContext&&cameraDistance>7;
+      if(marker.pinGroup)marker.pinGroup.scale.setScalar(pinScale);
+      marker.group.visible=cameraDistance>.000001;
+      if(marker.label)marker.label.visible=cameraDistance>world.cameraDistance*.025;
     });
     world.clouds.forEach(({cloud,speed})=>{
       cloud.visible=showRegionalContext&&cameraDistance>26;
