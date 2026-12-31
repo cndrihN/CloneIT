@@ -2491,18 +2491,20 @@ function makeSVSDetailAlphaTexture(landOpacity,segments){
 function makeSVSOceanTexture(){
   const canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;
   const context=canvas.getContext('2d');
-  const gradient=context.createLinearGradient(0,0,512,512);
-  gradient.addColorStop(0,'#164d67');
-  gradient.addColorStop(.48,'#286b82');
-  gradient.addColorStop(1,'#397f91');
-  context.fillStyle=gradient;context.fillRect(0,0,512,512);
-  context.globalAlpha=.16;
-  context.strokeStyle='#b5dce0';context.lineWidth=2;
-  for(let row=0;row<42;row++){
+  // The ocean material repeats over a large plane. A diagonal gradient is
+  // not tileable and caused visible blue square blocks at regional scale.
+  context.fillStyle='#28677d';
+  context.fillRect(0,0,canvas.width,canvas.height);
+  context.globalAlpha=.12;
+  context.strokeStyle='#a5d4dd';
+  context.lineWidth=1.25;
+  for(let row=-1;row<=8;row++){
     context.beginPath();
-    const base=row*13+4;
-    for(let x=0;x<=512;x+=8){
-      const y=base+Math.sin(x*.025+row*.72)*3.2+Math.sin(x*.008+row)*2;
+    const base=row*64+32;
+    const phase=row*Math.PI/4;
+    for(let x=0;x<=512;x+=4){
+      const cycle=(x/512)*Math.PI*2;
+      const y=base+Math.sin(cycle*2+phase)*1.8+Math.sin(cycle*3+phase*.5)*.75;
       if(x===0)context.moveTo(x,y);else context.lineTo(x,y);
     }
     context.stroke();
@@ -2544,7 +2546,11 @@ function addSVSHighResolutionDetailPatch(map,world,parent,provinceBounds,detailB
       const lng=mercX/SVS_MERCATOR_RADIUS*180/Math.PI;
       const point=worldProject(provinceBounds,lng,lat);
       const elevation=sampleSVSElevation(map,lng,lat,dem.zoom);
-      landOpacity[vertex]=svsIsPointInPNG(lng,lat)?1:0;
+      // The 1:110m country outline misses real low coastal ground around
+      // Lae and Kokopo. Positive Terrarium elevation identifies those land
+      // cells; retain the outline for near-sea-level DEM noise.
+      const outlineLand=svsIsPointInPNG(lng,lat);
+      landOpacity[vertex]=(elevation>0.35||(outlineLand&&elevation>-.5))?1:0;
       positions[vertex*3]=point.x;positions[vertex*3+1]=elevation*provinceBounds.verticalScale+(cityScale ? .095 : .045);positions[vertex*3+2]=point.z;
       const uv=svsSatelliteTextureUV(imagery,lng,lat);
       uvs[vertex*2]=uv.u;uvs[vertex*2+1]=uv.v;vertex++;
@@ -2641,7 +2647,11 @@ async function createSVSRealWorldTerrain(map,world,token){
       const lng=mercX/SVS_MERCATOR_RADIUS*180/Math.PI;
       const elevation=sampleSVSElevation(map,lng,lat,baseDem.zoom);
       minElevation=Math.min(minElevation,elevation);maxElevation=Math.max(maxElevation,elevation);
-      landOpacity[vertex]=svsIsPointInPNG(lng,lat)?1:0;
+      // The 1:110m country outline misses real low coastal ground around
+      // Lae and Kokopo. Positive Terrarium elevation identifies those land
+      // cells; retain the outline for near-sea-level DEM noise.
+      const outlineLand=svsIsPointInPNG(lng,lat);
+      landOpacity[vertex]=(elevation>0.35||(outlineLand&&elevation>-.5))?1:0;
       positions[vertex*3]=(mercX-provinceBounds.centerX)*provinceBounds.horizontalScale;
       positions[vertex*3+1]=elevation*provinceBounds.verticalScale;
       positions[vertex*3+2]=-(mercY-provinceBounds.centerY)*provinceBounds.horizontalScale;
@@ -3250,10 +3260,12 @@ function initializeSVSGameWorld(){
       const cameraLng=cameraMercatorX/SVS_MERCATOR_RADIUS*180/Math.PI;
       const cameraLat=svsLatitudeFromMercator(cameraMercatorY);
       let minimumCameraY=-.34; // remain above the ocean surface at y = -0.42
-      if(svsIsPointInPNG(cameraLng,cameraLat)){
-        const groundElevation=sampleSVSElevation(
-          satelliteMapInstance,cameraLng,cameraLat,world.terrainStats?.demZoom||7
-        );
+      const groundElevation=sampleSVSElevation(
+        satelliteMapInstance,cameraLng,cameraLat,world.terrainStats?.demZoom||7
+      );
+      const cameraIsLand=groundElevation>0.35||
+        (svsIsPointInPNG(cameraLng,cameraLat)&&groundElevation>-.5);
+      if(cameraIsLand){
         const clearance=Math.max(.00015,cameraDistance*.00035);
         minimumCameraY=groundElevation*world.bounds.verticalScale+clearance;
       }
