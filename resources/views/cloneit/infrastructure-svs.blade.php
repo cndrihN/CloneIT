@@ -16,8 +16,8 @@ body.cv-site .infra-page{
   --infra-heading:var(--cv-heading,#17251c);
   --infra-muted:var(--cv-muted,#59695e);
   --infra-subtle:var(--cv-subtle,#738176);
-  --infra-accent:var(--cv-accent,#315b3e);
-  --infra-accent-strong:var(--cv-accent-strong,#244b32);
+  --infra-accent:#84cc16;
+  --infra-accent-strong:#84cc16;
   --infra-chip:var(--cv-chip-bg,#e8f0e8);
   --infra-chip-text:var(--cv-chip-text,#36543d);
   --infra-divider:var(--cv-divider,#dfe7df);
@@ -333,6 +333,33 @@ body.cv-site .infra-page :is(
 }
 body.cv-site .infra-page .infra-map-marker.is-active{
   box-shadow:0 0 0 2px var(--infra-surface),0 4px 14px rgba(0,0,0,.35)!important;
+}
+
+
+/* All remaining SVS accent text uses Tailwind lime-500. */
+body.cv-site .infra-page :is(
+  .infra-hero h1 span,
+  .infra-kicker,
+  .infra-live-label,
+  .infra-map-attribution a,
+  .maplibregl-ctrl-attrib a,
+  .infra-topology-foot a,
+  .infra-info-card .infra-card-number,
+  .infra-back-row a:hover,
+  .infra-model-controls .infra-3d-caption i
+){
+  color:#84cc16!important;
+}
+body.cv-site .infra-page .infra-map-status:before{
+  background-color:#84cc16!important;
+}
+body.cv-site .infra-page .infra-map-fallback a{
+  color:#17200f!important;
+  background-color:#84cc16!important;
+}
+body.cv-site .infra-page .infra-map-fallback a:hover{
+  color:#17200f!important;
+  background-color:#65a30d!important;
 }
 
 </style>
