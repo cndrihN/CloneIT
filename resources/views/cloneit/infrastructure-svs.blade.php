@@ -417,13 +417,15 @@ body.cv-site .infra-page .infra-model-wrap:has(.infra-walk-pad:not([hidden])) .i
  body.cv-site .infra-page .infra-equipment-info{padding:11px 12px}
 }
 
-/* The real 3D world is a HUD over the same satellite map, not a second renderer. */
+/* Real 3D terrain canvas overlays the hidden-but-live MapLibre texture source. */
 body.cv-site .infra-page .infra-map-viewport{position:relative;width:100%;min-height:320px;overflow:hidden;border-radius:10px;isolation:isolate;background:#102b3a}
-body.cv-site .infra-page #infra-map{position:relative;z-index:1;width:100%;height:510px;border-radius:10px;overflow:hidden;background:var(--infra-surface-soft)}
+body.cv-site .infra-page #infra-map{position:relative;z-index:1;width:100%;height:510px;border-radius:10px;overflow:hidden;background:var(--infra-surface-soft);transition:opacity .12s ease}
 body.cv-site .infra-page #infra-map[hidden]{display:none!important}
-body.cv-site .infra-page #infra-game-world{position:absolute;z-index:5;inset:0;width:100%;height:100%;overflow:visible;border-radius:10px;background:transparent;pointer-events:none}
+body.cv-site .infra-page #infra-map.infra-map-source-hidden{opacity:0!important;pointer-events:none!important}
+body.cv-site .infra-page #infra-game-world{position:absolute;z-index:5;inset:0;width:100%;height:100%;overflow:hidden;border-radius:10px;background:#8bb5c8;pointer-events:auto}
 body.cv-site .infra-page #infra-game-world[hidden]{display:none!important}
-body.cv-site .infra-page .infra-game-world-hud{position:absolute;inset:12px 12px auto 12px;display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;pointer-events:none;color:#f5f8f5;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+body.cv-site .infra-page #infra-game-world-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;outline:none}
+body.cv-site .infra-page .infra-game-world-hud{position:absolute;z-index:2;inset:12px 12px auto 12px;display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;pointer-events:none;color:#f5f8f5;text-shadow:0 1px 6px rgba(0,0,0,.8)}
 body.cv-site .infra-page .infra-game-world-hud>div{display:flex;flex-direction:column;gap:3px;padding:9px 12px;border-radius:12px;background:rgba(9,21,29,.76);backdrop-filter:blur(8px)}
 body.cv-site .infra-page .infra-game-world-hud b{font-size:10px;letter-spacing:.09em;color:#f7faf6!important}
 body.cv-site .infra-page .infra-game-world-hud small{font-size:8px;letter-spacing:.08em;color:#c4d7df}
@@ -431,8 +433,10 @@ body.cv-site .infra-page .infra-game-world-hud button{pointer-events:auto;margin
 body.cv-site .infra-page .infra-game-world-hud span{align-self:flex-end;flex-basis:100%;max-width:max-content;padding:7px 10px;border-radius:9px;background:rgba(9,21,29,.72);font-size:10px;color:#e0ebee}
 body.cv-site .infra-page #infra-world-mode.active{background:#84cc16!important;color:#172516!important;border-color:#84cc16!important}
 body.cv-site .infra-page #infra-world-mode{font-weight:800}
+body.cv-site .infra-page #infra-map-globe:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:760px){
  body.cv-site .infra-page #infra-map{height:510px}
+ body.cv-site .infra-page #infra-game-world{height:510px}
  body.cv-site .infra-page .infra-game-world-hud{inset:9px 9px auto 9px;gap:7px}
  body.cv-site .infra-page .infra-game-world-hud>div{padding:8px 10px}
  body.cv-site .infra-page .infra-game-world-hud b{font-size:9px}
@@ -572,11 +576,12 @@ body.cv-site .infra-page #infra-world-mode{font-weight:800}
         </div>
         <div class="infra-map-viewport">
           <div id="infra-map" role="application" aria-label="Real satellite imagery map with elevation terrain, mapped roads, waterways and 3D building footprints for SVS Kokopo, Lae Head Office and Hagen"></div>
-          <div id="infra-game-world" hidden aria-label="Real satellite 3D terrain view of SVS Kokopo, Lae Head Office and Hagen">
+          <div id="infra-game-world" hidden role="application" aria-label="Orbitable Three.js 3D landscape of real Papua New Guinea satellite imagery and elevation terrain">
+            <canvas id="infra-game-world-canvas" aria-label="Interactive real 3D terrain with satellite-textured landscape and mapped buildings"></canvas>
             <div class="infra-game-world-hud">
-              <div><b id="infra-world-focus-label">PAPUA NEW GUINEA · REGIONAL OVERVIEW</b><small>REAL SATELLITE IMAGERY · ELEVATION TERRAIN · MAPPED 3D BUILDINGS</small></div>
+              <div><b id="infra-world-focus-label">PAPUA NEW GUINEA · REGIONAL OVERVIEW</b><small>REAL SATELLITE TEXTURE · 3D ELEVATION MESH · MAPPED BUILDINGS</small></div>
               <button type="button" id="infra-world-reset">Reset view</button>
-              <span>Drag to pan · pinch or scroll to zoom · use two fingers to tilt and rotate · select a site above to fly closer</span>
+              <span>Drag to orbit · pinch or scroll to zoom · select a site above to fly closer</span>
             </div>
           </div>
         </div>
