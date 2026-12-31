@@ -2095,36 +2095,71 @@ function updateSVSVPNRouteQuality(world,cameraDistance){
 
 const svsOSMBuildingCache=new Map();
 
+async function fetchSVSOSMMapFeatures(lng,lat,radiusMeters,token){
+  const radius=Math.max(650,Math.min(1800,radiusMeters||1750));
+  const latitudeDelta=radius/110540;
+  const longitudeDelta=radius/(111320*Math.max(.2,Math.cos(lat*Math.PI/180)));
+  const west=lng-longitudeDelta,south=lat-latitudeDelta;
+  const east=lng+longitudeDelta,north=lat+latitudeDelta;
+  const bbox=[west,south,east,north].map(value=>value.toFixed(6)).join(',');
+  const url='https://api.openstreetmap.org/api/0.6/map?bbox='+bbox;
+  const controller=new AbortController();
+  const timeout=window.setTimeout(()=>controller.abort(),28000);
+  try{
+    const response=await fetch(url,{mode:'cors',cache:'force-cache',signal:controller.signal,
+      headers:{'Accept':'application/xml'}});
+    if(!response.ok)throw new Error('OpenStreetMap map API returned HTTP '+response.status);
+    const xmlText=await response.text();
+    if(token!==svsWorldBuildToken)return [];
+    const xml=new DOMParser().parseFromString(xmlText,'application/xml');
+    const parseError=xml.querySelector('parsererror');
+    if(parseError)throw new Error('OpenStreetMap returned invalid XML.');
+    const remark=xml.querySelector('remark')?.textContent?.trim();
+    if(remark)throw new Error('OpenStreetMap map API: '+remark);
+    const nodes=new Map();
+    xml.querySelectorAll('node').forEach(node=>{
+      const id=node.getAttribute('id');
+      const lon=Number(node.getAttribute('lon')),latitude=Number(node.getAttribute('lat'));
+      if(id&&Number.isFinite(lon)&&Number.isFinite(latitude))nodes.set(id,{lon,lat:latitude});
+    });
+    const features=[];
+    xml.querySelectorAll('way').forEach(way=>{
+      const tags={};
+      way.querySelectorAll('tag').forEach(tag=>{
+        const key=tag.getAttribute('k');
+        if(key)tags[key]=tag.getAttribute('v')||'';
+      });
+      if(!tags.building&&!tags.highway)return;
+      const geometry=[];
+      way.querySelectorAll('nd').forEach(ref=>{
+        const point=nodes.get(ref.getAttribute('ref'));
+        if(point)geometry.push(point);
+      });
+      const minimum=tags.building?4:2;
+      if(geometry.length<minimum)return;
+      features.push({type:'way',id:Number(way.getAttribute('id'))||way.getAttribute('id'),tags,geometry});
+    });
+    return features;
+  }finally{
+    window.clearTimeout(timeout);
+  }
+}
+
 async function fetchSVSBuildingFootprints(site,token){
   if(!site)return [];
   if(svsOSMBuildingCache.has(site.id))return svsOSMBuildingCache.get(site.id);
-  const query='[out:json][timeout:45];('+
-    'way["building"](around:2200,'+site.lat+','+site.lng+');'+
-    'way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|track|path|footway|cycleway)$"](around:4200,'+site.lat+','+site.lng+');'+
-    ');out tags geom;';
-  // Prefer CORS-enabled public instances; the former primary endpoint often
-  // blocks browser-origin requests and forces a slow retry for each site.
-  const endpoints=['https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
-  let lastError=null;
-  for(const endpoint of endpoints){
+  try{
+    // A 1.75 km radius yields a compact 3.5 km city extract. It includes
+    // nearby buildings and streets without the multi-megabyte 8 km Overpass
+    // query that was returning gateway timeouts in the live browser.
+    const features=await fetchSVSOSMMapFeatures(site.lng,site.lat,1750,token);
     if(token!==svsWorldBuildToken)return [];
-    const controller=new AbortController(),timeout=window.setTimeout(()=>controller.abort(),48000);
-    try{
-      const response=await fetch(endpoint,{method:'POST',mode:'cors',signal:controller.signal,
-        headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8','Accept':'application/json'},
-        body:'data='+encodeURIComponent(query)});
-      if(!response.ok)throw new Error('OpenStreetMap Overpass returned HTTP '+response.status);
-      const data=await response.json();
-      const features=(data.elements||[]).filter(item=>
-        item.type==='way'&&Array.isArray(item.geometry)&&item.geometry.length>=(item.tags?.building?4:2)
-      );
-      svsOSMBuildingCache.set(site.id,features);
-      return features;
-    }catch(error){lastError=error;}
-    finally{window.clearTimeout(timeout);}
+    svsOSMBuildingCache.set(site.id,features);
+    return features;
+  }catch(error){
+    console.warn('SVS OSM city building and road data unavailable:',site.id,error);
+    return [];
   }
-  console.warn('SVS OSM building and road data unavailable:',lastError);
-  return [];
 }
 
 function addSVSWorldRoads(map,parent,bounds,osmRoads,demZoom,maxRoads=2400){
@@ -2893,33 +2928,15 @@ function rebuildSVSSiteFeaturesForElevation(world,siteId,demZoom,imagery){
 }
 
 async function fetchSVSViewportMapFeatures(lng,lat,radius,token){
-  const buildingRadius=Math.max(700,Math.min(2400,radius));
-  const roadRadius=Math.max(1400,Math.min(4200,radius*1.7));
-  const query='[out:json][timeout:32];('+
-    'way["building"](around:'+buildingRadius+','+lat+','+lng+');'+
-    'way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|service|track|path|footway|cycleway)$"](around:'+roadRadius+','+lat+','+lng+');'+
-    ');out tags geom;';
-  // Prefer CORS-enabled public instances; the former primary endpoint often
-  // blocks browser-origin requests and forces a slow retry for each site.
-  const endpoints=['https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
-  let lastError=null;
-  for(const endpoint of endpoints){
-    if(token!==svsWorldBuildToken)return [];
-    const controller=new AbortController(),timeout=window.setTimeout(()=>controller.abort(),38000);
-    try{
-      const response=await fetch(endpoint,{method:'POST',mode:'cors',signal:controller.signal,
-        headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8','Accept':'application/json'},
-        body:'data='+encodeURIComponent(query)});
-      if(!response.ok)throw new Error('OpenStreetMap Overpass returned HTTP '+response.status);
-      const data=await response.json();
-      return (data.elements||[]).filter(item=>
-        item.type==='way'&&Array.isArray(item.geometry)&&item.geometry.length>=(item.tags?.building?4:2)
-      );
-    }catch(error){lastError=error;}
-    finally{window.clearTimeout(timeout);}
+  try{
+    // The official OSM map endpoint is CORS-enabled and returns node geometry
+    // in one bounded extract. Keep on-demand camera queries smaller than the
+    // initial site window so street-level detail stays responsive while panning.
+    return await fetchSVSOSMMapFeatures(lng,lat,Math.max(700,Math.min(1600,radius)),token);
+  }catch(error){
+    console.warn('SVS on-demand OpenStreetMap features unavailable:',error);
+    return [];
   }
-  console.warn('SVS on-demand map features unavailable:',lastError);
-  return [];
 }
 
 async function loadSVSViewportMapFeatures(world,center,radius,demZoom,imagery,token,areaKey){
