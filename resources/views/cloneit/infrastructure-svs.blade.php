@@ -300,7 +300,6 @@ body.cv-site .infra-page :is(
   .infra-site-switch button.active,
   .infra-map-controls button.active,
   .infra-model-controls button.active,
-  .infra-map-marker.is-active
 ){
   color:#17200f!important;
   background-color:#84cc16!important;
@@ -331,10 +330,6 @@ body.cv-site .infra-page :is(
   outline-offset:3px;
   box-shadow:0 0 0 4px color-mix(in srgb,#84cc16 24%,transparent)!important;
 }
-body.cv-site .infra-page .infra-map-marker.is-active{
-  box-shadow:0 0 0 2px var(--infra-surface),0 4px 14px rgba(0,0,0,.35)!important;
-}
-
 
 /* All remaining SVS accent text uses Tailwind lime-500. */
 body.cv-site .infra-page :is(
