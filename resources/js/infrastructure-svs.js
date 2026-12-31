@@ -25,6 +25,7 @@ const sites = {
   }
 };
 let activeSite = sites.kokopo;
+let satelliteMapInstance = null;
 const byId = (id) => document.getElementById(id);
 const streetUrl = (site) => 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + site.lat + '%2C' + site.lng + '&heading=0&pitch=0&fov=85';
 const satelliteUrl = (site) => 'https://www.google.com/maps/@?api=1&map_action=map&center=' + site.lat + '%2C' + site.lng + '&zoom=18&basemap=satellite';
@@ -569,8 +570,9 @@ function selectSite(id, moveMap = true) {
   document.querySelectorAll('.infra-map-marker').forEach(marker => {
     marker.classList.toggle('is-active',marker.dataset.siteId===id);
   });
-  if (moveMap && window.svsMap) {
-    window.svsMap.flyTo({center:[site.lng,site.lat],zoom:13.2,pitch:62,bearing:-18,duration:1300});
+  const mapInstance=satelliteMapInstance || window.svsMap;
+  if (moveMap && mapInstance) {
+    mapInstance.flyTo({center:[site.lng,site.lat],zoom:13.2,pitch:62,bearing:-18,duration:1300});
   }
 }
 document.querySelectorAll('[data-site]').forEach(button => button.addEventListener('click',() => selectSite(button.dataset.site)));
@@ -621,12 +623,16 @@ async function initializeSatelliteMap() {
         ]
       }
     });
+    satelliteMapInstance=map;
     window.svsMap=map;
     map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
     map.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-left');
 
     const markerButtons=[];
     map.on('load',()=>{
+      // Reassert the shared map handle after MapLibre completes initialization.
+      satelliteMapInstance=map;
+      window.svsMap=map;
       try {
         map.setTerrain({source:'terrainSource',exaggeration:1.25});
       } catch(terrainError) {
@@ -727,6 +733,7 @@ async function initializeSatelliteMap() {
         marker.type='button';
         marker.className='infra-map-marker';
         marker.dataset.siteId=site.id;
+        marker.classList.toggle('is-active',site.id===activeSite.id);
         marker.innerHTML='<svg class="infra-map-pin" viewBox="0 0 40 48" width="40" height="48" aria-hidden="true"><path d="M20 47C17 42.5 2 27.5 2 18.5 2 8.8 10.1 1 20 1s18 7.8 18 17.5C38 27.5 23 42.5 20 47Z" fill="#ef4444" stroke="#ffffff" stroke-width="2"/><text x="20" y="23" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="800" fill="#ffffff">'+String(index+1)+'</text></svg>';
         marker.title=site.title+' · '+site.lat.toFixed(7)+', '+site.lng.toFixed(7);
         marker.setAttribute('aria-label','Select '+site.title+' installation');
