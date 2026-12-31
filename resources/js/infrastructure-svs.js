@@ -1776,11 +1776,84 @@ function worldProject(bounds,lng,lat){
   };
 }
 
+const svsTerrariumTileCache=new Map();
+let svsTerrariumTileZoom=0;
+
+function svsTerrariumTileCoordinate(lng,lat,zoom){
+  const count=2**zoom;
+  const clampedLat=Math.max(-85.05112878,Math.min(85.05112878,lat));
+  const latitudeRadians=clampedLat*Math.PI/180;
+  const x=(lng+180)/360*count;
+  const y=(1-Math.asinh(Math.tan(latitudeRadians))/Math.PI)/2*count;
+  return {x,y,tileX:Math.floor(x),tileY:Math.floor(y)};
+}
+
+async function loadSVSTerrariumTiles(bounds,map,token){
+  const zoom=Math.max(9,Math.min(14,Math.floor(map.getZoom()+4.25)));
+  const westLng=bounds.westX/SVS_MERCATOR_RADIUS*180/Math.PI;
+  const eastLng=bounds.eastX/SVS_MERCATOR_RADIUS*180/Math.PI;
+  const southLat=svsLatitudeFromMercator(bounds.southY);
+  const northLat=svsLatitudeFromMercator(bounds.northY);
+
+  const northWest=svsTerrariumTileCoordinate(westLng,northLat,zoom);
+  const southEast=svsTerrariumTileCoordinate(eastLng,southLat,zoom);
+  const minX=Math.max(0,Math.min(northWest.tileX,southEast.tileX)-1);
+  const maxX=Math.min(2**zoom-1,Math.max(northWest.tileX,southEast.tileX)+1);
+  const minY=Math.max(0,Math.min(northWest.tileY,southEast.tileY)-1);
+  const maxY=Math.min(2**zoom-1,Math.max(northWest.tileY,southEast.tileY)+1);
+  const requests=[];
+
+  for(let x=minX;x<=maxX;x++){
+    for(let y=minY;y<=maxY;y++){
+      const key=zoom+'/'+x+'/'+y;
+      if(!svsTerrariumTileCache.has(key))requests.push({x,y,key});
+    }
+  }
+
+  await Promise.all(requests.map(async tile=>{
+    if(token!==svsWorldBuildToken)return;
+    const url='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/'+zoom+'/'+tile.x+'/'+tile.y+'.png';
+    const response=await fetch(url,{mode:'cors',cache:'force-cache'});
+    if(!response.ok)throw new Error('AWS Terrarium tile request failed ('+response.status+') for '+zoom+'/'+tile.x+'/'+tile.y);
+    const bitmap=await createImageBitmap(await response.blob());
+    const canvas=document.createElement('canvas');
+    canvas.width=bitmap.width;canvas.height=bitmap.height;
+    const context=canvas.getContext('2d',{willReadFrequently:true});
+    context.drawImage(bitmap,0,0);
+    const image=context.getImageData(0,0,bitmap.width,bitmap.height);
+    svsTerrariumTileCache.set(tile.key,{width:bitmap.width,height:bitmap.height,data:image.data});
+    bitmap.close?.();
+  }));
+
+  if(token!==svsWorldBuildToken)return {zoom,loaded:0};
+  svsTerrariumTileZoom=zoom;
+  return {zoom,loaded:requests.length,tiles:requests.length+1};
+}
+
 function sampleSVSElevation(map,lng,lat){
-  const value=map.queryTerrainElevation([lng,lat]);
-  // MapLibre returns the configured terrain exaggeration. Remove the map's
-  // 1.65 display multiplier before applying the Three.js terrain scale.
-  return Number.isFinite(value)?Math.max(0,value/1.65):0;
+  if(svsTerrariumTileZoom){
+    const coordinate=svsTerrariumTileCoordinate(lng,lat,svsTerrariumTileZoom);
+    const tile=svsTerrariumTileCache.get(svsTerrariumTileZoom+'/'+coordinate.tileX+'/'+coordinate.tileY);
+    if(tile){
+      const pixelX=Math.max(0,Math.min(tile.width-1,(coordinate.x-coordinate.tileX)*tile.width));
+      const pixelY=Math.max(0,Math.min(tile.height-1,(coordinate.y-coordinate.tileY)*tile.height));
+      const x0=Math.floor(pixelX),y0=Math.floor(pixelY);
+      const x1=Math.min(tile.width-1,x0+1),y1=Math.min(tile.height-1,y0+1);
+      const tx=pixelX-x0,ty=pixelY-y0;
+      const elevationAt=(x,y)=>{
+        const offset=(y*tile.width+x)*4;
+        return tile.data[offset]*256+tile.data[offset+1]+tile.data[offset+2]/256-32768;
+      };
+      const top=elevationAt(x0,y0)*(1-tx)+elevationAt(x1,y0)*tx;
+      const bottom=elevationAt(x0,y1)*(1-tx)+elevationAt(x1,y1)*tx;
+      return top*(1-ty)+bottom*ty;
+    }
+  }
+
+  // Fallback to MapLibre's already-loaded DEM tile if a direct Terrarium
+  // tile is not in cache for an edge sample.
+  const value=map?.queryTerrainElevation?.([lng,lat]);
+  return Number.isFinite(value)?value/1.65:0;
 }
 
 function addSVSWorldSiteMarker(parent,site,bounds,map){
@@ -1946,8 +2019,9 @@ function createSVSRealWorldTerrain(map,world,token){
   texture.generateMipmaps=true;
   texture.needsUpdate=true;
 
-  const cols=window.matchMedia('(max-width:760px)').matches?76:112;
-  const rows=Math.max(52,Math.round(cols*bounds.spanY/bounds.spanX));
+  const compact=window.matchMedia('(max-width:760px)').matches||(navigator.hardwareConcurrency||8)<6;
+  const cols=compact?144:208;
+  const rows=Math.max(compact?80:112,Math.round(cols*bounds.spanY/bounds.spanX));
   const positions=new Float32Array((cols+1)*(rows+1)*3);
   const uvs=new Float32Array((cols+1)*(rows+1)*2);
   const indices=[];
@@ -2209,6 +2283,11 @@ async function rebuildSVSRealWorld(id='all',animate=true){
       await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
       if(token!==svsWorldBuildToken||!svsGameWorldActive)return;
 
+      const tileBounds=worldMercatorBounds(map);
+      status.textContent='Loading real AWS elevation tiles for the 3D landscape…';
+      const terrainTiles=await loadSVSTerrariumTiles(tileBounds,map,token);
+      if(token!==svsWorldBuildToken||!svsGameWorldActive)return;
+
       createSVSRealWorldTerrain(map,world,token);
       if(id!=='all'&&world.sitePositions[id]){
         const position=world.sitePositions[id].point;
@@ -2222,6 +2301,8 @@ async function rebuildSVSRealWorld(id='all',animate=true){
         world.controls.update();
       }
       world.resize();
+      const elevationRange=Math.round(world.terrainStats.maxElevation-world.terrainStats.minElevation);
+      status.textContent='Real 3D terrain ready · '+elevationRange+' m of AWS elevation relief from '+terrainTiles.tiles+' Terrarium tiles, Esri satellite texture, and '+world.buildings.children.length+' mapped 3D buildings where available.';
       hasBuilt=true;
     }catch(error){
       console.error('SVS realistic 3D terrain failed:',error);
