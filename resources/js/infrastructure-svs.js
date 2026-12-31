@@ -1952,7 +1952,7 @@ function initializeSVSGameWorld(){
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
   const scene=new THREE.Scene();
   scene.fog=new THREE.FogExp2('#b7d0d1',.00072);
-  const camera=new THREE.PerspectiveCamera(50,1,.5,2200);
+  const camera=new THREE.PerspectiveCamera(50,1,.5,5000);
   camera.position.set(250,420,90);
   scene.add(new THREE.HemisphereLight('#e6f4ff','#445d42',1.6));
   const sun=new THREE.DirectionalLight('#fff1d7',3.1);
@@ -2012,14 +2012,14 @@ function initializeSVSGameWorld(){
     const end=new THREE.Vector3(b.x,svsWorldHeight(b.x,b.z)+8,b.z);
     const mid=new THREE.Vector3((a.x+b.x)/2,Math.max(start.y,end.y)+72,(a.z+b.z)/2);
     const curve=new THREE.QuadraticBezierCurve3(start,mid,end);
-    const casingTube=new THREE.Mesh(new THREE.TubeGeometry(curve,120,.82,8,false),new THREE.MeshBasicMaterial({color:'#fff8f7',transparent:true,opacity:.9}));
+    const casingTube=new THREE.Mesh(new THREE.TubeGeometry(curve,120,.76,8,false),new THREE.MeshBasicMaterial({color:'#fff8f7',transparent:true,opacity:.9}));
     scene.add(casingTube);
     // Short red capsules on top of the pale casing create a clear dashed logical VPN path.
     for(let dash=0;dash<42;dash++){
       const t0=dash/42,t1=Math.min(1,t0+.014);
       const a=curve.getPoint(t0),b=curve.getPoint(t1),middle=curve.getPoint((t0+t1)/2);
       const segmentCurve=new THREE.CatmullRomCurve3([a,middle,b]);
-      const dashMesh=new THREE.Mesh(new THREE.TubeGeometry(segmentCurve,5,.54,7,false),new THREE.MeshBasicMaterial({color:'#ef3038'}));
+      const dashMesh=new THREE.Mesh(new THREE.TubeGeometry(segmentCurve,5,.65,7,false),new THREE.MeshBasicMaterial({color:'#ef3038'}));
       scene.add(dashMesh);
     }
     const packet=new THREE.Mesh(new THREE.SphereGeometry(1.8,12,10),new THREE.MeshBasicMaterial({color:'#ff5360'}));
@@ -2039,14 +2039,14 @@ function initializeSVSGameWorld(){
   const cloudGeometry=new THREE.SphereGeometry(1,14,10),clouds=[];
   for(let n=0;n<18;n++){
     const cloud=new THREE.Group();
-    const scale=9+svsWorldRand(23,n,1)*12;
+    const scale=6+svsWorldRand(23,n,1)*7;
     for(let puff=0;puff<7;puff++){
       const mesh=new THREE.Mesh(cloudGeometry,cloudMat);
-      mesh.position.set((puff-3)*scale*.52,(puff%3)*scale*.14,Math.sin(puff*1.7)*scale*.32);
-      mesh.scale.set(scale*(.72+svsWorldRand(30,n,puff)*.42),scale*.38,scale*(.42+svsWorldRand(33,n,puff)*.2));cloud.add(mesh);
+      mesh.position.set((puff-3)*scale*.5,(puff%3)*scale*.13,Math.sin(puff*1.7)*scale*.3);
+      mesh.scale.set(scale*(.72+svsWorldRand(30,n,puff)*.38),scale*.36,scale*(.42+svsWorldRand(33,n,puff)*.18));cloud.add(mesh);
     }
-    cloud.position.set(-285+svsWorldRand(37,n,2)*570,58+svsWorldRand(40,n,3)*27,-150+svsWorldRand(43,n,4)*300);
-    scene.add(cloud);clouds.push({cloud,speed:.38+svsWorldRand(47,n,5)*.48});
+    cloud.position.set(-285+svsWorldRand(37,n,2)*570,62+svsWorldRand(40,n,3)*22,-150+svsWorldRand(43,n,4)*300);
+    scene.add(cloud);clouds.push({cloud,speed:.32+svsWorldRand(47,n,5)*.4});
   }
 
   const controls=new OrbitControls(camera,canvasWorld);
@@ -2106,17 +2106,22 @@ function initializeSVSGameWorld(){
     renderer.render(scene,camera);
   });
 
-  svsGameWorld={renderer,scene,camera,controls,container,canvas:canvasWorld,focus:focusSVSWorldSite};
+  svsGameWorld={renderer,scene,camera,controls,container,canvas:canvasWorld,clouds,focus:focusSVSWorldSite};
   return svsGameWorld;
 }
 function focusSVSWorldSite(id){
   if(!svsGameWorld)return;
   const world=svsGameWorld,controls=world.controls,camera=world.camera;
   if(id==='all'||!svsWorldSitePositions[id]){
+    world.clouds.forEach(({cloud})=>cloud.visible=true);
     controls.target.set(0,8,0);camera.position.set(250,420,90);
     byId('infra-world-focus-label').textContent='PAPUA NEW GUINEA · REGIONAL OVERVIEW';
   }else{
     const pos=svsWorldSitePositions[id],height=svsWorldHeight(pos.x,pos.z);
+    world.clouds.forEach(({cloud})=>{
+      const distance=Math.hypot(cloud.position.x-pos.x,cloud.position.z-pos.z);
+      cloud.visible=distance>88;
+    });
     controls.target.set(pos.x,height+5,pos.z);
     camera.position.set(pos.x+48,height+86,pos.z+94);
     byId('infra-world-focus-label').textContent=sites[id].title.toUpperCase()+' · 3D TERRAIN';
