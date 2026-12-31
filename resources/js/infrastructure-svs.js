@@ -2547,10 +2547,14 @@ async function createSVSRealWorldTerrain(map,world,token){
   const provinceBounds=worldMercatorBounds(map,'all');
   // The national-scale base is intentionally lightweight; the z17/z16 city
   // patches provide the close-up clarity around each SVS installation.
-  const baseDem=await loadSVSTerrariumTiles(provinceBounds,map,token,8);
-  // Keep a sharper national satellite mosaic; city/detail patches take over
-  // at higher zoom levels without requiring a reload of the whole PNG.
-  const baseImagery=await loadSVSSatelliteTexture(provinceBounds,token,8,160);
+  // Load the national DEM and satellite mosaic together. Zoom 7 provides
+  // enough elevation detail for the whole-country terrain mesh; sharper DEM
+  // and imagery tiles stream around the camera as users zoom into a branch.
+  // The previous zoom-8 DEM required 169 tiles before the first 3D frame.
+  const [baseDem,baseImagery]=await Promise.all([
+    loadSVSTerrariumTiles(provinceBounds,map,token,7),
+    loadSVSSatelliteTexture(provinceBounds,token,8,160)
+  ]);
   if(token!==svsWorldBuildToken) return null;
   if(!baseImagery)throw new Error('The regional Esri satellite mosaic could not be prepared.');
 
