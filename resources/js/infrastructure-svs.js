@@ -2723,6 +2723,46 @@ function svsIsNearKnownSVSSite(lng,lat,radius=4400){
   );
 }
 
+function rebuildSVSSiteFeaturesForElevation(world,siteId,demZoom,imagery){
+  const detail=world?.siteData?.[siteId];
+  if(!world||!detail||detail.featureDemZoom===demZoom)return;
+  const buildings=detail.buildings||[],roads=detail.roads||[];
+  if(!buildings.length&&!roads.length)return;
+  const previous=world.siteBuildingGroups?.[siteId];
+  const previousBuildings=detail.renderedBuildingCount||0;
+  const previousRoads=detail.renderedRoadCount||0;
+  if(previous){
+    world.buildings.remove(previous);
+    disposeSVSWorldGroup(previous);
+  }
+  const group=new THREE.Group();
+  group.name='High-resolution terrain-aligned features · '+detail.site.title;
+  const buildingLayer=addSVSWorldBuildings(
+    satelliteMapInstance,group,world.bounds,buildings,demZoom,1800
+  );
+  const roadLayer=addSVSWorldRoads(
+    satelliteMapInstance,group,world.bounds,roads,demZoom,2600
+  );
+  if(imagery&&buildings.length){
+    addSVSWorldBuildingRoofTextures(
+      satelliteMapInstance,group,world.bounds,buildings,demZoom,imagery
+    );
+  }
+  world.buildings.add(group);
+  group.visible=world.activeSite==='all'||world.activeSite===siteId;
+  world.siteBuildingGroups[siteId]=group;
+  detail.featureDemZoom=demZoom;
+  detail.renderedBuildingCount=buildingLayer.count;
+  detail.renderedRoadCount=roadLayer.count;
+  world.buildingCount=Math.max(0,world.buildingCount-previousBuildings+buildingLayer.count);
+  world.roadCount=Math.max(0,world.roadCount-previousRoads+roadLayer.count);
+  if(world.buildStats){
+    world.buildStats.buildings=world.buildingCount;
+    world.buildStats.roads=world.roadCount;
+  }
+  refreshSVSCachedWorldStatus(world);
+}
+
 async function fetchSVSViewportMapFeatures(lng,lat,radius,token){
   const buildingRadius=Math.max(700,Math.min(2400,radius));
   const roadRadius=Math.max(1400,Math.min(4200,radius*1.7));
@@ -2802,7 +2842,7 @@ async function loadSVSViewportMapFeatures(world,center,radius,demZoom,imagery,to
 
 function svsViewportDetailSnapshot(world){
   const center=svsWorldTargetLngLat(world);
-  if(!svsIsPointInPNG(center.lng,center.lat))return null;
+  if(center.lng<140.4||center.lng>156.6||center.lat<-12||center.lat>-1)return null;
   const distance=world.camera.position.distanceTo(world.controls.target);
   const verticalWorld=2*distance*Math.tan(THREE.MathUtils.degToRad(world.camera.fov*.5));
   const aspect=Math.max(.55,world.camera.aspect||1);
@@ -2852,6 +2892,14 @@ async function loadSVSViewportDetail(world,snapshot){
   const patch=addSVSHighResolutionDetailPatch(
     satelliteMapInstance,world,world.contentGroup,world.bounds,snapshot.bounds,dem,imagery
   );
+  const nearbySite=Object.values(sites)
+    .map(site=>({site,distance:svsApproxDistanceMeters(
+      snapshot.center.lng,snapshot.center.lat,site.lng,site.lat
+    )}))
+    .sort((a,b)=>a.distance-b.distance)[0];
+  if(nearbySite&&nearbySite.distance<6000){
+    rebuildSVSSiteFeaturesForElevation(world,nearbySite.site.id,dem.zoom,imagery);
+  }
   const oldPatch=world.visibleDetailPatch;
   world.visibleDetailPatch=patch;
   world.visibleDetailBounds=snapshot.bounds;
@@ -2908,8 +2956,10 @@ function refreshSVSCachedWorldStatus(world){
   if(!status)return;
   const stats=world.buildStats;
   const cityText='whole-country terrain with camera-following HD coverage';
+  const totalBuildings=world.buildingCount+(world.dynamicBuildingCount||0);
+  const totalRoads=(world.roadCount||0)+(world.dynamicRoadCount||0);
   const buildingText=world.buildingLoadComplete
-    ? (world.buildingCount.toLocaleString()+' mapped 3D buildings across '+world.footprintSites+'/3 sites · '+(world.roadCount||0).toLocaleString()+' mapped roads')
+    ? (totalBuildings.toLocaleString()+' mapped 3D buildings cached · '+totalRoads.toLocaleString()+' mapped roads')
     : 'OpenStreetMap buildings and roads loading in background';
   const detailText=world.visibleDetailText||'HD satellite detail streams as you pan and zoom across PNG';
   status.dataset.state='ready';
@@ -3182,7 +3232,6 @@ function focusSVSWorldSite(id='all',animate=true){
   world.camera.far=30000;
   world.camera.updateProjectionMatrix();
   animateSVSWorldCamera(world,position,target,animate);
-  if(svsWorldActiveSite!=='all')ensureSVSSiteFocusDetail(svsWorldActiveSite);
 }
 
 function setSVSWorldMapView(id='all',animate=true){
