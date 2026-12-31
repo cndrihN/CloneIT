@@ -497,8 +497,8 @@ function buildInterior(site) {
     addCable(interiorRoot,[[1.05,2.18,.8],[1.05,1.7,.65],[.55,1.45,.45],[0,1.25,.45]],'#a9cc85');
     addCable(interiorRoot,[[0,1.2,.45],[.75,1.12,.5],[1.5,1.15,.4]],'#e2bc83');
     const patchMat=ownedMat('#27343a',.44,.45);
-    addBox(interiorRoot,3.85,.32,.22,0,2.94,-1.45,patchMat);
-    for(let port=0;port<18;port++)addBox(interiorRoot,.105,.11,.035,-1.78+port*.21,2.94,-1.31,ownedMat(port%3===0?'#84dba4':'#8bb5d0',.35,.2),false);
+    addBox(interiorRoot,2.7,.28,.22,0,2.92,-1.45,patchMat);
+    for(let port=0;port<12;port++)addBox(interiorRoot,.105,.1,.035,-1.1+port*.2,2.92,-1.31,ownedMat(port%3===0?'#84dba4':'#8bb5d0',.35,.2),false);
     const pdu=addBox(interiorRoot,.2,2.08,.12,2.02,1.35,-.12,roomTrim);
     pdu.userData.deviceInfo={title:'Rack power distribution',category:'Power',details:'Illustrative vertical rack PDU with monitored outlet indicators. Electrical feeds and load values are not connected to live systems.'};
   }else{
@@ -959,11 +959,13 @@ function createNavigationMode(mode){
   if(cameraTweenFrame!==null){cancelAnimationFrame(cameraTweenFrame);cameraTweenFrame=null;}
   navigationMode=mode;if(!interiorMode)setInteriorMode(true,false);
   autoRotate=false;controls.autoRotate=false;controls.enabled=false;
-  ensurePlayerAvatar();playerPosition.set(0,.08,1.28);playerYaw=0;playerPitch=-.04;resetMovementInput();
+  ensurePlayerAvatar();playerPosition.set(0,.08,1.38);playerYaw=0;playerPitch=-.16;resetMovementInput();
   if(playerAvatar)playerAvatar.visible=mode==='third-person';
   updateNavigationButtons();updateWalkCamera();
 }
 function updateWalkCamera(){
+  canvas.dataset.navigationMode=navigationMode;
+  canvas.dataset.walkPosition=playerPosition.x.toFixed(2)+','+playerPosition.y.toFixed(2)+','+playerPosition.z.toFixed(2);
   if(navigationMode==='orbit'||!camera||!controls)return;
   if(navigationMode==='first-person'){
     camera.position.set(playerPosition.x,playerPosition.y+1.58,playerPosition.z);

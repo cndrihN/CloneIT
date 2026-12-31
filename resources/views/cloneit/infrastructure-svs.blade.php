@@ -477,7 +477,6 @@ body.cv-site .infra-page .infra-model-wrap:has(.infra-walk-pad:not([hidden])) .i
             <div class="infra-model-grain"></div>
             <div class="infra-float-callout infra-float-top" id="infra-callout-top"><b>01 · STARLINK DISH → SATELLITE WAN</b><small>Roof-mounted satellite terminal</small></div>
             <div class="infra-float-callout infra-float-bottom" id="infra-callout-bottom"><b>02 · MIKROTIK → WIREGUARD CLIENT</b><small>Branch gateway tunnels to Lae HO</small></div>
-          </div>
           <div class="infra-walk-pad" id="infra-walk-pad" hidden aria-label="Walk navigation controls">
             <div class="infra-walk-pad-grid">
               <button type="button" data-walk-move="forward" aria-label="Move forward">↑</button>
@@ -485,6 +484,7 @@ body.cv-site .infra-page .infra-model-wrap:has(.infra-walk-pad:not([hidden])) .i
               <button type="button" data-walk-move="backward" aria-label="Move backward">↓</button>
               <button type="button" data-walk-move="right" aria-label="Move right">→</button>
             </div><small>MOVE</small>
+          </div>
           </div>
           <div class="infra-model-controls">
             <button type="button" id="infra-rotate-toggle" class="active">Auto rotation: on</button>
