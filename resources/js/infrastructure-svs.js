@@ -902,6 +902,7 @@ function resetMovementInput(){
   document.querySelectorAll('[data-walk-move].pressed').forEach(button=>button.classList.remove('pressed'));
 }
 function updateNavigationButtons(){
+  canvas.dataset.navigationMode=navigationMode;
   document.querySelectorAll('[data-navigation-mode]').forEach(button=>{
     button.classList.toggle('active',button.dataset.navigationMode===navigationMode);
     button.setAttribute('aria-pressed',String(button.dataset.navigationMode===navigationMode));
@@ -1010,7 +1011,7 @@ function closeEquipmentInfo(){
 document.querySelectorAll('[data-navigation-mode]').forEach(button=>button.addEventListener('click',()=>createNavigationMode(button.dataset.navigationMode)));
 document.querySelectorAll('[data-walk-move]').forEach(button=>{
   const direction=button.dataset.walkMove;
-  const down=event=>{event.preventDefault();button.setPointerCapture?.(event.pointerId);movementInput[direction]=true;button.classList.add('pressed');};
+  const down=event=>{event.preventDefault();movementInput[direction]=true;button.classList.add('pressed');};
   const up=event=>{event.preventDefault();movementInput[direction]=false;button.classList.remove('pressed');};
   button.addEventListener('pointerdown',down);
   ['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(name=>button.addEventListener(name,up));
