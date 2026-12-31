@@ -645,7 +645,6 @@ async function initializeSatelliteMap() {
     });
     satelliteMapInstance=map;
     window.svsMap=map;
-    window.__SVS_MAP__=map;
     map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
     map.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-left');
 
@@ -880,10 +879,72 @@ async function initializeSatelliteMap() {
       map.setLayoutProperty('vpn-lines-visible-core','visibility','visible');
       map.setLayoutProperty('vpn-lines-layer','visibility','visible');
 
+      // SVG overlay keeps the logical WireGuard links visible over pitched 3D terrain.
+      // It uses MapLibre's live projection, so each endpoint stays aligned to its site pin.
+      const routeSvgNamespace='http://www.w3.org/2000/svg';
+      const routeOverlay=document.createElementNS(routeSvgNamespace,'svg');
+      routeOverlay.setAttribute('class','infra-vpn-route-overlay');
+      routeOverlay.setAttribute('aria-hidden','true');
+      routeOverlay.style.position='absolute';
+      routeOverlay.style.inset='0';
+      routeOverlay.style.width='100%';
+      routeOverlay.style.height='100%';
+      routeOverlay.style.overflow='hidden';
+      routeOverlay.style.pointerEvents='none';
+      routeOverlay.style.zIndex='0';
+      const routeSegments=[
+        {id:'kokopo-to-lae',coordinates:[siteCoordinates.kokopo,siteCoordinates.lae]},
+        {id:'hagen-to-lae',coordinates:[siteCoordinates.hagen,siteCoordinates.lae]}
+      ];
+      const routeSvgPaths=routeSegments.map(segment=>{
+        const group=document.createElementNS(routeSvgNamespace,'g');
+        group.setAttribute('data-route-id',segment.id);
+        const casing=document.createElementNS(routeSvgNamespace,'path');
+        casing.setAttribute('fill','none');
+        casing.setAttribute('stroke','#fff7f7');
+        casing.setAttribute('stroke-width','9');
+        casing.setAttribute('stroke-linecap','round');
+        casing.setAttribute('stroke-linejoin','round');
+        casing.setAttribute('stroke-dasharray','12 8');
+        casing.setAttribute('opacity','.98');
+        const red=document.createElementNS(routeSvgNamespace,'path');
+        red.setAttribute('fill','none');
+        red.setAttribute('stroke','#ef3038');
+        red.setAttribute('stroke-width','5.5');
+        red.setAttribute('stroke-linecap','round');
+        red.setAttribute('stroke-linejoin','round');
+        red.setAttribute('stroke-dasharray','12 8');
+        red.setAttribute('opacity','1');
+        group.append(casing,red);
+        routeOverlay.appendChild(group);
+        return {segment,casing,red};
+      });
+      map.getCanvasContainer().prepend(routeOverlay);
+      const updateRouteOverlay=()=>{
+        const width=map.getContainer().clientWidth;
+        const height=map.getContainer().clientHeight;
+        if(!width||!height)return;
+        routeOverlay.setAttribute('viewBox','0 0 '+width+' '+height);
+        routeSvgPaths.forEach(({segment,casing,red})=>{
+          const pathData=segment.coordinates.map((coordinate,index)=>{
+            const point=map.project(coordinate);
+            return (index===0?'M ':'L ')+point.x.toFixed(2)+' '+point.y.toFixed(2);
+          }).join(' ');
+          casing.setAttribute('d',pathData);
+          red.setAttribute('d',pathData);
+        });
+      };
+      map.on('render',updateRouteOverlay);
+      map.on('resize',updateRouteOverlay);
+      map.on('move',updateRouteOverlay);
+      map.once('idle',updateRouteOverlay);
+      updateRouteOverlay();
+
       Object.values(sites).forEach((site,index)=>{
         const marker=document.createElement('button');
         marker.type='button';
         marker.className='infra-map-marker';
+        marker.style.zIndex='3';
         marker.dataset.siteId=site.id;
         marker.classList.toggle('is-active',site.id===activeSite.id);
         marker.innerHTML='<svg class="infra-map-pin" viewBox="0 0 40 48" width="40" height="48" aria-hidden="true"><path d="M20 47C17 42.5 2 27.5 2 18.5 2 8.8 10.1 1 20 1s18 7.8 18 17.5C38 27.5 23 42.5 20 47Z" fill="#ef4444" stroke="#ffffff" stroke-width="2"/><text x="20" y="23" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="800" fill="#ffffff">'+String(index+1)+'</text></svg>';
