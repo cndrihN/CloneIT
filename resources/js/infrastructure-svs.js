@@ -3234,7 +3234,43 @@ function initializeSVSGameWorld(){
         camera.position.x+=shiftX;camera.position.z+=shiftZ;
       }
     }
-    const cameraDistance=camera.position.distanceTo(controls.target);
+    let cameraDistance=camera.position.distanceTo(controls.target);
+
+    // Keep the eye above the real ground/sea surface when the user tilts
+    // almost horizontally. Without this guard the orbit camera can dip below
+    // a coastal slope or the ocean plane and render only the dark underside.
+    if(world.bounds){
+      const cameraMercatorX=world.bounds.centerX+camera.position.x/world.bounds.horizontalScale;
+      const cameraMercatorY=world.bounds.centerY-camera.position.z/world.bounds.horizontalScale;
+      const cameraLng=cameraMercatorX/SVS_MERCATOR_RADIUS*180/Math.PI;
+      const cameraLat=svsLatitudeFromMercator(cameraMercatorY);
+      let minimumCameraY=-.34; // remain above the ocean surface at y = -0.42
+      if(svsIsPointInPNG(cameraLng,cameraLat)){
+        const groundElevation=sampleSVSElevation(
+          satelliteMapInstance,cameraLng,cameraLat,world.terrainStats?.demZoom||7
+        );
+        const clearance=Math.max(.00015,cameraDistance*.00035);
+        minimumCameraY=groundElevation*world.bounds.verticalScale+clearance;
+      }
+      if(camera.position.y<minimumCameraY){
+        camera.position.y=minimumCameraY;
+        controls.update();
+        cameraDistance=camera.position.distanceTo(controls.target);
+      }
+    }
+
+    // Use a camera-relative clipping range: a fixed 0.004 near plane clips
+    // close terrain and building faces when the user reaches street-level zoom.
+    // A tighter far plane at city zoom also improves depth precision.
+    const desiredNear=Math.max(.00008,cameraDistance*.00055);
+    const desiredFar=Math.max(220,cameraDistance*8);
+    if(Math.abs(camera.near-desiredNear)>Math.max(.00001,camera.near*.12)||
+       Math.abs(camera.far-desiredFar)>Math.max(1,camera.far*.12)){
+      camera.near=desiredNear;
+      camera.far=desiredFar;
+      camera.updateProjectionMatrix();
+    }
+
     const showRegionalContext=world.activeSite==='all'&&cameraDistance>world.cameraDistance*.16;
     const viewportHeight=Math.max(1,world.canvas?.clientHeight||600);
     const worldPerPixel=(2*Math.max(.000001,cameraDistance)*
