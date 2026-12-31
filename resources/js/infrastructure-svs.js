@@ -1884,6 +1884,40 @@ function addSVSWorldBuildings(map,parent,bounds){
   return {group:buildingGroup,count:added};
 }
 
+function addSVSWorldSatellite(parent,sitePosition,index,cameraDistance,groundMax){
+  const group=new THREE.Group();
+  const bodyMaterial=new THREE.MeshStandardMaterial({color:'#e1e8e8',roughness:.34,metalness:.48});
+  const panelMaterial=new THREE.MeshStandardMaterial({color:'#245c83',roughness:.3,metalness:.5,emissive:'#102a42',emissiveIntensity:.16});
+  const edgeMaterial=new THREE.MeshStandardMaterial({color:'#8fc2d8',roughness:.38,metalness:.42});
+  const body=new THREE.Mesh(new THREE.BoxGeometry(5.2,1.9,3.6),bodyMaterial);
+  body.castShadow=true;group.add(body);
+  for(const side of [-1,1]){
+    const panel=new THREE.Mesh(new THREE.BoxGeometry(10,.18,5.6),panelMaterial);
+    panel.position.x=side*8.2;panel.castShadow=true;group.add(panel);
+    const edge=new THREE.Mesh(new THREE.BoxGeometry(10.1,.08,.12),edgeMaterial);
+    edge.position.set(side*8.2,.14,0);group.add(edge);
+  }
+  const dish=new THREE.Mesh(new THREE.SphereGeometry(.82,16,12),new THREE.MeshStandardMaterial({color:'#f0f4f1',roughness:.28,metalness:.34}));
+  dish.position.set(0,1.4,2.05);group.add(dish);
+
+  const radius=Math.max(16,Math.min(34,cameraDistance*.047));
+  const height=groundMax+Math.max(76,cameraDistance*.16)+index*12;
+  const track=new THREE.Mesh(
+    new THREE.TorusGeometry(radius,.2,5,80),
+    new THREE.MeshBasicMaterial({color:'#9ed8ed',transparent:true,opacity:.25})
+  );
+  track.rotation.x=Math.PI/2;
+  track.position.set(sitePosition.x,height,sitePosition.z);
+  parent.add(track);
+  parent.add(group);
+
+  const beamGeometry=new THREE.BufferGeometry();
+  beamGeometry.setAttribute('position',new THREE.BufferAttribute(new Float32Array(6),3));
+  const beam=new THREE.Line(beamGeometry,new THREE.LineBasicMaterial({color:'#83d9ff',transparent:true,opacity:.55}));
+  parent.add(beam);
+  return {group,beam,sitePosition,radius,height,phase:index*2.1};
+}
+
 function createSVSRealWorldTerrain(map,world,token){
   const bounds=worldMercatorBounds(map);
   const canvas=map.getCanvas();
@@ -1963,6 +1997,11 @@ function createSVSRealWorldTerrain(map,world,token){
     const marker=addSVSWorldSiteMarker(world.contentGroup,site,bounds,map);
     if(marker)world.sitePositions[site.id]=marker;
   });
+
+  const highestTerrain=maxElevation*bounds.verticalScale;
+  world.satellites=Object.values(world.sitePositions).map((site,index)=>
+    addSVSWorldSatellite(world.contentGroup,site.point,index,world.cameraDistance,highestTerrain)
+  );
 
   // Draw the real site-to-site VPN relationships above the terrain. These are
   // illustrative network overlays; the land underneath remains surveyed data.
@@ -2082,11 +2121,21 @@ function initializeSVSGameWorld(){
   const clock=new THREE.Clock();
   renderer.setAnimationLoop(()=>{
     if(!svsGameWorldActive||!svsGameWorld)return;
-    const delta=Math.min(clock.getDelta(),.05);
+    const delta=Math.min(clock.getDelta(),.05),elapsed=clock.elapsedTime;
     controls.update();
     world.clouds.forEach(({cloud,speed})=>{
       cloud.position.x+=speed*delta;
       if(world.bounds&&cloud.position.x>world.bounds.width*.58)cloud.position.x=-world.bounds.width*.58;
+    });
+    world.satellites?.forEach(({group,beam,sitePosition,radius,height,phase})=>{
+      const angle=elapsed*.22+phase;
+      group.position.set(sitePosition.x+Math.cos(angle)*radius,height+Math.sin(angle*1.3)*4,sitePosition.z+Math.sin(angle)*radius);
+      group.rotation.set(Math.sin(angle)*.08,angle*.72,Math.cos(angle)*.06);
+      const points=beam.geometry.attributes.position.array;
+      points[0]=group.position.x;points[1]=group.position.y;points[2]=group.position.z;
+      points[3]=sitePosition.x;points[4]=sitePosition.y+5;points[5]=sitePosition.z;
+      beam.geometry.attributes.position.needsUpdate=true;
+      beam.geometry.computeBoundingSphere();
     });
     renderer.render(scene,camera);
   });
