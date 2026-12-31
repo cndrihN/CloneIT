@@ -1587,11 +1587,20 @@ async function initializeSatelliteMap() {
       map.fitBounds([[sites.hagen.lng,sites.hagen.lat],[sites.kokopo.lng,sites.kokopo.lat]],{
         padding:{top:48,bottom:48,left:48,right:48},duration:650,maxZoom:5.25,pitch:52
       });
-      map.once('idle',()=>{
-        if(svsGameWorldActive)setSVSGameWorldMode(true);
-      });
-      mapStatus.dataset.state='ready';
-      mapStatus.textContent='Satellite imagery ready · 3D terrain enabled · mapped buildings, rivers and roads appear where source data exists.';
+      // The map is intentionally hidden while the 3D world is the default.
+      // Waiting for MapLibre's idle event here can deadlock startup because a
+      // hidden map may never reach a paint/idle cycle. Initialize Three.js as
+      // soon as the style is loaded; its own container is already visible.
+      if(svsGameWorldActive){
+        mapStatus.dataset.state='loading';
+        mapStatus.textContent='Preparing the realistic 3D regional world…';
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{
+          if(svsGameWorldActive)setSVSGameWorldMode(true);
+        }));
+      }else{
+        mapStatus.dataset.state='ready';
+        mapStatus.textContent='Satellite imagery ready · 3D terrain enabled · mapped buildings, rivers and roads appear where source data exists.';
+      }
       byId('infra-map-buildings').classList.add('active');
     });
     let satelliteFallbackActivated=false;
