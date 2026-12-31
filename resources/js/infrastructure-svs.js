@@ -53,7 +53,7 @@ function refreshSitePanel(site) {
 
 const canvas = byId('infra-model-canvas');
 const modelWrap = canvas.parentElement;
-let renderer, camera, scene, controls, modelRoot, animatedPath, signalDots = [], resizeObserver;
+let renderer, camera, scene, controls, modelRoot, buildingRoot, animatedPath, signalDots = [], resizeObserver;
 let autoRotate = true;
 let autoRotateBeforeInterior = true;
 const clock = new THREE.Clock();
@@ -585,7 +585,10 @@ function buildKokopoCompound() {
   addBox(modelRoot,11.35,.12,.18,0,-.05,-4.31,kerb,false);
   addBox(modelRoot,.18,.12,8.6,-5.57,-.05,0,kerb,false);
   addBox(modelRoot,.18,.12,8.6,5.57,-.05,0,kerb,false);
-  addHouse(modelRoot);
+  buildingRoot=new THREE.Group();
+  buildingRoot.name='SVS Kokopo building shell';
+  modelRoot.add(buildingRoot);
+  addHouse(buildingRoot);
   addCompoundFence(modelRoot);
   // Entry walkway and a small service driveway along the west elevation.
   addBox(modelRoot,1.65,.075,2.35,0,-.015,3.25,concrete,false);
@@ -627,6 +630,7 @@ function clearModel() {
   modelOwnedMaterials=[];
   modelRoot=new THREE.Group();
   scene.add(modelRoot);
+  buildingRoot=null;
   signalDots=[];
   satelliteLinks=[];
   siteTrees=[];
@@ -642,7 +646,10 @@ function buildModel(site) {
     buildKokopoCompound();
   } else {
     addBox(modelRoot,11.2,.22,8.7,0,-.17,0,groundMat);
-    if(site.building==='office') addOffice(modelRoot); else addHouse(modelRoot);
+    buildingRoot=new THREE.Group();
+    buildingRoot.name=site.building==='office'?'SVS Head Office building shell':'SVS branch building shell';
+    modelRoot.add(buildingRoot);
+    if(site.building==='office') addOffice(buildingRoot); else addHouse(buildingRoot);
     addBox(modelRoot,1.5,.09,.9,-3.8,-.035,2.4,trimMat,false);
     addTree(modelRoot,-4.5,-2.8,.82);
     addTree(modelRoot,4.5,-2.7,.9);
@@ -672,20 +679,40 @@ function buildModel(site) {
   buildInterior(site);
   [0,1,2].forEach(i=>addSatelliteModel(modelRoot,dishPoint,i*2.1+0.4,8.3+i*.35));
 }
+function setBuildingShellOpacity(opacity) {
+  if(!buildingRoot)return;
+  buildingRoot.traverse(object=>{
+    if(!object.isMesh||!object.material)return;
+    const materials=Array.isArray(object.material)?object.material:[object.material];
+    materials.forEach(material=>{
+      if(material.userData.infraShellBase===undefined){
+        material.userData.infraShellBase={
+          opacity:material.opacity,
+          transparent:material.transparent,
+          depthWrite:material.depthWrite
+        };
+      }
+      const base=material.userData.infraShellBase;
+      const ghosted=opacity<1;
+      material.transparent=ghosted?true:base.transparent;
+      material.opacity=ghosted?opacity:base.opacity;
+      material.depthWrite=ghosted?false:base.depthWrite;
+      material.needsUpdate=true;
+    });
+  });
+}
 function setInteriorMode(open,animate=true) {
   if(!interiorRoot||!camera||!controls)return;
   interiorMode=!!open;
   interiorRoot.visible=interiorMode;
-  wallMat.transparent=interiorMode;wallMat.opacity=interiorMode?.12:1;wallMat.depthWrite=!interiorMode;wallMat.needsUpdate=true;
-  roofMat.transparent=interiorMode;roofMat.opacity=interiorMode?.08:1;roofMat.depthWrite=!interiorMode;roofMat.needsUpdate=true;
-  glassMat.transparent=interiorMode;glassMat.opacity=interiorMode?.35:1;glassMat.depthWrite=!interiorMode;glassMat.needsUpdate=true;
+  setBuildingShellOpacity(interiorMode?.14:1);
   if(interiorMode) {
     autoRotateBeforeInterior=autoRotate;
     autoRotate=false;controls.autoRotate=false;
     byId('infra-rotate-toggle').classList.remove('active');
     byId('infra-rotate-toggle').textContent='Auto rotation: off';
     // Move the inspection camera inside the building so the front door does not block the equipment.
-    animateCameraTo(activeSite.building==='office'?[0.15,3.05,1.38]:[0.1,1.95,1.38],activeSite.building==='office'?[0,2.0,-.55]:[0,1.15,-.55],animate?1500:0);
+    animateCameraTo(activeSite.building==='office'?[.25,3.2,6.0]:[.25,2.55,5.7],activeSite.building==='office'?[0,2.0,-.45]:[0,1.15,-.45],animate?1500:0);
   } else {
     autoRotate=autoRotateBeforeInterior;
     controls.autoRotate=autoRotate;
