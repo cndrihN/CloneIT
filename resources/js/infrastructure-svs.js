@@ -594,7 +594,8 @@ async function initializeSatelliteMap() {
       center:[147.25,-5.35],
       zoom:4.85,
       minZoom:3.5,
-      maxZoom:20,
+      // PNG site imagery is natively populated to about z19; cap at 18.5 to avoid blank/overscaled closeups.
+      maxZoom:18.5,
       maxPitch:82,
       pitch:54,
       bearing:-17,
