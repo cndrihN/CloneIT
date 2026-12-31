@@ -26,6 +26,7 @@ const sites = {
 };
 let activeSite = sites.kokopo;
 let satelliteMapInstance = null;
+let svsMapLayersReady = false;
 const byId = (id) => document.getElementById(id);
 const streetUrl = (site) => 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + site.lat + '%2C' + site.lng + '&heading=0&pitch=0&fov=85';
 const satelliteUrl = (site) => 'https://www.google.com/maps/@?api=1&map_action=map&center=' + site.lat + '%2C' + site.lng + '&zoom=18&basemap=satellite';
@@ -1576,6 +1577,7 @@ async function initializeSatelliteMap() {
             '<strong>'+site.title+'</strong><br>'+site.region+'<br><small>'+site.lat.toFixed(7)+', '+site.lng.toFixed(7)+'</small>'
           )).addTo(map);
       });
+      svsMapLayersReady=true;
       map.resize();
       map.fitBounds([[sites.hagen.lng,sites.hagen.lat],[sites.kokopo.lng,sites.kokopo.lat]],{
         padding:{top:48,bottom:48,left:48,right:48},duration:650,maxZoom:5.25,pitch:52
@@ -2285,24 +2287,42 @@ function setSVSGameWorldMode(enabled){
   byId('infra-map-globe').disabled=svsGameWorldActive;
 
   if(svsGameWorldActive){
+    status.dataset.state='loading';
+    status.textContent='Starting interactive 3D satellite terrain…';
     const world=initializeSVSGameWorld();
     world.resize();
-    if(map?.loaded()){
+
+    if(!map){
+      status.dataset.state='error';
+      status.textContent='The satellite map is not available yet. Reload the page and try again.';
+      return;
+    }
+
+    const startWorld=()=>{
+      if(!svsGameWorldActive)return;
       map.resize();
       setSVSWorldMapView(svsWorldActiveSite||'all',false);
+    };
+
+    // map.loaded() can be false during a flyTo or tile refresh even though
+    // the initial load event has already happened. Track our own layer-ready
+    // state so we never wait for an event that cannot fire a second time.
+    if(svsMapLayersReady){
+      startWorld();
     }else{
-      map?.once('load',()=>setSVSWorldMapView(svsWorldActiveSite||'all',false));
+      map.once('load',()=>{
+        svsMapLayersReady=true;
+        startWorld();
+      });
     }
-    status.dataset.state='loading';
-    status.textContent='Preparing interactive 3D satellite terrain…';
   }else{
     svsWorldBuildToken++;
     status.dataset.state='ready';
     status.textContent='Satellite imagery ready · real-world imagery with mapped terrain, roads, waterways and building data where available.';
-    if(map?.loaded()){
+    if(map){
       mapContainer.classList.remove('infra-map-source-hidden');
       map.resize();
-      map.easeTo({pitch:54,bearing:-17,duration:650});
+      if(svsMapLayersReady)map.easeTo({pitch:54,bearing:-17,duration:650});
     }
     byId('infra-map-globe').disabled=false;
     // Keep the renderer loop installed; it idles while this mode is hidden
