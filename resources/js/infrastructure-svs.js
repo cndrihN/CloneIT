@@ -2157,43 +2157,92 @@ function initializeSVSGameWorld(){
 
 async function rebuildSVSRealWorld(id='all',animate=true){
   const map=satelliteMapInstance;
-  if(!map||!map.loaded()||!svsGameWorldActive)return;
+  // Do not gate on map.loaded(): fitBounds/flyTo can temporarily make it false
+  // immediately after the camera changes, which previously skipped the build
+  // entirely and left the Three.js canvas showing only its blue clear colour.
+  if(!map||!svsGameWorldActive)return;
+
   const world=initializeSVSGameWorld();
   const token=++svsWorldBuildToken;
   world.buildToken=token;
   world.activeSite=id;
   svsWorldActiveSite=id;
-  byId('infra-map-status').dataset.state='loading';
-  byId('infra-map-status').textContent='Building real 3D satellite landscape and sampling elevation…';
 
-  const finish=async()=>{
+  const status=byId('infra-map-status');
+  status.dataset.state='loading';
+  status.textContent='Preparing real 3D satellite terrain and elevation…';
+
+  let building=false;
+  let hasBuilt=false;
+  let queuedRefresh=false;
+
+  const buildTerrain=async(refresh=false)=>{
     if(token!==svsWorldBuildToken||!svsGameWorldActive)return;
+    if(building){
+      if(refresh)queuedRefresh=true;
+      return;
+    }
+    if(hasBuilt&&!refresh)return;
+
+    building=true;
     try{
+      map.resize();
       map.redraw();
+      // Copy the last completed satellite frame after MapLibre has had two
+      // paints to apply the new extent. A later idle event refreshes the
+      // texture and terrain once all newly requested tiles have arrived.
       await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
       if(token!==svsWorldBuildToken||!svsGameWorldActive)return;
+
       createSVSRealWorldTerrain(map,world,token);
       if(id!=='all'&&world.sitePositions[id]){
         const position=world.sitePositions[id].point;
         world.controls.target.set(position.x,position.y,position.z);
-        world.camera.position.set(position.x+world.cameraDistance*.36,position.y+world.cameraDistance*.58,position.z+world.cameraDistance*.58);
+        world.camera.position.set(
+          position.x+world.cameraDistance*.36,
+          position.y+world.cameraDistance*.58,
+          position.z+world.cameraDistance*.58
+        );
         world.controls.maxPolarAngle=Math.PI*.485;
         world.controls.update();
       }
       world.resize();
+      hasBuilt=true;
     }catch(error){
       console.error('SVS realistic 3D terrain failed:',error);
-      byId('infra-map-status').dataset.state='error';
-      byId('infra-map-status').textContent='The 3D terrain could not be prepared. The real satellite map remains available.';
+      status.dataset.state='error';
+      status.textContent='The 3D terrain could not be prepared. The satellite map remains available.';
+    }finally{
+      building=false;
+      if(queuedRefresh&&token===svsWorldBuildToken&&svsGameWorldActive){
+        queuedRefresh=false;
+        requestAnimationFrame(()=>buildTerrain(true));
+      }
     }
   };
 
-  if(animate){
-    const handleIdle=()=>finish();
-    map.once('idle',handleIdle);
-  }else{
-    map.once('idle',()=>finish());
-  }
+  // Always build immediately from the already-visible map canvas. Never make
+  // the initial 3D scene depend on an "idle" event that may not fire again.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>buildTerrain(false)));
+
+  // If tile requests are still in flight, refresh after MapLibre becomes idle.
+  map.once('idle',()=>buildTerrain(true));
+
+  // Safety fallback for mobile browsers or tile providers that keep the map
+  // busy: the existing map canvas is still a usable texture source.
+  window.setTimeout(()=>{
+    if(!hasBuilt&&token===svsWorldBuildToken&&svsGameWorldActive){
+      buildTerrain(false);
+    }
+  },1800);
+
+  // A second refresh catches late terrain/satellite tiles without blocking the
+  // first visible 3D render.
+  window.setTimeout(()=>{
+    if(hasBuilt&&token===svsWorldBuildToken&&svsGameWorldActive){
+      buildTerrain(true);
+    }
+  },5200);
 }
 
 function setSVSWorldMapView(id='all',animate=true){
