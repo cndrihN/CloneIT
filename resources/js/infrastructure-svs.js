@@ -528,6 +528,7 @@ function addTerrainBackdrop(parent) {
 }
 
 function addCompoundFence(parent) {
+  const concrete=ownedMat('#b5bbb0',.96);
   const postMat=ownedMat('#4a5b4b',.78);
   const railMat=ownedMat('#7a8a75',.82);
   const capMat=ownedMat('#263630',.56,.12);
