@@ -3175,6 +3175,9 @@ function scheduleSVSViewportDetail(world,force=false){
   if(world.visibleDetailTimer)window.clearTimeout(world.visibleDetailTimer);
   world.visibleDetailTimer=window.setTimeout(()=>{
     world.visibleDetailTimer=null;
+    // A queued generic viewport timer may have been created before a branch
+    // was selected. Re-check here as well, or it can supersede the site patch.
+    if(world.pendingSiteDetailRequest)return;
     const latest=svsViewportDetailSnapshot(world);
     if(!latest)return;
     if(!force&&world.visibleDetailKey===latest.areaKey)return;
@@ -3195,6 +3198,7 @@ function ensureSVSSiteFocusDetail(siteId){
   const range=svsTileRangeForBounds(bounds,zoom);
   const areaKey='site-focus:'+site.id+':'+zoom+':'+range.minX+':'+range.minY+':'+range.maxX+':'+range.maxY;
   if(world.visibleDetailKey===areaKey||world.pendingSiteDetailRequest===areaKey)return;
+  if(world.visibleDetailTimer){window.clearTimeout(world.visibleDetailTimer);world.visibleDetailTimer=null;}
   world.pendingSiteDetailRequest=areaKey;
   world.visibleDetailText='Loading '+site.starlinkLabel+' local satellite imagery · Esri zoom '+zoom+'…';
   refreshSVSCachedWorldStatus(world);
