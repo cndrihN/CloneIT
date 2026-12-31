@@ -1789,7 +1789,7 @@ function svsTerrariumTileCoordinate(lng,lat,zoom){
 }
 
 async function loadSVSTerrariumTiles(bounds,map,token){
-  const zoom=Math.max(9,Math.min(14,Math.floor(map.getZoom()+4.25)));
+  const zoom=Math.max(7,Math.min(14,Math.floor(map.getZoom()+1.75)));
   const westLng=bounds.westX/SVS_MERCATOR_RADIUS*180/Math.PI;
   const eastLng=bounds.eastX/SVS_MERCATOR_RADIUS*180/Math.PI;
   const southLat=svsLatitudeFromMercator(bounds.southY);
@@ -1797,10 +1797,12 @@ async function loadSVSTerrariumTiles(bounds,map,token){
 
   const northWest=svsTerrariumTileCoordinate(westLng,northLat,zoom);
   const southEast=svsTerrariumTileCoordinate(eastLng,southLat,zoom);
-  const minX=Math.max(0,Math.min(northWest.tileX,southEast.tileX)-1);
-  const maxX=Math.min(2**zoom-1,Math.max(northWest.tileX,southEast.tileX)+1);
-  const minY=Math.max(0,Math.min(northWest.tileY,southEast.tileY)-1);
-  const maxY=Math.min(2**zoom-1,Math.max(northWest.tileY,southEast.tileY)+1);
+  const padding=map.getZoom()>10?1:0;
+  const minX=Math.max(0,Math.min(northWest.tileX,southEast.tileX)-padding);
+  const maxX=Math.min(2**zoom-1,Math.max(northWest.tileX,southEast.tileX)+padding);
+  const minY=Math.max(0,Math.min(northWest.tileY,southEast.tileY)-padding);
+  const maxY=Math.min(2**zoom-1,Math.max(northWest.tileY,southEast.tileY)+padding);
+  const totalTiles=(maxX-minX+1)*(maxY-minY+1);
   const requests=[];
 
   for(let x=minX;x<=maxX;x++){
@@ -1827,7 +1829,7 @@ async function loadSVSTerrariumTiles(bounds,map,token){
 
   if(token!==svsWorldBuildToken)return {zoom,loaded:0};
   svsTerrariumTileZoom=zoom;
-  return {zoom,loaded:requests.length,tiles:requests.length+1};
+  return {zoom,loaded:requests.length,tiles:totalTiles};
 }
 
 function sampleSVSElevation(map,lng,lat){
@@ -2020,8 +2022,8 @@ function createSVSRealWorldTerrain(map,world,token){
   texture.needsUpdate=true;
 
   const compact=window.matchMedia('(max-width:760px)').matches||(navigator.hardwareConcurrency||8)<6;
-  const cols=compact?144:208;
-  const rows=Math.max(compact?80:112,Math.round(cols*bounds.spanY/bounds.spanX));
+  const cols=compact?224:320;
+  const rows=Math.max(compact?140:180,Math.round(cols*bounds.spanY/bounds.spanX));
   const positions=new Float32Array((cols+1)*(rows+1)*3);
   const uvs=new Float32Array((cols+1)*(rows+1)*2);
   const indices=[];
