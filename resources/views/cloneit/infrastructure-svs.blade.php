@@ -419,7 +419,7 @@ body.cv-site .infra-page .infra-model-wrap:has(.infra-walk-pad:not([hidden])) .i
 
 /* Real 3D terrain canvas overlays the hidden-but-live MapLibre texture source. */
 body.cv-site .infra-page .infra-map-viewport{position:relative;width:100%;min-height:320px;overflow:hidden;border-radius:10px;isolation:isolate;background:#102b3a}
-body.cv-site .infra-page #infra-map{position:relative;z-index:1;width:100%;height:510px;border-radius:10px;overflow:hidden;background:var(--infra-surface-soft);transition:opacity .12s ease}
+body.cv-site .infra-page #infra-map{position:relative;z-index:1;width:100%;height:620px;border-radius:10px;overflow:hidden;background:var(--infra-surface-soft);transition:opacity .12s ease}
 body.cv-site .infra-page #infra-map[hidden]{display:none!important}
 body.cv-site .infra-page #infra-map.infra-map-source-hidden{opacity:0!important;pointer-events:none!important}
 body.cv-site .infra-page #infra-game-world{position:absolute;z-index:5;inset:0;width:100%;height:100%;overflow:hidden;border-radius:10px;background:#8bb5c8;pointer-events:auto}
@@ -435,8 +435,8 @@ body.cv-site .infra-page #infra-world-mode.active{background:#84cc16!important;c
 body.cv-site .infra-page #infra-world-mode{font-weight:800}
 body.cv-site .infra-page #infra-map-globe:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:760px){
- body.cv-site .infra-page #infra-map{height:510px}
- body.cv-site .infra-page #infra-game-world{height:510px}
+ body.cv-site .infra-page #infra-map{height:600px}
+ body.cv-site .infra-page #infra-game-world{height:600px}
  body.cv-site .infra-page .infra-game-world-hud{inset:9px 9px auto 9px;gap:7px}
  body.cv-site .infra-page .infra-game-world-hud>div{padding:8px 10px}
  body.cv-site .infra-page .infra-game-world-hud b{font-size:9px}
