@@ -1965,12 +1965,12 @@ const svsOSMBuildingCache=new Map();
 async function fetchSVSBuildingFootprints(site,token){
   if(!site)return [];
   if(svsOSMBuildingCache.has(site.id))return svsOSMBuildingCache.get(site.id);
-  const query='[out:json][timeout:25];way["building"](around:3200,'+site.lat+','+site.lng+');out tags geom;';
+  const query='[out:json][timeout:32];way["building"](around:1800,'+site.lat+','+site.lng+');out tags geom;';
   const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
   let lastError=null;
   for(const endpoint of endpoints){
     if(token!==svsWorldBuildToken)return [];
-    const controller=new AbortController(),timeout=window.setTimeout(()=>controller.abort(),15000);
+    const controller=new AbortController(),timeout=window.setTimeout(()=>controller.abort(),35000);
     try{
       const response=await fetch(endpoint,{method:'POST',mode:'cors',signal:controller.signal,
         headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8','Accept':'application/json'},
@@ -2279,21 +2279,47 @@ async function createSVSRealWorldTerrain(map,world,token){
   if(token!==svsWorldBuildToken) return null;
   if(!baseImagery)throw new Error('The regional Esri satellite mosaic could not be prepared.');
 
-  const siteDetails=await Promise.all(Object.values(sites).map(async site=>{
+  const siteDetails=[];
+  const citySites=Object.values(sites);
+  for(let index=0;index<citySites.length;index++){
+    const site=citySites[index];
     const cityBounds=svsSiteCityBounds(site.id);
-    const settled=await Promise.allSettled([
+    const status=byId('infra-map-status');
+    if(status)status.textContent='Preparing HD city detail '+(index+1)+' of 3 · '+site.title+'…';
+    // City mosaics are loaded one location at a time to avoid a large burst of
+    // Esri/AWS requests that can cause every city tile to be throttled.
+    const [demResult,imageryResult]=await Promise.allSettled([
       loadSVSTerrariumTiles(cityBounds,map,token,17),
-      loadSVSSatelliteTexture(cityBounds,token,18,225),
-      fetchSVSBuildingFootprints(site,token)
+      loadSVSSatelliteTexture(cityBounds,token,17,96)
     ]);
-    const value=index=>settled[index].status==='fulfilled'?settled[index].value:null;
-    return {
-      site,cityBounds,
-      cityDem:value(0),
-      cityImagery:value(1),
-      buildings:Array.isArray(value(2))?value(2):[]
-    };
-  }));
+    if(token!==svsWorldBuildToken)return null;
+    let cityDem=demResult.status==='fulfilled'?demResult.value:null;
+    let cityImagery=imageryResult.status==='fulfilled'?imageryResult.value:null;
+    if(!cityImagery){
+      console.warn('SVS city imagery unavailable at z17; retrying lower-resolution tile mosaic:',site.id,imageryResult.reason);
+      try{cityImagery=await loadSVSSatelliteTexture(cityBounds,token,16,72);}
+      catch(retryError){console.warn('SVS city imagery retry failed:',site.id,retryError);}
+    }
+    if(!cityDem){
+      console.warn('SVS city elevation tiles unavailable:',site.id,demResult.reason);
+      try{cityDem=await loadSVSTerrariumTiles(cityBounds,map,token,16);}
+      catch(retryError){console.warn('SVS city elevation retry failed:',site.id,retryError);}
+    }
+    siteDetails.push({site,cityBounds,cityDem,cityImagery,buildings:[]});
+  }
+  if(token!==svsWorldBuildToken)return null;
+
+  // Footprint lookups run after the image mosaics so they cannot compete with
+  // the larger satellite/elevation tile batches for network slots.
+  const buildingResults=await Promise.allSettled(
+    siteDetails.map(detail=>fetchSVSBuildingFootprints(detail.site,token))
+  );
+  buildingResults.forEach((result,index)=>{
+    siteDetails[index].buildings=result.status==='fulfilled'&&Array.isArray(result.value)?result.value:[];
+    if(result.status==='rejected'){
+      console.warn('SVS city building footprints unavailable:',siteDetails[index].site.id,result.reason);
+    }
+  });
   if(token!==svsWorldBuildToken)return null;
 
   const compact=window.matchMedia('(max-width:760px)').matches||(navigator.hardwareConcurrency||8)<6;
@@ -2447,10 +2473,12 @@ async function createSVSRealWorldTerrain(map,world,token){
     elevationRange:Math.round(Math.max(0,maxElevation-minElevation)),
     buildings:buildingCount,
     imageryZoom:baseImagery.zoom,
-    cityImageryZoom:18,
+    cityImageryZoom:siteDetails.some(detail=>detail.cityImagery?.zoom===17)?17:
+      siteDetails.some(detail=>detail.cityImagery?.zoom===16)?16:0,
     imageryTiles:baseImagery.tiles,
     detailTiles:world.detailTiles,
-    cityCount:siteDetails.filter(item=>item.cityImagery&&item.cityDem).length
+    cityCount:siteDetails.filter(item=>item.cityImagery&&item.cityDem).length,
+    footprintSites:siteDetails.filter(item=>item.buildings.length>0).length
   };
 }
 
@@ -2614,7 +2642,7 @@ async function rebuildSVSRealWorld(id='all',animate=true){
     world.isBuilt=true;
     world.buildStats=result;
     status.dataset.state='ready';
-    status.textContent='Cached 3D world ready · '+result.regionKm+' km regional view · '+result.cityCount+' HD city areas · '+result.buildings.toLocaleString()+' mapped 3D buildings · branch switching is instant.';
+    status.textContent='Cached 3D world ready · '+result.regionKm+' km regional view · '+result.cityCount+'/3 HD city areas · '+result.buildings.toLocaleString()+' mapped 3D buildings across '+result.footprintSites+'/3 sites · branch switching is instant.';
     world.resize();
     const focusId=world.pendingFocus||id||'all';
     world.pendingFocus=null;
