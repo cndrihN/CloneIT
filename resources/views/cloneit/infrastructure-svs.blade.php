@@ -424,7 +424,8 @@ body.cv-site .infra-page #infra-map[hidden]{display:none!important}
 body.cv-site .infra-page #infra-map.infra-map-source-hidden{opacity:0!important;pointer-events:none!important}
 body.cv-site .infra-page #infra-game-world{position:absolute;z-index:5;inset:0;width:100%;height:100%;overflow:hidden;border-radius:10px;background:#8bb5c8;pointer-events:auto}
 body.cv-site .infra-page #infra-game-world[hidden]{display:none!important}
-body.cv-site .infra-page #infra-game-world-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;outline:none}
+body.cv-site .infra-page #infra-game-world-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;touch-action:none;outline:none;cursor:grab}
+ body.cv-site .infra-page #infra-game-world-canvas:active{cursor:grabbing}
 body.cv-site .infra-page .infra-game-world-hud{position:absolute;z-index:2;inset:12px 12px auto 12px;display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;pointer-events:none;color:#f5f8f5;text-shadow:0 1px 6px rgba(0,0,0,.8)}
 body.cv-site .infra-page .infra-game-world-hud>div{display:flex;flex-direction:column;gap:3px;padding:9px 12px;border-radius:12px;background:rgba(9,21,29,.76);backdrop-filter:blur(8px)}
 body.cv-site .infra-page .infra-game-world-hud b{font-size:10px;letter-spacing:.09em;color:#f7faf6!important}
@@ -621,10 +622,10 @@ body.cv-site .infra-page .infra-world-links-legend i{
           <div id="infra-game-world" role="application" aria-label="Orbitable Three.js 3D landscape of real Papua New Guinea satellite imagery and elevation terrain">
             <canvas id="infra-game-world-canvas" aria-label="Interactive real 3D terrain with satellite-textured landscape and mapped buildings"></canvas>
             <div class="infra-game-world-hud">
-              <div><b id="infra-world-focus-label">PAPUA NEW GUINEA · REGIONAL OVERVIEW</b><small>REAL SATELLITE TEXTURE · 3D ELEVATION MESH · MAPPED BUILDINGS</small></div>
+              <div><b id="infra-world-focus-label">PAPUA NEW GUINEA · REGIONAL OVERVIEW</b><small>FULL PNG SATELLITE TERRAIN · LIVE HD MAP TILES · ROADS & 3D BUILDINGS</small></div>
               <button type="button" id="infra-world-reset">Reset view</button>
               <span class="infra-world-links-legend"><i aria-hidden="true"></i> RED LOGICAL VPN LINKS · KOKOPO ↔ LAE HO · HAGEN ↔ LAE HO</span>
-              <span>Drag to orbit · use floating +/− to zoom and ↑/↓ to tilt · select a site for city detail</span>
+              <span>Drag to move the map · right-drag to orbit · scroll or pinch to zoom · one-finger or two-finger drag on mobile</span>
             </div>
             <div class="infra-world-camera-controls" role="group" aria-label="3D terrain camera controls">
               <button type="button" id="infra-world-zoom-in" aria-label="Zoom in" title="Zoom in"><i class="ri-add-line" aria-hidden="true"></i></button>
