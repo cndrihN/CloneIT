@@ -39,7 +39,9 @@ function refreshSitePanel(site) {
   byId('infra-subnet').textContent = site.subnet;
   byId('infra-street-view').href = streetUrl(site);
   byId('infra-satellite-link').href = satelliteUrl(site);
-  byId('infra-model-kind').textContent = site.building === 'office' ? 'HEAD OFFICE / CENTRAL HUB MODEL' : 'BRANCH SITE / CONCEPT MODEL';
+  byId('infra-model-kind').textContent = site.building === 'office'
+    ? 'HEAD OFFICE / CENTRAL HUB MODEL'
+    : site.id === 'hagen' ? 'HIGHLANDS BRANCH / CONCEPT MODEL' : 'BRANCH SITE / CONCEPT MODEL';
   byId('infra-callout-top').innerHTML = site.building === 'office'
     ? '<b>01 · STARLINK DISH → INTERNET WAN</b><small>Head Office roof terminal</small>'
     : '<b>01 · STARLINK DISH → SATELLITE WAN</b><small>Roof-mounted satellite terminal</small>';
@@ -802,8 +804,6 @@ function buildModel(site) {
     const dot=new THREE.Mesh(new THREE.SphereGeometry(.075,12,10),new THREE.MeshBasicMaterial({color:'#c3ef9d'}));
     modelRoot.add(dot);signalDots.push({mesh:dot,curve,offset:i/3});
   }
-  const badge=makeLabel(site.short+' · '+(site.building==='office'?'WIREGUARD CENTRAL HUB':'STARLINK BRANCH SITE'));
-  badge.scale.set(2.8,.7,1);badge.position.set(-3.15,.48,-3.15);modelRoot.add(badge);
   const groundRing=new THREE.Mesh(new THREE.TorusGeometry(1.2,.025,8,50),ownedMat('#92aa7d'));
   groundRing.rotation.x=Math.PI/2;groundRing.position.set(0,.02,0);modelRoot.add(groundRing);
   buildInterior(site);
