@@ -1848,14 +1848,17 @@ function sampleSVSElevation(map,lng,lat){
       };
       const top=elevationAt(x0,y0)*(1-tx)+elevationAt(x1,y0)*tx;
       const bottom=elevationAt(x0,y1)*(1-tx)+elevationAt(x1,y1)*tx;
-      return top*(1-ty)+bottom*ty;
+      // Keep the ocean at sea level; the Terrarium dataset also contains
+      // bathymetry, but the 3D landscape represents the land surface, not
+      // deep ocean trenches exaggerated into underwater cliffs.
+      return Math.max(0,top*(1-ty)+bottom*ty);
     }
   }
 
   // Fallback to MapLibre's already-loaded DEM tile if a direct Terrarium
   // tile is not in cache for an edge sample.
   const value=map?.queryTerrainElevation?.([lng,lat]);
-  return Number.isFinite(value)?value/1.65:0;
+  return Number.isFinite(value)?Math.max(0,value/1.65):0;
 }
 
 function addSVSWorldSiteMarker(parent,site,bounds,map){
