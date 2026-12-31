@@ -2309,19 +2309,6 @@ async function createSVSRealWorldTerrain(map,world,token){
   }
   if(token!==svsWorldBuildToken)return null;
 
-  // Footprint lookups run after the image mosaics so they cannot compete with
-  // the larger satellite/elevation tile batches for network slots.
-  const buildingResults=await Promise.allSettled(
-    siteDetails.map(detail=>fetchSVSBuildingFootprints(detail.site,token))
-  );
-  buildingResults.forEach((result,index)=>{
-    siteDetails[index].buildings=result.status==='fulfilled'&&Array.isArray(result.value)?result.value:[];
-    if(result.status==='rejected'){
-      console.warn('SVS city building footprints unavailable:',siteDetails[index].site.id,result.reason);
-    }
-  });
-  if(token!==svsWorldBuildToken)return null;
-
   const compact=window.matchMedia('(max-width:760px)').matches||(navigator.hardwareConcurrency||8)<6;
   const cols=compact?320:480,rows=cols;
   const positions=new Float32Array((cols+1)*(rows+1)*3),uvs=new Float32Array((cols+1)*(rows+1)*2),indices=[];
@@ -2398,19 +2385,59 @@ async function createSVSRealWorldTerrain(map,world,token){
     if(marker)world.sitePositions[siteData.id]=marker;
   });
 
-  // Keep separate building groups so each city contributes its own mapped
-  // footprint set instead of letting one large city consume the global cap.
+  // Keep each city's buildings in its own hidden/showable group. This lets
+  // camera focus switch cities without rebuilding any geometry.
   world.buildings=new THREE.Group();
-  world.buildings.name='All three city building collections';
-  let buildingCount=0;
-  for(const detail of siteDetails){
-    const result=addSVSWorldBuildings(
-      map,world.buildings,provinceBounds,detail.buildings,
-      detail.cityDem?.zoom||baseDem.zoom,900
-    );
-    buildingCount+=result.count;
-  }
+  world.buildings.name='Cached building collections for Kokopo, Lae HO and Hagen';
+  world.siteBuildingGroups={};
+  world.buildingCount=0;
+  world.footprintSites=0;
+  world.buildingLoadComplete=false;
   world.contentGroup.add(world.buildings);
+
+  // Fetch OpenStreetMap footprints after the terrain and imagery are already
+  // interactive. The 3D camera must never wait for a slow Overpass response.
+  world.buildingsPromise=(async()=>{
+    const results=await Promise.allSettled(
+      siteDetails.map(detail=>fetchSVSBuildingFootprints(detail.site,token))
+    );
+    if(token!==svsWorldBuildToken||svsGameWorld!==world)return;
+    results.forEach((result,index)=>{
+      const detail=siteDetails[index];
+      const footprints=result.status==='fulfilled'&&Array.isArray(result.value)?result.value:[];
+      if(result.status==='rejected'){
+        console.warn('SVS city building footprints unavailable:',detail.site.id,result.reason);
+      }
+      detail.buildings=footprints;
+      const built=addSVSWorldBuildings(
+        map,world.buildings,provinceBounds,footprints,
+        detail.cityDem?.zoom||baseDem.zoom,900
+      );
+      built.group.visible=world.activeSite==='all'||world.activeSite===detail.site.id;
+      world.siteBuildingGroups[detail.site.id]=built.group;
+      world.buildingCount+=built.count;
+      if(footprints.length)world.footprintSites++;
+    });
+    world.buildingLoadComplete=true;
+    if(world.buildStats){
+      world.buildStats.buildings=world.buildingCount;
+      world.buildStats.footprintSites=world.footprintSites;
+    }
+    const status=byId('infra-map-status');
+    if(status&&world.isBuilt){
+      status.dataset.state='ready';
+      status.textContent='Cached 3D world ready · '+Math.round(provinceBounds.groundWidthMeters/1000)+' km regional view · '+siteDetails.filter(item=>item.cityImagery&&item.cityDem).length+'/3 HD city areas · '+world.buildingCount.toLocaleString()+' mapped 3D buildings across '+world.footprintSites+'/3 sites · branch switching is instant.';
+    }
+    world.renderer.render(world.scene,world.camera);
+  })().catch(error=>{
+    console.warn('SVS background building preload failed:',error);
+    world.buildingLoadComplete=true;
+    const status=byId('infra-map-status');
+    if(status&&world.isBuilt){
+      status.dataset.state='ready';
+      status.textContent='Cached 3D world ready · city satellite layers retained · mapped building footprints are temporarily unavailable.';
+    }
+  });
 
   const highestTerrain=maxElevation*provinceBounds.verticalScale;
   world.satellites=Object.values(world.sitePositions).map((sitePosition,index)=>
@@ -2471,14 +2498,14 @@ async function createSVSRealWorldTerrain(map,world,token){
   return {
     regionKm:Math.round(provinceBounds.groundWidthMeters/1000),
     elevationRange:Math.round(Math.max(0,maxElevation-minElevation)),
-    buildings:buildingCount,
+    buildings:world.buildingCount,
     imageryZoom:baseImagery.zoom,
     cityImageryZoom:siteDetails.some(detail=>detail.cityImagery?.zoom===17)?17:
       siteDetails.some(detail=>detail.cityImagery?.zoom===16)?16:0,
     imageryTiles:baseImagery.tiles,
     detailTiles:world.detailTiles,
     cityCount:siteDetails.filter(item=>item.cityImagery&&item.cityDem).length,
-    footprintSites:siteDetails.filter(item=>item.buildings.length>0).length
+    footprintSites:world.footprintSites
   };
 }
 
@@ -2558,7 +2585,8 @@ function initializeSVSGameWorld(){
     clouds:[],sitePositions:{},vpnPulses:[],bounds:null,
     terrainTexture:null,terrainStats:null,ownedTextures:[],
     cameraDistance:520,activeSite:'all',buildToken:0,
-    isBuilt:false,buildPromise:null,buildStats:null,siteData:{},cameraTweenToken:0,pendingFocus:null
+    isBuilt:false,buildPromise:null,buildStats:null,siteData:{},cameraTweenToken:0,pendingFocus:null,
+    siteBuildingGroups:{},buildingCount:0,footprintSites:0,buildingLoadComplete:false,buildingsPromise:null
   };
   scene.add(world.contentGroup);
   svsGameWorld=world;
@@ -2642,7 +2670,7 @@ async function rebuildSVSRealWorld(id='all',animate=true){
     world.isBuilt=true;
     world.buildStats=result;
     status.dataset.state='ready';
-    status.textContent='Cached 3D world ready · '+result.regionKm+' km regional view · '+result.cityCount+'/3 HD city areas · '+result.buildings.toLocaleString()+' mapped 3D buildings across '+result.footprintSites+'/3 sites · branch switching is instant.';
+    status.textContent='Cached 3D world ready · '+result.regionKm+' km regional view · '+result.cityCount+'/3 HD city areas · city building footprints loading in background · branch switching is instant.';
     world.resize();
     const focusId=world.pendingFocus||id||'all';
     world.pendingFocus=null;
@@ -2674,6 +2702,9 @@ function focusSVSWorldSite(id='all',animate=true){
     return;
   }
   world.activeSite=svsWorldActiveSite;
+  Object.entries(world.siteBuildingGroups||{}).forEach(([siteId,group])=>{
+    group.visible=svsWorldActiveSite==='all'||siteId===svsWorldActiveSite;
+  });
   if(!world.isBuilt){
     world.pendingFocus=svsWorldActiveSite;
     if(svsGameWorldActive)rebuildSVSRealWorld(svsWorldActiveSite,animate);
