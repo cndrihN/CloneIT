@@ -31,13 +31,6 @@
                 <a class="cv-toolbar-social-link" href="https://github.com/casndrih" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="ri-github-line" aria-hidden="true"></i></a>
                 <a class="cv-toolbar-social-link" href="https://x.com/cndrih5" target="_blank" rel="noopener" aria-label="X" title="X"><i class="ri-twitter-x-line" aria-hidden="true"></i></a>
             </div>
-
-            <nav class="cv-toolbar-tabs" aria-label="CV section tabs">
-                <a href="#skills">Skills</a>
-                <a href="#experience">Experience</a>
-                <a href="#education">Education</a>
-                <a href="#about">About</a>
-            </nav>
         </div>
     </header>
 
