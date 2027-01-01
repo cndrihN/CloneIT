@@ -8,7 +8,15 @@
       <p class="cv-role">IT INFRASTRUCTURE &amp; SOFTWARE DEVELOPMENT</p>
       <p class="cv-intro">I build practical web and mobile software, and help keep the systems behind it running reliably. Self-taught, hands-on, and always learning.</p>
     </div>
-    <div class="cv-hero-visual"><div class="cv-portrait-orbit orbit-one"></div><div class="cv-portrait-orbit orbit-two"></div><div class="cv-monogram">C<span>.</span></div><div class="cv-availability"><i></i><span><b>Open to opportunities</b><small>Software · infrastructure · support</small></span></div><div class="cv-location">PAPUA NEW GUINEA <i class="ri-arrow-right-up-line cv-link-icon" aria-hidden="true"></i></div><div class="cv-stat-card"><span>8+</span><small>YEARS BUILDING<br>SOFTWARE</small></div></div>
+    <div class="cv-hero-visual cv-hero-portrait" role="img" aria-label="Portrait placeholder for Casper N’drih">
+      <div class="cv-hero-portrait-slot">
+        <span class="cv-portrait-placeholder-initials">CN</span>
+        <span class="cv-portrait-placeholder-label">ADD YOUR PHOTO</span>
+      </div>
+      <!-- Replace the placeholder above with:
+      <img class="cv-hero-portrait-image" src="{{ asset('images/casper-portrait.jpg') }}" alt="Portrait of Casper N’drih">
+      -->
+    </div>
   </div>
   <div class="cv-book-scene" data-cv-book-carousel>
     <div class="cv-book-stage" role="region" aria-label="Project book collection. Swipe or drag left and right to rotate the books. Use arrow keys when focused." tabindex="0">
