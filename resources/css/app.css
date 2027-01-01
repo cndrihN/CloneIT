@@ -5750,203 +5750,67 @@ body.cv-site .infra-page .infra-map-marker.is-active .infra-map-pin{
 }
 
 
-/* Hero portrait: lime-500 triangular frame with a replaceable portrait slot. */
-body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait {
-  height: 500px !important;
-  position: relative !important;
-  z-index: 4 !important;
-  display: block !important;
-  overflow: visible !important;
+/* Floating 3D lime triangular frame behind the project-book carousel. */
+body.cv-site .cv-book-scene {
+  transform-style: preserve-3d;
 }
-body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait::before,
-body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait::after {
-  content: "" !important;
-  position: absolute !important;
-  display: block !important;
-  clip-path: polygon(0 27%, 100% 0, 78% 100%) !important;
-  pointer-events: none !important;
+body.cv-site .cv-book-triangle {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+  transform-style: preserve-3d;
 }
-body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait::before {
-  width: min(338px, 88%) !important;
-  height: 300px !important;
-  top: -70px !important;
-  right: -72px !important;
-  background: #84cc16 !important;
-  filter: drop-shadow(0 22px 38px rgba(132, 204, 22, .18)) !important;
+body.cv-site .cv-book-triangle-3d {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  display: block;
+  width: min(36vw, 350px);
+  height: auto;
+  overflow: visible;
+  opacity: .84;
+  transform-style: preserve-3d;
+  transform: translate3d(-50%, -50%, -90px) rotateX(14deg) rotateY(-24deg) rotateZ(-9deg);
+  filter: drop-shadow(0 28px 32px rgba(0, 0, 0, .38))
+          drop-shadow(0 0 20px rgba(132, 204, 22, .16));
+  animation: cv-floating-lime-triangle 8.5s ease-in-out infinite;
 }
-body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait::after {
-  width: min(316px, 82%) !important;
-  height: 278px !important;
-  top: -59px !important;
-  right: -61px !important;
-  background: #090b0d !important;
+body.cv-site .cv-book-stage {
+  z-index: 2;
 }
-body.cv-site .cv-hero-portrait-slot {
-  position: absolute !important;
-  z-index: 2 !important;
-  top: -48px !important;
-  right: -32px !important;
-  width: 218px !important;
-  height: 238px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 12px !important;
-  overflow: hidden !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  clip-path: polygon(0 27%, 100% 0, 78% 100%) !important;
-  background:
-    radial-gradient(ellipse at 50% 35%, rgba(132, 204, 22, .13), transparent 58%),
-    linear-gradient(155deg, #263027 0%, #151b17 58%, #0b0e0c 100%) !important;
-  box-shadow: 0 22px 55px rgba(0, 0, 0, .32) !important;
-  color: #dce8d2 !important;
-  text-align: center !important;
-}
-body.cv-site .cv-portrait-placeholder-initials {
-  display: grid !important;
-  place-items: center !important;
-  width: 76px !important;
-  height: 76px !important;
-  border: 1px solid rgba(132, 204, 22, .38) !important;
-  border-radius: 50% !important;
-  background: rgba(132, 204, 22, .08) !important;
-  color: #a3e635 !important;
-  font-size: 33px !important;
-  font-weight: 600 !important;
-  letter-spacing: -2px !important;
-}
-body.cv-site .cv-portrait-placeholder-label {
-  color: #d5e4c8 !important;
-  font-size: 9px !important;
-  font-weight: 650 !important;
-  letter-spacing: 1.5px !important;
-}
-body.cv-site .cv-hero .cv-hero-portrait-image {
-  position: absolute !important;
-  z-index: 2 !important;
-  top: -59px !important;
-  right: -61px !important;
-  display: block !important;
-  width: 316px !important;
-  height: 278px !important;
-  object-fit: cover !important;
-  object-position: center center !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  clip-path: polygon(0 27%, 100% 0, 78% 100%) !important;
-  box-shadow: 0 22px 55px rgba(0, 0, 0, .32) !important;
-}
-@media (max-width: 1050px) and (min-width: 761px) {
-  body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait::before {
-    width: 285px !important;
-    height: 260px !important;
-    right: -48px !important;
-    top: -54px !important;
+@keyframes cv-floating-lime-triangle {
+  0%, 100% {
+    transform: translate3d(-50%, -50%, -90px) rotateX(14deg) rotateY(-24deg) rotateZ(-9deg);
   }
-  body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait::after {
-    width: 263px !important;
-    height: 238px !important;
-    right: -37px !important;
-    top: -43px !important;
+  50% {
+    transform: translate3d(-50%, calc(-50% - 13px), -72px) rotateX(9deg) rotateY(-14deg) rotateZ(-4deg);
   }
-  body.cv-site .cv-hero .cv-hero-portrait-image {
-    width: 263px !important;
-    height: 238px !important;
-    right: -37px !important;
-    top: -43px !important;
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  body.cv-site .cv-book-triangle-3d {
+    width: min(39vw, 300px);
+    opacity: .76;
   }
 }
 @media (max-width: 760px) {
-  body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait {
-    width: 100% !important;
-    max-width: 340px !important;
-    height: 272px !important;
-    margin: 6px auto 12px !important;
+  body.cv-site .cv-book-triangle-3d {
+    top: 47%;
+    width: min(67vw, 250px);
+    transform: translate3d(-50%, -50%, -58px) rotateX(13deg) rotateY(-20deg) rotateZ(-8deg);
   }
-  body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait::before {
-    width: 242px !important;
-    height: 224px !important;
-    top: -4px !important;
-    right: 15px !important;
-  }
-  body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait::after {
-    width: 224px !important;
-    height: 206px !important;
-    top: 5px !important;
-    right: 24px !important;
-  }
-  body.cv-site .cv-hero .cv-hero-portrait-image {
-    width: 224px !important;
-    height: 206px !important;
-    top: 5px !important;
-    right: 24px !important;
-  }
-  body.cv-site .cv-portrait-placeholder-initials {
-    width: 62px !important;
-    height: 62px !important;
-    font-size: 27px !important;
+  @keyframes cv-floating-lime-triangle {
+    0%, 100% {
+      transform: translate3d(-50%, -50%, -58px) rotateX(13deg) rotateY(-20deg) rotateZ(-8deg);
+    }
+    50% {
+      transform: translate3d(-50%, calc(-50% - 9px), -48px) rotateX(9deg) rotateY(-13deg) rotateZ(-4deg);
+    }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait,
-  body.cv-site .cv-hero-portrait-slot {
-    animation: none !important;
-  }
-}
-
-
-/* Keep the portrait triangle beneath the interactive project-book carousel. */
-body.cv-site .cv-hero .cv-hero-grid {
-  position: relative !important;
-  z-index: 1 !important;
-}
-body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait {
-  z-index: 0 !important;
-}
-body.cv-site .cv-hero .cv-book-scene {
-  z-index: 3 !important;
-}
-
-
-/* Hero portrait overlap: subject extends above the triangle, like the reference. */
-body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait::before {
-  z-index: 0 !important;
-}
-body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait::after {
-  z-index: 1 !important;
-}
-body.cv-site .cv-hero .cv-hero-portrait-image {
-  z-index: 2 !important;
-  top: -95px !important;
-  right: -65px !important;
-  width: 335px !important;
-  height: 318px !important;
-  object-fit: contain !important;
-  object-position: center bottom !important;
-  clip-path: none !important;
-  border-radius: 0 !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .28)) !important;
-  transform: none !important;
-}
-
-@media (max-width: 1050px) and (min-width: 761px) {
-  body.cv-site .cv-hero .cv-hero-portrait-image {
-    top: -80px !important;
-    right: -42px !important;
-    width: 280px !important;
-    height: 265px !important;
-  }
-}
-
-@media (max-width: 760px) {
-  body.cv-site .cv-hero .cv-hero-portrait-image {
-    top: -28px !important;
-    right: 16px !important;
-    width: 240px !important;
-    height: 228px !important;
+  body.cv-site .cv-book-triangle-3d {
+    animation: none;
   }
 }

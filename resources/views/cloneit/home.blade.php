@@ -8,19 +8,40 @@
       <p class="cv-role">IT INFRASTRUCTURE &amp; SOFTWARE DEVELOPMENT</p>
       <p class="cv-intro">I build practical web and mobile software, and help keep the systems behind it running reliably. Self-taught, hands-on, and always learning.</p>
     </div>
-    <div class="cv-hero-visual cv-hero-portrait">
-      <img
-        class="cv-hero-portrait-image"
-        src="{{ asset('images/casper-portrait.webp') }}"
-        alt="Portrait of Casper N’drih"
-        width="474"
-        height="449"
-        fetchpriority="high"
-        decoding="async"
-      >
-    </div>
+    <div class="cv-hero-visual"><div class="cv-portrait-orbit orbit-one"></div><div class="cv-portrait-orbit orbit-two"></div><div class="cv-monogram">C<span>.</span></div><div class="cv-availability"><i></i><span><b>Open to opportunities</b><small>Software · infrastructure · support</small></span></div><div class="cv-location">PAPUA NEW GUINEA <i class="ri-arrow-right-up-line cv-link-icon" aria-hidden="true"></i></div><div class="cv-stat-card"><span>8+</span><small>YEARS BUILDING<br>SOFTWARE</small></div></div>
   </div>
   <div class="cv-book-scene" data-cv-book-carousel>
+  <div class="cv-book-triangle" aria-hidden="true">
+    <svg class="cv-book-triangle-3d" viewBox="0 0 360 320" focusable="false">
+      <defs>
+        <linearGradient id="cv-book-triangle-face" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#d9f99d"/>
+          <stop offset=".38" stop-color="#a3e635"/>
+          <stop offset="1" stop-color="#65a30d"/>
+        </linearGradient>
+        <linearGradient id="cv-book-triangle-side" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#84cc16"/>
+          <stop offset="1" stop-color="#365314"/>
+        </linearGradient>
+      </defs>
+      <g stroke-linejoin="round">
+        <path d="M160 24 L306 282 L14 282 Z M160 98 L244 247 L76 247 Z"
+              transform="translate(22 -20)" fill="#365314" fill-rule="evenodd"/>
+        <path d="M160 24 L306 282 L328 262 L182 4 Z" fill="#65a30d"/>
+        <path d="M306 282 L14 282 L36 262 L328 262 Z" fill="#3f6212"/>
+        <path d="M14 282 L160 24 L182 4 L36 262 Z" fill="#84cc16"/>
+        <path d="M160 98 L244 247 L266 227 L182 78 Z" fill="#365314"/>
+        <path d="M244 247 L76 247 L98 227 L266 227 Z" fill="#1f3b0b"/>
+        <path d="M76 247 L160 98 L182 78 L98 227 Z" fill="#456b17"/>
+        <path d="M160 24 L306 282 L14 282 Z M160 98 L244 247 L76 247 Z"
+              fill="url(#cv-book-triangle-face)" fill-rule="evenodd"
+              stroke="#d9f99d" stroke-opacity=".8" stroke-width="2.5"/>
+        <path d="M160 24 L306 282 L14 282 Z"
+              fill="none" stroke="#ecfccb" stroke-opacity=".38" stroke-width="1.2"/>
+      </g>
+    </svg>
+  </div>
+
     <div class="cv-book-stage" role="region" aria-label="Project book collection. Swipe or drag left and right to rotate the books. Use arrow keys when focused." tabindex="0">
       <button class="cv-book cv-book--anerp" type="button" data-book-index="0" aria-label="ANERP project book — author and developer CNdrih" aria-pressed="true" aria-expanded="false">
         <span class="cv-book-object">
