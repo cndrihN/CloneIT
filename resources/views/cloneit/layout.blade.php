@@ -20,7 +20,7 @@
 <body class="cloneit cv-site">
     <header class="bg-white font-sans text-zinc-900">
         <div class="mx-auto flex h-[56px] w-full max-w-[1180px] items-center justify-start gap-4 px-5 sm:px-8">
-            <a class="cv-header-brand inline-flex shrink-0 items-center gap-2" href="#top" aria-label="CNdrih CV home">
+            <a class="cv-header-brand inline-flex shrink-0 items-center gap-2" href="/" aria-label="CNdrih CV home">
                 <span class="cv-header-brand-name text-[20px] font-medium tracking-tight">CNdrih</span>
                 <span class="cv-header-brand-cv text-[20px] font-semibold tracking-tight">CV</span>
             </a>
@@ -41,7 +41,7 @@
         <div class="mx-auto w-full max-w-[1180px] px-5 pb-7 pt-14 sm:px-8 sm:pt-16 lg:pt-20">
             <div class="grid grid-cols-2 gap-x-8 gap-y-11 md:grid-cols-2 lg:grid-cols-[1.45fr_0.8fr_1.15fr_0.9fr] lg:gap-x-12">
                 <div class="col-span-2 flex flex-col items-start lg:col-span-1">
-                    <a class="inline-flex items-center gap-3 !text-white" href="#top" aria-label="Back to top">
+                    <a class="inline-flex items-center gap-3 !text-white" href="/" aria-label="CNdrih CV home">
                         <span class="flex h-6 w-6 items-end gap-[3px]" aria-hidden="true">
                             <span class="block h-3 w-[5px] rounded-full bg-white"></span>
                             <span class="block h-6 w-[5px] rounded-full bg-white"></span>
