@@ -5748,3 +5748,150 @@ body.cv-site .infra-page .infra-map-marker.is-active{
 body.cv-site .infra-page .infra-map-marker.is-active .infra-map-pin{
   filter:none!important;
 }
+
+
+/* Hero portrait: lime-500 triangular frame with a replaceable portrait slot. */
+body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait {
+  height: 500px !important;
+  position: relative !important;
+  z-index: 4 !important;
+  display: block !important;
+  overflow: visible !important;
+}
+body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait::before,
+body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait::after {
+  content: "" !important;
+  position: absolute !important;
+  display: block !important;
+  clip-path: polygon(0 27%, 100% 0, 78% 100%) !important;
+  pointer-events: none !important;
+}
+body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait::before {
+  width: min(338px, 88%) !important;
+  height: 300px !important;
+  top: -70px !important;
+  right: -72px !important;
+  background: #84cc16 !important;
+  filter: drop-shadow(0 22px 38px rgba(132, 204, 22, .18)) !important;
+}
+body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait::after {
+  width: min(316px, 82%) !important;
+  height: 278px !important;
+  top: -59px !important;
+  right: -61px !important;
+  background: #090b0d !important;
+}
+body.cv-site .cv-hero-portrait-slot {
+  position: absolute !important;
+  z-index: 2 !important;
+  top: -48px !important;
+  right: -32px !important;
+  width: 218px !important;
+  height: 238px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  overflow: hidden !important;
+  border: 2px solid rgba(132, 204, 22, .45) !important;
+  border-radius: 48% 48% 15% 15% !important;
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(132, 204, 22, .13), transparent 58%),
+    linear-gradient(155deg, #263027 0%, #151b17 58%, #0b0e0c 100%) !important;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, .32) !important;
+  color: #dce8d2 !important;
+  text-align: center !important;
+}
+body.cv-site .cv-portrait-placeholder-initials {
+  display: grid !important;
+  place-items: center !important;
+  width: 76px !important;
+  height: 76px !important;
+  border: 1px solid rgba(132, 204, 22, .38) !important;
+  border-radius: 50% !important;
+  background: rgba(132, 204, 22, .08) !important;
+  color: #a3e635 !important;
+  font-size: 33px !important;
+  font-weight: 600 !important;
+  letter-spacing: -2px !important;
+}
+body.cv-site .cv-portrait-placeholder-label {
+  color: #d5e4c8 !important;
+  font-size: 9px !important;
+  font-weight: 650 !important;
+  letter-spacing: 1.5px !important;
+}
+body.cv-site .cv-hero .cv-hero-portrait-image {
+  position: absolute !important;
+  z-index: 3 !important;
+  top: -48px !important;
+  right: -32px !important;
+  display: block !important;
+  width: 218px !important;
+  height: 238px !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  border: 2px solid #84cc16 !important;
+  border-radius: 48% 48% 15% 15% !important;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, .32) !important;
+}
+@media (max-width: 1050px) and (min-width: 761px) {
+  body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait::before {
+    width: 285px !important;
+    height: 260px !important;
+    right: -48px !important;
+    top: -54px !important;
+  }
+  body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait::after {
+    width: 263px !important;
+    height: 238px !important;
+    right: -37px !important;
+    top: -43px !important;
+  }
+  body.cv-site .cv-hero-portrait-slot,
+  body.cv-site .cv-hero .cv-hero-portrait-image {
+    width: 184px !important;
+    height: 208px !important;
+    right: -14px !important;
+    top: -35px !important;
+  }
+}
+@media (max-width: 760px) {
+  body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait {
+    width: 100% !important;
+    max-width: 340px !important;
+    height: 272px !important;
+    margin: 6px auto 12px !important;
+  }
+  body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait::before {
+    width: 242px !important;
+    height: 224px !important;
+    top: -4px !important;
+    right: 15px !important;
+  }
+  body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait::after {
+    width: 224px !important;
+    height: 206px !important;
+    top: 5px !important;
+    right: 24px !important;
+  }
+  body.cv-site .cv-hero-portrait-slot,
+  body.cv-site .cv-hero .cv-hero-portrait-image {
+    width: 156px !important;
+    height: 190px !important;
+    top: 15px !important;
+    right: 51px !important;
+  }
+  body.cv-site .cv-portrait-placeholder-initials {
+    width: 62px !important;
+    height: 62px !important;
+    font-size: 27px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait,
+  body.cv-site .cv-hero-portrait-slot {
+    animation: none !important;
+  }
+}
