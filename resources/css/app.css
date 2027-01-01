@@ -5750,67 +5750,75 @@ body.cv-site .infra-page .infra-map-marker.is-active .infra-map-pin{
 }
 
 
-/* Floating 3D lime triangular frame behind the project-book carousel. */
-body.cv-site .cv-book-scene {
-  transform-style: preserve-3d;
+
+
+/* Visible 3D lime triangle floating behind the Casper N'drih hero heading. */
+body.cv-site .cv-hero {
+  position: relative !important;
+  isolation: isolate !important;
 }
-body.cv-site .cv-book-triangle {
+body.cv-site .cv-hero-triangle {
   position: absolute;
   inset: 0;
   z-index: 0;
+  overflow: visible;
   pointer-events: none;
-  overflow: visible;
+  perspective: 1250px;
   transform-style: preserve-3d;
 }
-body.cv-site .cv-book-triangle-3d {
+body.cv-site .cv-hero-triangle-3d {
   position: absolute;
-  left: 50%;
-  top: 49%;
+  left: 19%;
+  top: 47%;
   display: block;
-  width: min(36vw, 350px);
+  width: min(45vw, 520px);
+  max-width: 520px;
   height: auto;
+  opacity: .98;
   overflow: visible;
-  opacity: .84;
+  transform-origin: center;
   transform-style: preserve-3d;
-  transform: translate3d(-50%, -50%, -90px) rotateX(14deg) rotateY(-24deg) rotateZ(-9deg);
-  filter: drop-shadow(0 28px 32px rgba(0, 0, 0, .38))
-          drop-shadow(0 0 20px rgba(132, 204, 22, .16));
-  animation: cv-floating-lime-triangle 8.5s ease-in-out infinite;
+  transform: translate3d(-50%, -50%, -18px) rotateX(18deg) rotateY(-28deg) rotateZ(-10deg);
+  filter:
+    drop-shadow(0 30px 28px rgba(0, 0, 0, .30))
+    drop-shadow(0 0 26px rgba(132, 204, 22, .30));
+  animation: cv-hero-triangle-float 8s ease-in-out infinite;
+  will-change: transform;
 }
-body.cv-site .cv-book-stage {
-  z-index: 2;
-}
-@keyframes cv-floating-lime-triangle {
+@keyframes cv-hero-triangle-float {
   0%, 100% {
-    transform: translate3d(-50%, -50%, -90px) rotateX(14deg) rotateY(-24deg) rotateZ(-9deg);
+    transform: translate3d(-50%, -50%, -18px) rotateX(18deg) rotateY(-28deg) rotateZ(-10deg);
   }
   50% {
-    transform: translate3d(-50%, calc(-50% - 13px), -72px) rotateX(9deg) rotateY(-14deg) rotateZ(-4deg);
+    transform: translate3d(-50%, calc(-50% - 20px), 8px) rotateX(7deg) rotateY(22deg) rotateZ(4deg) scale(1.025);
   }
 }
 @media (min-width: 761px) and (max-width: 1050px) {
-  body.cv-site .cv-book-triangle-3d {
-    width: min(39vw, 300px);
-    opacity: .76;
+  body.cv-site .cv-hero-triangle-3d {
+    left: 23%;
+    top: 47%;
+    width: min(48vw, 410px);
   }
 }
 @media (max-width: 760px) {
-  body.cv-site .cv-book-triangle-3d {
-    top: 47%;
-    width: min(67vw, 250px);
-    transform: translate3d(-50%, -50%, -58px) rotateX(13deg) rotateY(-20deg) rotateZ(-8deg);
+  body.cv-site .cv-hero-triangle-3d {
+    left: 42%;
+    top: 168px;
+    width: min(86vw, 320px);
+    transform: translate3d(-50%, -50%, -12px) rotateX(16deg) rotateY(-24deg) rotateZ(-9deg);
   }
-  @keyframes cv-floating-lime-triangle {
+  @keyframes cv-hero-triangle-float {
     0%, 100% {
-      transform: translate3d(-50%, -50%, -58px) rotateX(13deg) rotateY(-20deg) rotateZ(-8deg);
+      transform: translate3d(-50%, -50%, -12px) rotateX(16deg) rotateY(-24deg) rotateZ(-9deg);
     }
     50% {
-      transform: translate3d(-50%, calc(-50% - 9px), -48px) rotateX(9deg) rotateY(-13deg) rotateZ(-4deg);
+      transform: translate3d(-50%, calc(-50% - 13px), 5px) rotateX(7deg) rotateY(18deg) rotateZ(3deg) scale(1.02);
     }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  body.cv-site .cv-book-triangle-3d {
+  body.cv-site .cv-hero-triangle-3d {
     animation: none;
+    will-change: auto;
   }
 }
