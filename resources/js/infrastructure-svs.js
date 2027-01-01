@@ -3,23 +3,25 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
+const SVS_LOCATION_PIN_COLOR = '#EF4444';
+
 
 const sites = {
   kokopo: {
     id: 'kokopo', short: 'KOKOPO', title: 'SVS Kokopo', region: 'Branch site · East New Britain',
-    lat: -4.3452134, lng: 152.3045279, building: 'branch', pinColor: '#3B82F6', starlinkLabel: 'SVS Kokopo Starlink', router: 'WireGuard VPN client',
+    lat: -4.3452134, lng: 152.3045279, building: 'branch', pinColor: 'SVS_LOCATION_PIN_COLOR', starlinkLabel: 'SVS Kokopo Starlink', router: 'WireGuard VPN client',
     subnet: '192.168.20.0/24',
     description: 'Starlink is the branch WAN. The Starlink router runs in bypass mode and hands the connection to a MikroTik WireGuard client.'
   },
   hagen: {
     id: 'hagen', short: 'HAGEN', title: 'SVS Hagen', region: 'Branch site · Western Highlands',
-    lat: -5.8602167, lng: 144.2263705, building: 'branch', pinColor: '#A855F7', starlinkLabel: 'SVS Hagen Starlink', router: 'WireGuard VPN client',
+    lat: -5.8602167, lng: 144.2263705, building: 'branch', pinColor: 'SVS_LOCATION_PIN_COLOR', starlinkLabel: 'SVS Hagen Starlink', router: 'WireGuard VPN client',
     subnet: '192.168.30.0/24',
     description: 'Starlink provides the branch WAN. A bypass-mode Starlink router feeds the Hagen MikroTik, which forms the WireGuard client tunnel to Lae Head Office.'
   },
   lae: {
     id: 'lae', short: 'LAE HO', title: 'SVS Head Office', region: 'Central hub · Lae, Morobe',
-    lat: -6.7377059, lng: 146.9873815, building: 'office', pinColor: '#EC4899', starlinkLabel: 'SVS HO Starlink', router: 'WireGuard VPN server / central hub',
+    lat: -6.7377059, lng: 146.9873815, building: 'office', pinColor: 'SVS_LOCATION_PIN_COLOR', starlinkLabel: 'SVS HO Starlink', router: 'WireGuard VPN server / central hub',
     subnet: 'Servers 192.168.10.0/24 · Office 192.168.11.0/24 · Wi-Fi 192.168.12.0/24',
     description: 'Lae Head Office hosts the larger MikroTik RB1100AHx4 Dude Edition. It terminates both branch WireGuard tunnels and routes traffic between Kokopo and Hagen.'
   }
