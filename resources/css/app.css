@@ -5794,8 +5794,9 @@ body.cv-site .cv-hero-portrait-slot {
   justify-content: center !important;
   gap: 12px !important;
   overflow: hidden !important;
-  border: 2px solid rgba(132, 204, 22, .45) !important;
-  border-radius: 48% 48% 15% 15% !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: polygon(0 27%, 100% 0, 78% 100%) !important;
   background:
     radial-gradient(ellipse at 50% 35%, rgba(132, 204, 22, .13), transparent 58%),
     linear-gradient(155deg, #263027 0%, #151b17 58%, #0b0e0c 100%) !important;
@@ -5832,8 +5833,9 @@ body.cv-site .cv-hero .cv-hero-portrait-image {
   height: 238px !important;
   object-fit: cover !important;
   object-position: center top !important;
-  border: 2px solid #84cc16 !important;
-  border-radius: 48% 48% 15% 15% !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: polygon(0 27%, 100% 0, 78% 100%) !important;
   box-shadow: 0 22px 55px rgba(0, 0, 0, .32) !important;
 }
 @media (max-width: 1050px) and (min-width: 761px) {
