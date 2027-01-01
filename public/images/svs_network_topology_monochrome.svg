@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2400" viewBox="0 0 2400 1500" role="img" aria-labelledby="title desc">
+<title id="title">SVS branch-to-head-office network topology</title>
+<desc id="desc">Monochrome network topology showing Kokopo and Hagen Starlink branch sites connected by bidirectional WireGuard VPN tunnels to the larger MikroTik VPN hub at SVS Head Office in Lae. Branch-to-branch traffic is routed through head office.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 22 22" refX="18" refY="11" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L22 11 L0 22 z" fill="#111"/></marker>
+  <marker id="arrowSmall" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#333"/></marker>
+  <style>
+    .ink{fill:#111}.muted{fill:#555}.line{stroke:#111;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .thin{stroke:#333;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke:#222;stroke-width:4;stroke-dasharray:14 12;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .vpn{stroke:#111;stroke-width:8;fill:none;stroke-linecap:round;marker-start:url(#arrow);marker-end:url(#arrow)}
+    .route{stroke:#333;stroke-width:5;stroke-dasharray:16 12;fill:none;stroke-linecap:round;marker-start:url(#arrowSmall);marker-end:url(#arrowSmall)}
+    .panel{fill:#fff;stroke:#222;stroke-width:3}
+    .subpanel{fill:#fff;stroke:#555;stroke-width:2.5}
+    .heading{font:700 28px Arial,Helvetica,sans-serif;fill:#fff}
+    .site{font:700 30px Arial,Helvetica,sans-serif;fill:#111}
+    .section{font:700 26px Arial,Helvetica,sans-serif;fill:#111}
+    .body{font:22px Arial,Helvetica,sans-serif;fill:#222}
+    .small{font:18px Arial,Helvetica,sans-serif;fill:#444}
+    .tiny{font:16px Arial,Helvetica,sans-serif;fill:#555}
+    .label{font:700 20px Arial,Helvetica,sans-serif;fill:#111}
+    .device{font:700 22px Arial,Helvetica,sans-serif;fill:#111}
+    .deviceSub{font:18px Arial,Helvetica,sans-serif;fill:#444}
+    .subnet{font:700 22px Arial,Helvetica,sans-serif;fill:#111}
+  </style>
+</defs>
+
+<!-- White technical drawing sheet; deliberately no title banner/header. -->
+<rect width="2400" height="1500" fill="#fff"/>
+
+<!-- Starlink dishes, marks and internet public network -->
+<g aria-label="Kokopo Starlink dish">
+  <path d="M170 102 Q210 58 292 69 Q300 72 294 83 Q252 130 171 122 Q156 119 170 102Z" fill="#f6f6f6" stroke="#111" stroke-width="5"/>
+  <path d="M226 119 L226 197 M226 166 L190 204 M226 166 L266 203" class="line"/>
+  <path d="M196 206 L254 206" class="line"/>
+  <path d="M342 91 L366 111 L390 91 M366 111 L354 136 M366 111 L383 136" class="line"/>
+  <text x="402" y="119" class="label">STARLINK</text>
+  <text x="402" y="146" class="small">Satellite dish / WAN</text>
+</g>
+<g aria-label="Hagen Starlink dish">
+  <path d="M2108 102 Q2148 58 2230 69 Q2238 72 2232 83 Q2190 130 2109 122 Q2094 119 2108 102Z" fill="#f6f6f6" stroke="#111" stroke-width="5"/>
+  <path d="M2164 119 L2164 197 M2164 166 L2128 204 M2164 166 L2204 203" class="line"/>
+  <path d="M2134 206 L2192 206" class="line"/>
+  <path d="M1970 91 L1994 111 L2018 91 M1994 111 L1982 136 M1994 111 L2011 136" class="line"/>
+  <text x="1838" y="119" class="label">STARLINK</text>
+  <text x="1838" y="146" class="small">Satellite dish / WAN</text>
+</g>
+<!-- Dashed WAN links to internet -->
+<path d="M300 91 C520 40 760 40 1004 104" class="dash" marker-end="url(#arrowSmall)"/>
+<path d="M2100 91 C1880 40 1640 40 1396 104" class="dash" marker-end="url(#arrowSmall)"/>
+<!-- Internet cloud -->
+<g>
+  <path d="M1020 145 C975 145 948 117 948 83 C948 45 978 18 1015 18 C1035 -9 1080 -9 1105 16 C1142 -2 1185 16 1196 52 C1245 44 1283 77 1280 116 C1277 143 1255 158 1225 158 L1020 158 Z" fill="#fff" stroke="#111" stroke-width="4"/>
+  <text x="1115" y="94" text-anchor="middle" class="site">INTERNET</text>
+  <text x="1115" y="124" text-anchor="middle" class="body">Public network</text>
+</g>
+<!-- HO internet link -->
+<path d="M1115 158 V222" class="line" marker-end="url(#arrow)"/>
+<rect x="930" y="224" width="370" height="72" rx="14" class="subpanel"/>
+<text x="1115" y="253" text-anchor="middle" class="label">HO internet link</text>
+<text x="1115" y="279" text-anchor="middle" class="small">Public static IP • VPN hub endpoint</text>
+<path d="M1115 296 V335" class="line" marker-end="url(#arrow)"/>
+
+<!-- Site panels -->
+<rect x="40" y="350" width="520" height="440" rx="22" class="panel"/>
+<rect x="820" y="350" width="560" height="440" rx="22" class="panel"/>
+<rect x="1640" y="350" width="520" height="440" rx="22" class="panel"/>
+<!-- Starlink dish-to-router WAN drops -->
+<path d="M226 210 V300 H405 V462" class="dash" marker-end="url(#arrowSmall)"/>
+<path d="M2164 210 V300 H1795 V462" class="dash" marker-end="url(#arrowSmall)"/>
+<!-- Site name bars -->
+<path d="M62 350 H538 Q560 350 560 372 V418 H40 V372 Q40 350 62 350Z" fill="#111"/>
+<path d="M842 350 H1358 Q1380 350 1380 372 V418 H820 V372 Q820 350 842 350Z" fill="#111"/>
+<path d="M1662 350 H2138 Q2160 350 2160 372 V418 H1640 V372 Q1640 350 1662 350Z" fill="#111"/>
+<text x="300" y="395" text-anchor="middle" class="heading">SVS Kokopo, ENB</text>
+<text x="1100" y="395" text-anchor="middle" class="heading">SVS HO, Lae</text>
+<text x="1900" y="395" text-anchor="middle" class="heading">SVS Hagen, WHP</text>
+
+<!-- Small Kokopo house -->
+<g aria-label="Kokopo branch house illustration" transform="translate(78 463)">
+  <path d="M4 80 L96 15 L188 80" class="line"/>
+  <path d="M24 75 V190 H168 V75" fill="#fafafa" stroke="#111" stroke-width="4"/>
+  <rect x="82" y="122" width="34" height="68" fill="#222"/>
+  <rect x="42" y="101" width="27" height="28" fill="#fff" stroke="#111" stroke-width="4"/>
+  <rect x="126" y="101" width="27" height="28" fill="#fff" stroke="#111" stroke-width="4"/>
+  <path d="M55 101 V129 M42 115 H69 M139 101 V129 M126 115 H153" class="thin"/>
+  <path d="M13 190 H179" class="line"/>
+  <text x="96" y="222" text-anchor="middle" class="small">Branch site</text>
+</g>
+<!-- Kokopo Starlink router -->
+<rect x="280" y="463" width="250" height="92" rx="14" class="subpanel"/>
+<g transform="translate(298 480)">
+  <rect x="0" y="0" width="62" height="46" rx="7" fill="#f4f4f4" stroke="#111" stroke-width="3"/>
+  <circle cx="12" cy="23" r="3" fill="#111"/><circle cx="25" cy="23" r="3" fill="#111"/><circle cx="38" cy="23" r="3" fill="#111"/><circle cx="51" cy="23" r="3" fill="#111"/>
+</g>
+<text x="375" y="492" class="device">Starlink router</text>
+<text x="375" y="522" class="deviceSub">Bypass mode</text>
+<path d="M405 555 V592" class="thin" marker-end="url(#arrowSmall)"/>
+<!-- Kokopo MikroTik client -->
+<rect x="280" y="600" width="250" height="135" rx="14" class="subpanel"/>
+<g transform="translate(297 616)">
+  <rect x="0" y="0" width="66" height="43" rx="6" fill="#222" stroke="#111" stroke-width="2"/>
+  <path d="M8 11 H58 M8 20 H58 M8 29 H58" stroke="#fff" stroke-width="2"/>
+  <circle cx="12" cy="36" r="2" fill="#fff"/><circle cx="24" cy="36" r="2" fill="#fff"/><circle cx="36" cy="36" r="2" fill="#fff"/><circle cx="48" cy="36" r="2" fill="#fff"/>
+</g>
+<text x="375" y="638" class="device">MikroTik router</text>
+<text x="375" y="666" class="deviceSub">VPN client • WireGuard</text>
+<text x="375" y="695" class="small">Branch gateway</text>
+
+<!-- Small Hagen house -->
+<g aria-label="Hagen branch house illustration" transform="translate(1932 463)">
+  <path d="M4 80 L96 15 L188 80" class="line"/>
+  <path d="M24 75 V190 H168 V75" fill="#fafafa" stroke="#111" stroke-width="4"/>
+  <rect x="82" y="122" width="34" height="68" fill="#222"/>
+  <rect x="42" y="101" width="27" height="28" fill="#fff" stroke="#111" stroke-width="4"/>
+  <rect x="126" y="101" width="27" height="28" fill="#fff" stroke="#111" stroke-width="4"/>
+  <path d="M55 101 V129 M42 115 H69 M139 101 V129 M126 115 H153" class="thin"/>
+  <path d="M13 190 H179" class="line"/>
+  <text x="96" y="222" text-anchor="middle" class="small">Branch site</text>
+</g>
+<!-- Hagen Starlink router -->
+<rect x="1670" y="463" width="250" height="92" rx="14" class="subpanel"/>
+<g transform="translate(1688 480)">
+  <rect x="0" y="0" width="62" height="46" rx="7" fill="#f4f4f4" stroke="#111" stroke-width="3"/>
+  <circle cx="12" cy="23" r="3" fill="#111"/><circle cx="25" cy="23" r="3" fill="#111"/><circle cx="38" cy="23" r="3" fill="#111"/><circle cx="51" cy="23" r="3" fill="#111"/>
+</g>
+<text x="1765" y="492" class="device">Starlink router</text>
+<text x="1765" y="522" class="deviceSub">Bypass mode</text>
+<path d="M1795 555 V592" class="thin" marker-end="url(#arrowSmall)"/>
+<!-- Hagen MikroTik client -->
+<rect x="1670" y="600" width="250" height="135" rx="14" class="subpanel"/>
+<g transform="translate(1687 616)">
+  <rect x="0" y="0" width="66" height="43" rx="6" fill="#222" stroke="#111" stroke-width="2"/>
+  <path d="M8 11 H58 M8 20 H58 M8 29 H58" stroke="#fff" stroke-width="2"/>
+  <circle cx="12" cy="36" r="2" fill="#fff"/><circle cx="24" cy="36" r="2" fill="#fff"/><circle cx="36" cy="36" r="2" fill="#fff"/><circle cx="48" cy="36" r="2" fill="#fff"/>
+</g>
+<text x="1765" y="638" class="device">MikroTik router</text>
+<text x="1765" y="666" class="deviceSub">VPN client • WireGuard</text>
+<text x="1765" y="695" class="small">Branch gateway</text>
+
+<!-- Tall Lae HO skyscraper -->
+<g aria-label="Lae head office skyscraper" transform="translate(1006 438)">
+  <path d="M25 46 L120 5 L215 46" class="line"/>
+  <path d="M40 46 H200 V206 H40Z" fill="#fafafa" stroke="#111" stroke-width="4"/>
+  <rect x="90" y="25" width="60" height="181" fill="#fff" stroke="#111" stroke-width="3"/>
+  <g fill="#fff" stroke="#111" stroke-width="3">
+    <rect x="53" y="64" width="25" height="25"/><rect x="53" y="103" width="25" height="25"/><rect x="53" y="142" width="25" height="25"/>
+    <rect x="162" y="64" width="25" height="25"/><rect x="162" y="103" width="25" height="25"/><rect x="162" y="142" width="25" height="25"/>
+    <rect x="105" y="53" width="14" height="24"/><rect x="126" y="53" width="14" height="24"/>
+    <rect x="105" y="91" width="14" height="24"/><rect x="126" y="91" width="14" height="24"/>
+    <rect x="105" y="129" width="14" height="24"/><rect x="126" y="129" width="14" height="24"/>
+  </g>
+  <rect x="105" y="166" width="30" height="40" fill="#222"/>
+  <path d="M28 206 H212" class="line"/>
+  <text x="120" y="236" text-anchor="middle" class="small">Head Office</text>
+</g>
+<!-- Larger central MikroTik hub -->
+<rect x="930" y="680" width="340" height="92" rx="14" fill="#f5f5f5" stroke="#111" stroke-width="4"/>
+<g transform="translate(950 702)">
+  <rect x="0" y="0" width="92" height="48" rx="5" fill="#222" stroke="#111" stroke-width="2"/>
+  <path d="M8 12 H84 M8 23 H84 M8 34 H84" stroke="#fff" stroke-width="2"/>
+  <g fill="#fff"><circle cx="12" cy="41" r="2"/><circle cx="25" cy="41" r="2"/><circle cx="38" cy="41" r="2"/><circle cx="51" cy="41" r="2"/><circle cx="64" cy="41" r="2"/><circle cx="77" cy="41" r="2"/></g>
+</g>
+<text x="1055" y="710" class="device">MikroTik RB1100AHx4</text>
+<text x="1055" y="738" class="deviceSub">Dude Edition • Larger rackmount model</text>
+<text x="1055" y="762" class="deviceSub">WireGuard VPN server / central hub</text>
+
+<!-- Two bidirectional WireGuard tunnels -->
+<path d="M530 690 H930" class="vpn"/>
+<rect x="595" y="585" width="270" height="58" rx="14" fill="#fff" stroke="#111" stroke-width="2.5"/>
+<text x="730" y="609" text-anchor="middle" class="label">VPN tunnel 1</text>
+<text x="730" y="632" text-anchor="middle" class="small">WireGuard • two-way</text>
+<path d="M1270 690 H1670" class="vpn"/>
+<rect x="1335" y="585" width="270" height="58" rx="14" fill="#fff" stroke="#111" stroke-width="2.5"/>
+<text x="1470" y="609" text-anchor="middle" class="label">VPN tunnel 2</text>
+<text x="1470" y="632" text-anchor="middle" class="small">WireGuard • two-way</text>
+
+<!-- Branch-to-branch routing through HO -->
+<path d="M405 735 V820 H900" class="route"/>
+<path d="M1500 820 H1795 V735" class="route"/>
+<rect x="900" y="785" width="600" height="70" rx="14" fill="#fff" stroke="#222" stroke-width="3"/>
+<text x="1200" y="813" text-anchor="middle" class="label">Kokopo to/from Hagen</text>
+<text x="1200" y="839" text-anchor="middle" class="small">Branch traffic routed through the Lae HO hub</text>
+
+<!-- Subnet cards -->
+<rect x="40" y="890" width="690" height="150" rx="18" class="subpanel"/>
+<rect x="40" y="890" width="690" height="48" rx="18" fill="#eee" stroke="#555" stroke-width="2"/>
+<path d="M40 920 V938 H730 V920" fill="#eee"/>
+<text x="385" y="923" text-anchor="middle" class="section">Kokopo LAN / Subnet</text>
+<text x="385" y="979" text-anchor="middle" class="subnet">192.168.20.0/24</text>
+<text x="385" y="1012" text-anchor="middle" class="small">Reachable from all Lae HO subnets</text>
+
+<rect x="855" y="890" width="690" height="150" rx="18" class="subpanel"/>
+<rect x="855" y="890" width="690" height="48" rx="18" fill="#eee" stroke="#555" stroke-width="2"/>
+<path d="M855 920 V938 H1545 V920" fill="#eee"/>
+<text x="1200" y="923" text-anchor="middle" class="section">Lae HO subnets</text>
+<text x="1200" y="974" text-anchor="middle" class="subnet">Servers  192.168.10.0/24</text>
+<text x="1200" y="1005" text-anchor="middle" class="subnet">Office  192.168.11.0/24  •  Wi-Fi  192.168.12.0/24</text>
+
+<rect x="1670" y="890" width="690" height="150" rx="18" class="subpanel"/>
+<rect x="1670" y="890" width="690" height="48" rx="18" fill="#eee" stroke="#555" stroke-width="2"/>
+<path d="M1670 920 V938 H2360 V920" fill="#eee"/>
+<text x="2015" y="923" text-anchor="middle" class="section">Hagen LAN / Subnet</text>
+<text x="2015" y="979" text-anchor="middle" class="subnet">192.168.30.0/24</text>
+<text x="2015" y="1012" text-anchor="middle" class="small">Reachable from all Lae HO subnets</text>
+
+<!-- Bottom information panels -->
+<rect x="40" y="1080" width="730" height="365" rx="18" class="panel"/>
+<rect x="40" y="1080" width="730" height="58" rx="18" fill="#111"/>
+<path d="M40 1110 V1138 H770 V1110" fill="#111"/>
+<text x="70" y="1119" class="heading">Reachability</text>
+<g class="body">
+  <circle cx="82" cy="1180" r="12" fill="#111"/><path d="M76 1180 l5 5 9 -11" stroke="#fff" stroke-width="3" fill="none"/>
+  <text x="112" y="1188">Kokopo to/from all three Lae HO subnets</text>
+  <circle cx="82" cy="1230" r="12" fill="#111"/><path d="M76 1230 l5 5 9 -11" stroke="#fff" stroke-width="3" fill="none"/>
+  <text x="112" y="1238">Hagen to/from all three Lae HO subnets</text>
+  <circle cx="82" cy="1280" r="12" fill="#111"/><path d="M76 1280 l5 5 9 -11" stroke="#fff" stroke-width="3" fill="none"/>
+  <text x="112" y="1288">Lae HO to/from both branch LANs</text>
+  <circle cx="82" cy="1330" r="12" fill="#111"/><path d="M76 1330 l5 5 9 -11" stroke="#fff" stroke-width="3" fill="none"/>
+  <text x="112" y="1338">Kokopo to/from Hagen, routed through HO</text>
+</g>
+
+<rect x="835" y="1080" width="730" height="365" rx="18" class="panel"/>
+<rect x="835" y="1080" width="730" height="58" rx="18" fill="#111"/>
+<path d="M835 1110 V1138 H1565 V1110" fill="#111"/>
+<text x="865" y="1119" class="heading">Routing design</text>
+<g class="body">
+  <text x="875" y="1188">1.</text><text x="915" y="1188">Kokopo MikroTik is a WireGuard VPN client.</text>
+  <text x="875" y="1238">2.</text><text x="915" y="1238">Hagen MikroTik is a WireGuard VPN client.</text>
+  <text x="875" y="1288">3.</text><text x="915" y="1288">Lae HO MikroTik is the larger VPN server / hub.</text>
+  <text x="875" y="1338">4.</text><text x="915" y="1338">HO routes traffic between the two branch LANs.</text>
+</g>
+
+<rect x="1630" y="1080" width="730" height="365" rx="18" class="panel"/>
+<rect x="1630" y="1080" width="730" height="58" rx="18" fill="#111"/>
+<path d="M1630 1110 V1138 H2360 V1110" fill="#111"/>
+<text x="1660" y="1119" class="heading">Legend</text>
+<path d="M1680 1180 H1815" class="vpn"/>
+<text x="1850" y="1188" class="body">Bidirectional WireGuard VPN tunnel</text>
+<path d="M1680 1240 H1815" class="route"/>
+<text x="1850" y="1248" class="body">Branch-to-branch traffic via HO</text>
+<path d="M1680 1300 H1815" class="dash"/>
+<text x="1850" y="1308" class="body">Starlink / Internet WAN link</text>
+<path d="M1680 1360 H1815" class="thin"/>
+<text x="1850" y="1368" class="body">Ethernet / LAN cable</text>
+
+<!-- Small technical note -->
+<text x="1200" y="1480" text-anchor="middle" class="tiny">Example subnet addresses shown • Replace with the deployed network ranges where different</text>
+</svg>

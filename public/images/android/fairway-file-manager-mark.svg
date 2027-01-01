@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Fairway File Manager visual mark</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#355f50"/>
+      <stop offset="1" stop-color="#172f29"/>
+    </linearGradient>
+    <linearGradient id="folder" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1e8d3"/>
+      <stop offset="1" stop-color="#c9b894"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M93 154c0-17 14-31 31-31h91l38 39h135c17 0 31 14 31 31v164c0 17-14 31-31 31H124c-17 0-31-14-31-31V154z" fill="url(#folder)"/>
+  <path d="M93 213h326v144c0 17-14 31-31 31H124c-17 0-31-14-31-31V213z" fill="#e4d8bd"/>
+  <path d="M198 277h119v26h-87v33h74v25h-74v57h-32V277z" fill="#29483d"/>
+</svg>

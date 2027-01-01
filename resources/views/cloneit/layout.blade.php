@@ -3,42 +3,91 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f8faf8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1a1c20" media="(prefers-color-scheme: dark)">
     <title>{{ $pageTitle ?? 'Casper N’drih | CV & Portfolio' }}</title>
     <meta name="description" content="{{ $pageDescription ?? 'Casper N’drih — Full-stack developer and IT infrastructure professional in Papua New Guinea.' }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/cloneit-mark.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=block" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet">
+    @stack('styles')
     @vite(['resources/css/app.css','resources/js/app.js'])
 </head>
 <body class="cloneit cv-site">
-    <div class="announcement cv-announcement">
-        <span class="announce-dot"></span>
-        <span>Casper N’drih <i>·</i> Full-Stack Developer &amp; IT Infrastructure</span>
-        <a href="#contact">Available for opportunities <i class="ri-arrow-right-up-line cv-link-icon" aria-hidden="true"></i></a>
-    </div>
-    <header class="site-header cv-header">
-        <a class="brand" href="#top" aria-label="Casper N’drih home"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>CN<span class="brand-ink">’drih</span></span></a>
-        <div class="mobile-account"><a href="https://casper-cv.vercel.app/view-cv" target="_blank" rel="noopener">CV PDF</a><a class="mobile-signup" href="#contact">Hire me</a></div>
-        <button class="menu-toggle" aria-label="Menu" aria-expanded="false" onclick="document.body.classList.toggle('menu-open');this.setAttribute('aria-expanded',document.body.classList.contains('menu-open'))"><span></span><span></span><span></span></button>
-        <nav class="main-nav cv-nav" aria-label="CV sections">
-            <div class="mobile-nav-head"><span class="mobile-nav-title">Explore CV</span><button class="mobile-nav-close" type="button" aria-label="Close navigation" onclick="document.body.classList.remove('menu-open');document.querySelector('.menu-toggle').setAttribute('aria-expanded','false')">×</button></div>
-            <a href="#top">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a>
-            <div class="nav-right"><a href="https://casper-cv.vercel.app/view-cv" target="_blank" rel="noopener" class="nav-login">Download CV</a><a href="#contact" class="button button-dark nav-cta">Hire me</a></div>
-        </nav>
-    </header>
-    <main>@yield('content')</main>
-    <footer class="site-footer cv-footer">
-        <div class="footer-links">
-            <div class="footer-brand-top"><a class="brand footer-mark" href="#top" aria-label="Back to top"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>CN<span class="brand-ink">’drih</span></span></a><p>Full-stack development.<br>Infrastructure that works.</p><a class="footer-status" href="#contact"><i class="status-dot"></i> Open to opportunities <i class="ri-arrow-right-up-line cv-link-icon" aria-hidden="true"></i></a></div>
-            <div class="footer-col"><h4>EXPLORE</h4><a href="#about">About me</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a></div>
-            <div class="footer-col"><h4>SELECTED WORK</h4><a href="#projects">ANERP</a><a href="#projects">Bira Consultants</a><a href="#projects">Grogreen</a><a href="#projects">MyGuide</a><a href="#android">Android apps</a></div>
-            <div class="footer-col"><h4>CONNECT</h4><a href="https://wa.me/81939152" target="_blank" rel="noopener">WhatsApp <i class="ri-whatsapp-line cv-link-icon" aria-hidden="true"></i></a><a href="https://www.linkedin.com/in/c-ndrih" target="_blank" rel="noopener">LinkedIn <i class="ri-linkedin-box-line cv-link-icon" aria-hidden="true"></i></a><a href="https://github.com/casndrih" target="_blank" rel="noopener">GitHub <i class="ri-github-line cv-link-icon" aria-hidden="true"></i></a><a href="https://x.com/cndrih5" target="_blank" rel="noopener">X <i class="ri-twitter-x-line cv-link-icon" aria-hidden="true"></i></a><a href="https://casper-cv.vercel.app/view-cv" target="_blank" rel="noopener">Download CV <i class="ri-download-line cv-link-icon" aria-hidden="true"></i></a></div>
+    <header class="bg-white font-sans text-zinc-900">
+        <div class="mx-auto flex h-[56px] w-full max-w-[1180px] items-center justify-start gap-4 px-5 sm:px-8">
+            <a class="cv-header-brand inline-flex shrink-0 items-center gap-2" href="#top" aria-label="CNdrih CV home">
+                <span class="cv-header-brand-name text-[20px] font-medium tracking-tight">CNdrih</span>
+                <span class="cv-header-brand-cv text-[20px] font-semibold tracking-tight">CV</span>
+            </a>
+
+            <div class="cv-toolbar-social" role="group" aria-label="Social profiles">
+                <a class="cv-toolbar-social-link" href="https://wa.me/81939152" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="ri-whatsapp-line" aria-hidden="true"></i></a>
+                <a class="cv-toolbar-social-link" href="https://www.linkedin.com/in/c-ndrih" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="ri-linkedin-box-line" aria-hidden="true"></i></a>
+                <a class="cv-toolbar-social-link" href="https://github.com/casndrih" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="ri-github-line" aria-hidden="true"></i></a>
+                <a class="cv-toolbar-social-link" href="https://x.com/cndrih5" target="_blank" rel="noopener" aria-label="X" title="X"><i class="ri-twitter-x-line" aria-hidden="true"></i></a>
+            </div>
+
+            <nav class="cv-toolbar-tabs" aria-label="CV section tabs">
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#education">Education</a>
+                <a href="#about">About</a>
+            </nav>
         </div>
-        <div class="footer-bottom"><span class="footer-legal">© {{ date('Y') }} Casper N’drih · Papua New Guinea</span><a href="#top" class="footer-back-top">Back to top <i class="ri-arrow-up-line cv-link-icon" aria-hidden="true"></i></a></div>
+    </header>
+
+
+    <main>@yield('content')</main>
+
+    <footer class="bg-[#edf1eb] font-sans text-zinc-900">
+        <div class="mx-auto w-full max-w-[1180px] px-5 pb-7 pt-14 sm:px-8 sm:pt-16 lg:pt-20">
+            <div class="grid grid-cols-2 gap-x-8 gap-y-11 md:grid-cols-2 lg:grid-cols-[1.45fr_0.8fr_1.15fr_0.9fr] lg:gap-x-12">
+                <div class="col-span-2 flex flex-col items-start lg:col-span-1">
+                    <a class="inline-flex items-center gap-3 !text-white" href="#top" aria-label="Back to top">
+                        <span class="flex h-6 w-6 items-end gap-[3px]" aria-hidden="true">
+                            <span class="block h-3 w-[5px] rounded-full bg-white"></span>
+                            <span class="block h-6 w-[5px] rounded-full bg-white"></span>
+                            <span class="block h-4 w-[5px] rounded-full bg-white"></span>
+                        </span>
+                        <span class="text-[20px] font-medium tracking-tight">CNdrih <span class="font-semibold">CV</span></span>
+                    </a>
+                    <p class="mt-5 max-w-xs text-sm leading-7 text-zinc-400">Full-stack development.<br>Infrastructure that works.</p>
+                    <a class="mt-6 inline-flex items-center gap-2 !text-zinc-300 transition-colors hover:!text-white" href="#contact">
+                        <span class="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                        <span class="text-sm">Open to opportunities</span>
+                        <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <div class="flex flex-col items-start gap-4">
+                    <h2 class="mb-1 text-xs font-bold tracking-wide text-white">EXPLORE</h2>
+                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#about">About me</a>
+                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#skills">Skills</a>
+                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#experience">Experience</a>
+                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#education">Education</a>
+                </div>
+
+                <div class="flex flex-col items-start gap-4">
+                    <h2 class="mb-1 text-xs font-bold tracking-wide text-white">CONNECT</h2>
+                    <a class="cv-footer-social-link inline-flex items-center gap-2 transition-colors" href="https://wa.me/81939152" target="_blank" rel="noopener"><i class="ri-whatsapp-line" aria-hidden="true"></i>WhatsApp</a>
+                    <a class="cv-footer-social-link inline-flex items-center gap-2 transition-colors" href="https://www.linkedin.com/in/c-ndrih" target="_blank" rel="noopener"><i class="ri-linkedin-box-line" aria-hidden="true"></i>LinkedIn</a>
+                    <a class="cv-footer-social-link inline-flex items-center gap-2 transition-colors" href="https://github.com/casndrih" target="_blank" rel="noopener"><i class="ri-github-line" aria-hidden="true"></i>GitHub</a>
+                    <a class="cv-footer-social-link inline-flex items-center gap-2 transition-colors" href="https://x.com/cndrih5" target="_blank" rel="noopener"><i class="ri-twitter-x-line" aria-hidden="true"></i>X</a>
+                </div>
+            </div>
+
+            <div class="mt-14 flex flex-col gap-4 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+                <span>© {{ date('Y') }} Casper N’drih · Papua New Guinea</span>
+                <a href="#top" class="inline-flex items-center gap-2 !text-zinc-300 transition-colors hover:!text-white">Back to top <i class="ri-arrow-up-line" aria-hidden="true"></i></a>
+            </div>
+        </div>
     </footer>
+
     @stack('scripts')
 </body>
 </html>

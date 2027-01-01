@@ -15,5 +15,9 @@
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1"
+    },
+    "dependencies": {
+        "maplibre-gl": "^6.23.1",
+        "three": "^0.160.0"
     }
 }
