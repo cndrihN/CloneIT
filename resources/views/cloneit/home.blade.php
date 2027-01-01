@@ -8,14 +8,16 @@
       <p class="cv-role">IT INFRASTRUCTURE &amp; SOFTWARE DEVELOPMENT</p>
       <p class="cv-intro">I build practical web and mobile software, and help keep the systems behind it running reliably. Self-taught, hands-on, and always learning.</p>
     </div>
-    <div class="cv-hero-visual cv-hero-portrait" role="img" aria-label="Portrait placeholder for Casper N’drih">
-      <div class="cv-hero-portrait-slot">
-        <span class="cv-portrait-placeholder-initials">CN</span>
-        <span class="cv-portrait-placeholder-label">ADD YOUR PHOTO</span>
-      </div>
-      <!-- Replace the placeholder above with:
-      <img class="cv-hero-portrait-image" src="{{ asset('images/casper-portrait.jpg') }}" alt="Portrait of Casper N’drih">
-      -->
+    <div class="cv-hero-visual cv-hero-portrait">
+      <img
+        class="cv-hero-portrait-image"
+        src="{{ asset('images/casper-portrait.webp') }}"
+        alt="Portrait of Casper N’drih"
+        width="474"
+        height="449"
+        fetchpriority="high"
+        decoding="async"
+      >
     </div>
   </div>
   <div class="cv-book-scene" data-cv-book-carousel>

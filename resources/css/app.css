@@ -5825,14 +5825,14 @@ body.cv-site .cv-portrait-placeholder-label {
 }
 body.cv-site .cv-hero .cv-hero-portrait-image {
   position: absolute !important;
-  z-index: 3 !important;
-  top: -48px !important;
-  right: -32px !important;
+  z-index: 2 !important;
+  top: -59px !important;
+  right: -61px !important;
   display: block !important;
-  width: 218px !important;
-  height: 238px !important;
+  width: 316px !important;
+  height: 278px !important;
   object-fit: cover !important;
-  object-position: center top !important;
+  object-position: center center !important;
   border: 0 !important;
   border-radius: 0 !important;
   clip-path: polygon(0 27%, 100% 0, 78% 100%) !important;
@@ -5851,12 +5851,11 @@ body.cv-site .cv-hero .cv-hero-portrait-image {
     right: -37px !important;
     top: -43px !important;
   }
-  body.cv-site .cv-hero-portrait-slot,
   body.cv-site .cv-hero .cv-hero-portrait-image {
-    width: 184px !important;
-    height: 208px !important;
-    right: -14px !important;
-    top: -35px !important;
+    width: 263px !important;
+    height: 238px !important;
+    right: -37px !important;
+    top: -43px !important;
   }
 }
 @media (max-width: 760px) {
@@ -5878,12 +5877,11 @@ body.cv-site .cv-hero .cv-hero-portrait-image {
     top: 5px !important;
     right: 24px !important;
   }
-  body.cv-site .cv-hero-portrait-slot,
   body.cv-site .cv-hero .cv-hero-portrait-image {
-    width: 156px !important;
-    height: 190px !important;
-    top: 15px !important;
-    right: 51px !important;
+    width: 224px !important;
+    height: 206px !important;
+    top: 5px !important;
+    right: 24px !important;
   }
   body.cv-site .cv-portrait-placeholder-initials {
     width: 62px !important;
@@ -5896,4 +5894,17 @@ body.cv-site .cv-hero .cv-hero-portrait-image {
   body.cv-site .cv-hero-portrait-slot {
     animation: none !important;
   }
+}
+
+
+/* Keep the portrait triangle beneath the interactive project-book carousel. */
+body.cv-site .cv-hero .cv-hero-grid {
+  position: relative !important;
+  z-index: 1 !important;
+}
+body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait {
+  z-index: 0 !important;
+}
+body.cv-site .cv-hero .cv-book-scene {
+  z-index: 3 !important;
 }
