@@ -1,0 +1,43 @@
+name: Delete non-main branches
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type DELETE to remove every branch except main
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  delete-branches:
+    name: Delete branches except main
+    if: ${{ inputs.confirm == 'DELETE' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete all non-main branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          default_branch="$(gh api "repos/${REPOSITORY}" --jq '.default_branch')"
+          if [[ "${default_branch}" != "main" ]]; then
+            echo "::error::Expected the repository default branch to be main; found '${default_branch}'. No branches were deleted."
+            exit 1
+          fi
+
+          branches="$(gh api --paginate "repos/${REPOSITORY}/branches?per_page=100" --jq '.[].name')"
+
+          while IFS= read -r branch; do
+            [[ -z "${branch}" || "${branch}" == "main" ]] && continue
+
+            echo "Deleting branch: ${branch}"
+            gh api --method DELETE "repos/${REPOSITORY}/git/refs/heads/${branch}"
+          done <<< "${branches}"
+
+          echo "Finished. The main branch was preserved."
