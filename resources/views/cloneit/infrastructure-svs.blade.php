@@ -380,6 +380,7 @@ body.cv-site .infra-page .infra-map-pin{
   width:40px!important;height:48px!important;
   margin:0!important;padding:0!important;
   overflow:visible!important;
+  filter:drop-shadow(0 0 2px rgba(255,255,255,.9)) drop-shadow(0 2px 3px rgba(0,0,0,.45));
 }
 body.cv-site .infra-page .infra-map-marker.is-active .infra-map-pin{
   filter:drop-shadow(0 0 3px rgba(239,68,68,.7)) drop-shadow(0 2px 3px rgba(0,0,0,.45));
