@@ -5908,3 +5908,45 @@ body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait {
 body.cv-site .cv-hero .cv-book-scene {
   z-index: 3 !important;
 }
+
+
+/* Hero portrait overlap: subject extends above the triangle, like the reference. */
+body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait::before {
+  z-index: 0 !important;
+}
+body.cv-site .cv-hero .cv-hero-visual.cv-hero-portrait::after {
+  z-index: 1 !important;
+}
+body.cv-site .cv-hero .cv-hero-portrait-image {
+  z-index: 2 !important;
+  top: -95px !important;
+  right: -65px !important;
+  width: 335px !important;
+  height: 318px !important;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  clip-path: none !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .28)) !important;
+  transform: none !important;
+}
+
+@media (max-width: 1050px) and (min-width: 761px) {
+  body.cv-site .cv-hero .cv-hero-portrait-image {
+    top: -80px !important;
+    right: -42px !important;
+    width: 280px !important;
+    height: 265px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  body.cv-site .cv-hero .cv-hero-portrait-image {
+    top: -28px !important;
+    right: 16px !important;
+    width: 240px !important;
+    height: 228px !important;
+  }
+}
