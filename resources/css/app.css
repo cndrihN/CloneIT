@@ -7022,3 +7022,48 @@ html[data-color-scheme="light"] body.cv-site .cv-hero-stats {
     transform: translate3d(var(--float-x), var(--float-y), 0) rotate(var(--float-rotation)) !important;
   }
 }
+
+
+/* Light-theme white surfaces and compact mobile app-bar sizing. */
+html[data-color-scheme="light"] body.cv-site .cv-availability-pill {
+  background: #ffffff !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+html[data-color-scheme="light"] body.cv-site .cv-hero-stats {
+  background: #ffffff !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+@media (max-width: 760px) {
+  body.cv-site > header.cv-site-header,
+  body.cv-site > header.cv-site-header > .cv-header-inner {
+    min-height: 56px !important;
+    height: 56px !important;
+  }
+  body.cv-site > header.cv-site-header > .cv-header-inner {
+    padding: 4px 0 !important;
+    gap: 6px !important;
+  }
+  body.cv-site > header .cv-header-mark {
+    width: 29px !important;
+    height: 27px !important;
+    flex-basis: 29px !important;
+  }
+  body.cv-site > header .cv-header-wordmark {
+    font-size: 19px !important;
+  }
+  body.cv-site > header .cv-header-tools {
+    gap: 6px !important;
+  }
+  body.cv-site > header .cv-theme-toggle {
+    padding: 2px !important;
+  }
+  body.cv-site > header .cv-theme-choice {
+    min-height: 32px !important;
+    min-width: 34px !important;
+  }
+}
