@@ -37,10 +37,10 @@
                     </button>
                 </div>
                 <div class="cv-toolbar-social" role="group" aria-label="Social profiles">
-                    <a class="cv-toolbar-social-link" href="https://wa.me/81939152" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="ri-whatsapp-line" aria-hidden="true"></i></a>
-                    <a class="cv-toolbar-social-link" href="https://www.linkedin.com/in/c-ndrih" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="ri-linkedin-box-line" aria-hidden="true"></i></a>
-                    <a class="cv-toolbar-social-link" href="https://github.com/casndrih" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="ri-github-line" aria-hidden="true"></i></a>
-                    <a class="cv-toolbar-social-link" href="https://x.com/cndrih5" target="_blank" rel="noopener" aria-label="X" title="X"><i class="ri-twitter-x-line" aria-hidden="true"></i></a>
+                    <a class="cv-toolbar-social-link" href="https://wa.me/81939152" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="ri-whatsapp-fill" aria-hidden="true"></i></a>
+                    <a class="cv-toolbar-social-link" href="https://www.linkedin.com/in/c-ndrih" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="ri-linkedin-box-fill" aria-hidden="true"></i></a>
+                    <a class="cv-toolbar-social-link" href="https://github.com/casndrih" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="ri-github-fill" aria-hidden="true"></i></a>
+                    <a class="cv-toolbar-social-link" href="https://x.com/cndrih5" target="_blank" rel="noopener" aria-label="X" title="X"><i class="ri-twitter-x-fill" aria-hidden="true"></i></a>
                 </div>
             </div>
         </div>
