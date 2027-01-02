@@ -37,20 +37,20 @@
       </div>
     </div>
 
-    <div class="cv-hero-art-wrap" aria-label="Nature landscape puzzle assembling in 3D">
+    <div class="cv-hero-art-wrap" aria-label="Floating 3D jigsaw puzzle showing a lush green forest lake with detached pieces and a green energy glow">
       <div class="cv-puzzle-orbit cv-puzzle-orbit--one" aria-hidden="true"></div>
       <div class="cv-puzzle-orbit cv-puzzle-orbit--two" aria-hidden="true"></div>
       <div
         class="cv-puzzle-world"
         data-cv-puzzle-world
-        data-image="https://images.unsplash.com/photo-1577942062008-b57db73e0bd3?auto=format&amp;fit=crop&amp;w=1100&amp;q=85"
+        data-image="https://images.unsplash.com/photo-1793092998755-2c26cf08a104?auto=format&amp;fit=crop&amp;w=1800&amp;q=85"
         role="img"
-        aria-label="A mountain lake, evergreen forest and alpine peaks assembled from individual 3D jigsaw puzzle pieces">
+        aria-label="A lush deep-green forest and lake assembled from interlocking 3D jigsaw puzzle pieces, with several pieces floating nearby">
       </div>
       <span class="cv-puzzle-leaf cv-puzzle-leaf--one" aria-hidden="true"></span>
       <span class="cv-puzzle-leaf cv-puzzle-leaf--two" aria-hidden="true"></span>
       <span class="cv-puzzle-leaf cv-puzzle-leaf--three" aria-hidden="true"></span>
-      <a class="cv-nature-credit" href="https://unsplash.com/photos/mountain-lake-p_IRXyJzL4k" target="_blank" rel="noopener">Nature image · Zhiyuan Sun / Unsplash</a>
+      <a class="cv-nature-credit" href="https://unsplash.com/photos/wide-lake-surrounded-by-green-forest-kfIFFaFjjks" target="_blank" rel="noopener">Nature image · Meri Schuurmans / Unsplash</a>
     </div>
   </div>
   <a class="cv-hero-scroll" href="#about"><span>SCROLL DOWN</span><i class="ri-arrow-down-line" aria-hidden="true"></i></a>
