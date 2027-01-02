@@ -7487,3 +7487,94 @@ html[data-color-scheme="dark"] body.cv-site > footer .cv-footer-link:is(:hover, 
   color: var(--cv-heading, #f5f6f8) !important;
   -webkit-text-fill-color: var(--cv-heading, #f5f6f8) !important;
 }
+
+/* Experience timeline: reuse the Education section's scroll-triggered connector draw. */
+body.cv-site .cv-experience-section .cv-timeline::before{
+  display:none !important;
+}
+body.cv-site .cv-experience-section .cv-job{
+  --cv-experience-line-center:33.5px;
+  --cv-experience-line-tail:-33.5px;
+  position:relative !important;
+  isolation:isolate;
+}
+body.cv-site .cv-experience-section .cv-job:not(:last-child)::after,
+body.cv-site .cv-experience-section .cv-job:not(:last-child)::before{
+  content:"";
+  position:absolute;
+  left:17.5px;
+  top:var(--cv-experience-line-center);
+  bottom:var(--cv-experience-line-tail);
+  width:2px;
+  border-radius:999px;
+  pointer-events:none;
+}
+body.cv-site .cv-experience-section .cv-job:not(:last-child)::after{
+  z-index:0;
+  background:var(--cv-divider,#465248);
+  opacity:.68;
+}
+body.cv-site .cv-experience-section .cv-job:not(:last-child)::before{
+  z-index:1;
+  background:linear-gradient(to bottom,#16b84e 0%,#65e995 100%);
+  transform:scaleY(0);
+  transform-origin:top center;
+  opacity:.98;
+  transition:transform .72s cubic-bezier(.22,1,.36,1);
+}
+body.cv-site .cv-experience-section .cv-job.is-line-active:not(:last-child)::before{
+  transform:scaleY(1);
+}
+body.cv-site .cv-experience-section .cv-job-step,
+body.cv-site .cv-experience-section .cv-job-main{
+  position:relative;
+  z-index:2;
+}
+@media(max-width:760px){
+  body.cv-site .cv-experience-section .cv-job{
+    --cv-experience-line-center:29.5px;
+    --cv-experience-line-tail:-29.5px;
+  }
+  body.cv-site .cv-experience-section .cv-job:not(:last-child)::after,
+  body.cv-site .cv-experience-section .cv-job:not(:last-child)::before{
+    left:15.5px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body.cv-site .cv-experience-section .cv-job:not(:last-child)::before{
+    transition:none !important;
+    transform:scaleY(1);
+  }
+}
+
+/* Slightly enlarge the existing 3D puzzle without changing its assembly motion. */
+@media(min-width:1051px){
+  body.cv-site .cv-hero-art-wrap{min-height:590px !important}
+  body.cv-site .cv-puzzle-world{width:min(100%,620px) !important}
+}
+@media(max-width:1050px) and (min-width:761px){
+  body.cv-site .cv-hero-art-wrap{min-height:500px !important}
+  body.cv-site .cv-puzzle-world{width:min(100%,500px) !important}
+}
+@media(max-width:760px){
+  body.cv-site .cv-hero-art-wrap{
+    width:min(60%,236px) !important;
+    height:205px !important;
+    top:78px !important;
+    right:-7px !important;
+    min-height:0 !important;
+  }
+  body.cv-site .cv-puzzle-world{
+    width:min(100%,236px) !important;
+    max-width:236px !important;
+  }
+}
+@media(max-width:370px){
+  body.cv-site .cv-hero-art-wrap{
+    width:min(55%,196px) !important;
+    height:174px !important;
+    right:-3px !important;
+  }
+  body.cv-site .cv-puzzle-world{max-width:196px !important}
+}
+
