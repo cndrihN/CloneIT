@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@custom-variant dark (&:where([data-color-scheme="dark"], [data-color-scheme="dark"] *));
 @source '../views/**/*.blade.php';
 
 :root{--paper:#f5f3ee;--paper2:#eeece6;--ink:#202820;--muted:#747a70;--line:#dcded5;--green:#263d30;--green2:#344d3b;--sun:#edc876;--sage:#d9e1d3;--serif:'Ubuntu',sans-serif;--sans:'Ubuntu',sans-serif;--shadow:0 18px 58px rgba(39,47,38,.09)}
