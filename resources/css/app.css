@@ -6770,3 +6770,46 @@ html[data-color-scheme] body.cv-site > header .cv-toolbar-social-link:hover {
     background-position: 50% 50% !important;
   }
 }
+
+
+/* Final dark-mode polish from the mobile review:
+   keep the wordmark readable and use quiet charcoal surfaces without outlines. */
+html[data-color-scheme="dark"] body.cv-site > header.cv-site-header .cv-header-brand .cv-header-wordmark .cv-header-brand-name,
+html[data-color-scheme="dark"] body.cv-site > header.cv-site-header .cv-header-brand .cv-header-brand-name,
+html[data-color-scheme="dark"] body.cv-site > header.cv-site-header .cv-header-brand:hover .cv-header-brand-name,
+html[data-color-scheme="dark"] body.cv-site > header.cv-site-header .cv-header-brand:focus-visible .cv-header-brand-name {
+  color: #f4f6f5 !important;
+  -webkit-text-fill-color: #f4f6f5 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Dark charcoal, not translucent green/black; no outlines or card borders. */
+html[data-color-scheme="dark"] body.cv-site .cv-availability-pill,
+html[data-color-scheme="dark"] body.cv-site .cv-hero-button--secondary,
+html[data-color-scheme="dark"] body.cv-site .cv-hero-stats {
+  background: #171b19 !important;
+  border: 0 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+
+html[data-color-scheme="dark"] body.cv-site .cv-availability-pill {
+  color: #e8f2ec !important;
+}
+
+html[data-color-scheme="dark"] body.cv-site .cv-hero-button--secondary {
+  color: #f2f5f3 !important;
+}
+
+html[data-color-scheme="dark"] body.cv-site .cv-hero-stats {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-color-scheme="dark"] body.cv-site .cv-hero-stat + .cv-hero-stat {
+  border: 0 !important;
+  border-left: 0 !important;
+  border-inline-start: 0 !important;
+}
