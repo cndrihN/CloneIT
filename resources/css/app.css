@@ -7067,3 +7067,833 @@ html[data-color-scheme="light"] body.cv-site .cv-hero-stats {
     min-width: 34px !important;
   }
 }
+
+
+/* Keep every CV section in sync with the single explicit theme state on <html>.
+   This overrides OS-only media styles when the header theme switch is used. */
+/* Theme rules synchronized to the explicit site-wide light selection. */
+
+  html[data-color-scheme="light"] body.cv-site > footer .grid > div:not(:first-child) > a{
+    color: #000000 !important;
+  }
+
+  html[data-color-scheme="light"] body.cv-site > footer .grid > div:not(:first-child) > a:hover{
+    color: #000000 !important;
+    opacity: .72;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide light selection. */
+
+  html[data-color-scheme="light"]:has(body.cv-site){
+    background: #f8faf8 !important;
+    color-scheme: light;
+  }
+
+  html[data-color-scheme="light"] body.cv-site > footer .grid > div:not(:first-child) > a{
+    color: #000000 !important;
+  }
+
+  html[data-color-scheme="light"] body.cv-site > footer .grid > div:not(:first-child) > a:hover{
+    color: #000000 !important;
+    opacity: .72;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide light selection. */
+
+  html[data-color-scheme="light"] body.cv-site > footer{
+    --cv-footer-bg: #ffffff;
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+
+  html[data-color-scheme="light"] body.cv-site > footer,
+html[data-color-scheme="light"] body.cv-site > footer *{
+    color: #000000 !important;
+  }
+
+  html[data-color-scheme="light"] body.cv-site > footer a,
+html[data-color-scheme="light"] body.cv-site > footer a:hover,
+html[data-color-scheme="light"] body.cv-site > footer a:focus-visible{
+    color: #000000 !important;
+    opacity: 1 !important;
+  }
+
+  html[data-color-scheme="light"] body.cv-site > footer a[aria-label="Back to top"] > span:first-child span{
+    background: #000000 !important;
+  }
+
+  html[data-color-scheme="light"] body.cv-site > footer a[aria-label="Back to top"] > span:last-child span{
+    color: #000000 !important;
+  }
+
+  html[data-color-scheme="light"] body.cv-site > footer svg{
+    color: #000000 !important;
+    fill: currentColor;
+    stroke: currentColor;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide light selection. */
+
+  html[data-color-scheme="light"] body.cv-site > footer .cv-footer-social-link,
+html[data-color-scheme="light"] body.cv-site > footer .cv-footer-social-link *{
+    color: #000000 !important;
+    opacity: 1 !important;
+  }
+
+  html[data-color-scheme="light"] body.cv-site > footer .cv-footer-social-link:hover,
+html[data-color-scheme="light"] body.cv-site > footer .cv-footer-social-link:focus-visible,
+html[data-color-scheme="light"] body.cv-site > footer .cv-footer-social-link:hover *,
+html[data-color-scheme="light"] body.cv-site > footer .cv-footer-social-link:focus-visible *{
+    color: #000000 !important;
+    opacity: 1 !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide light selection. */
+
+  html[data-color-scheme="light"] body.cv-site > footer,
+html[data-color-scheme="light"] body.cv-site > footer .grid > div > h2,
+html[data-color-scheme="light"] body.cv-site > footer .grid > div > p,
+html[data-color-scheme="light"] body.cv-site > footer .grid > div > a,
+html[data-color-scheme="light"] body.cv-site > footer .grid > div > a *,
+html[data-color-scheme="light"] body.cv-site > footer .mt-14,
+html[data-color-scheme="light"] body.cv-site > footer .mt-14 *{
+    color: #000000 !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #000000 !important;
+  }
+
+  html[data-color-scheme="light"] body.cv-site > footer .grid > div > a:hover,
+html[data-color-scheme="light"] body.cv-site > footer .grid > div > a:focus-visible,
+html[data-color-scheme="light"] body.cv-site > footer .grid > div > a:hover *,
+html[data-color-scheme="light"] body.cv-site > footer .grid > div > a:focus-visible *{
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    opacity: 1 !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide light selection. */
+
+  html[data-color-scheme="light"] body.cv-site :is(
+    .cv-chips span,
+    .cv-job-tags span,
+    .cv-job-type,
+    .android-app-facts span
+  ){
+    color: #3f454b !important;
+    background: #eef0f2 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide light selection. */
+
+  html[data-color-scheme="light"] body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download,
+html[data-color-scheme="light"] body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:hover,
+html[data-color-scheme="light"] body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:focus-visible{
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: #000000 !important;
+  }
+
+  html[data-color-scheme="light"] body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download span{
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+
+  html[data-color-scheme="light"] body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:hover,
+html[data-color-scheme="light"] body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:focus-visible{
+    background: #262626 !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide light selection. */
+
+  html[data-color-scheme="light"] body.cv-site .cv-tech-item > span:not(.cv-tech-logo){
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide light selection. */
+
+  html[data-color-scheme="light"] body.cv-site .cv-skills-section .cv-skill-group .cv-chips > span,
+html[data-color-scheme="light"] body.cv-site .cv-skills-section .cv-skill-group .cv-chips > span:hover{
+    background: #000000 !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide light selection. */
+
+  html[data-color-scheme="light"] body.cv-site .cv-skills-section .cv-skill-icon--web-mobile{
+    color: #16b84e !important;
+    background: #000000 !important;
+  }
+
+  html[data-color-scheme="light"] body.cv-site .cv-skills-section .cv-skill-icon--web-mobile i{
+    color: #16b84e !important;
+    -webkit-text-fill-color: #16b84e !important;
+    opacity: 1 !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide light selection. */
+
+  html[data-color-scheme="light"] body.cv-site .cv-experience-section .cv-job-tags > span,
+html[data-color-scheme="light"] body.cv-site .cv-experience-section .cv-job-type{
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: #000000 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide light selection. */
+
+  html[data-color-scheme="light"] body.cv-site .cv-android-card .android-app-facts span{
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: #000000 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide light selection. */
+
+  html[data-color-scheme="light"] body.cv-site .cv-nav-drawer-download,
+html[data-color-scheme="light"] body.cv-site .cv-nav-drawer-download:hover,
+html[data-color-scheme="light"] body.cv-site .cv-nav-drawer-download:focus-visible{
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: #000000 !important;
+  }
+
+  html[data-color-scheme="light"] body.cv-site .cv-nav-drawer-download i,
+html[data-color-scheme="light"] body.cv-site .cv-nav-drawer-download:hover i,
+html[data-color-scheme="light"] body.cv-site .cv-nav-drawer-download:focus-visible i{
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide dark selection. */
+
+  html[data-color-scheme="dark"] body.cv-site{
+    --cv-page-bg: #0d120f;
+    --cv-section-bg: #121a15;
+    --cv-surface: #18221b;
+    --cv-surface-soft: #202c23;
+    --cv-header-bg: #101711;
+    --cv-footer-bg: #111a14;
+    --cv-text: #c8d4ca;
+    --cv-heading: #f0f5f0;
+    --cv-muted: #b3c0b6;
+    --cv-subtle: #8d9c91;
+    --cv-accent: #a9c9ad;
+    --cv-accent-strong: #355b40;
+    --cv-chip-bg: #26362a;
+    --cv-chip-text: #d1e2d1;
+    --cv-divider: #2a382e;
+    --cv-icon-bg: #29392d;
+    --cv-icon: #c1d8c2;
+    --cv-shadow: 0 8px 28px rgba(0, 0, 0, .18);
+    color-scheme: dark;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site > header{
+    box-shadow: 0 4px 20px rgba(0, 0, 0, .18) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site > header #cv-mobile-nav{
+    box-shadow: 0 18px 30px rgba(0,0,0,.24);
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-hero:before{
+    background: radial-gradient(ellipse at 58% 44%, rgba(38,55,43,.75), rgba(16,24,19,.42) 52%, transparent 80%) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-hero-copy h1 em,
+html[data-color-scheme="dark"] body.cv-site .cv-hero-copy h1 em span{
+    color: #a8bea9 !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-hero-copy .eyebrow,
+html[data-color-scheme="dark"] body.cv-site .cv-hero-copy .eyebrow span,
+html[data-color-scheme="dark"] body.cv-site .cv-hero-copy .cv-role,
+html[data-color-scheme="dark"] body.cv-site .cv-hero-copy .cv-intro{
+    color: var(--cv-text) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site :is(.cv-skills-section, .cv-projects-section, .cv-education-section){
+    background: var(--cv-section-bg) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-skill-group,
+html[data-color-scheme="dark"] body.cv-site .cv-project-card,
+html[data-color-scheme="dark"] body.cv-site .cv-android-card,
+html[data-color-scheme="dark"] body.cv-site .cv-account-note,
+html[data-color-scheme="dark"] body.cv-site .cv-education-note,
+html[data-color-scheme="dark"] body.cv-site .cv-project-body{
+    background: var(--cv-surface) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-job-type,
+html[data-color-scheme="dark"] body.cv-site .cv-job-tags span,
+html[data-color-scheme="dark"] body.cv-site .cv-chips span,
+html[data-color-scheme="dark"] body.cv-site .android-app-facts span{
+    color: var(--cv-chip-text) !important;
+    background: var(--cv-chip-bg) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-project-links a,
+html[data-color-scheme="dark"] body.cv-site .cv-project-meta span + span{
+    color: #b7d6ba !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site > footer{
+    background: var(--cv-footer-bg) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-contact-section .button,
+html[data-color-scheme="dark"] body.cv-site .cv-contact-section a.button{
+    color: #ffffff !important;
+    background: #355b40 !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide dark selection. */
+
+  html[data-color-scheme="dark"] body.cv-site{
+    --cv-page-bg: #111214;
+    --cv-section-bg: #181a1d;
+    --cv-surface: #242629;
+    --cv-surface-soft: #303337;
+    --cv-header-bg: #191b1e;
+    --cv-footer-bg: #191b1e;
+    --cv-text: #d5d8dc;
+    --cv-heading: #f5f6f7;
+    --cv-muted: #c0c4c8;
+    --cv-subtle: #a0a6ac;
+    --cv-accent: #c7cdd1;
+    --cv-accent-strong: #e2e5e8;
+    --cv-chip-bg: #35383c;
+    --cv-chip-text: #f0f1f2;
+    --cv-divider: #393c40;
+    --cv-icon-bg: #35383c;
+    --cv-icon: #e1e4e7;
+    --cv-shadow: 0 8px 28px rgba(0, 0, 0, .26);
+    color-scheme: dark;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site main,
+html[data-color-scheme="dark"] body.cv-site .cv-hero,
+html[data-color-scheme="dark"] body.cv-site :is(.cv-about-section, .cv-experience-section, .cv-android-section, .cv-contact-section){
+    background: var(--cv-page-bg) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site :is(.cv-skills-section, .cv-projects-section, .cv-education-section){
+    background: var(--cv-section-bg) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site :is(.cv-skill-group, .cv-project-card, .cv-project-body,
+                   .cv-android-card, .cv-account-note, .cv-education-note){
+    background: var(--cv-surface) !important;
+    color: var(--cv-text) !important;
+    border: 0 !important;
+    box-shadow: var(--cv-shadow) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-skill-group h3,
+html[data-color-scheme="dark"] body.cv-site .cv-project-body h3,
+html[data-color-scheme="dark"] body.cv-site .cv-education-list article h3{
+    color: var(--cv-heading) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-chips span,
+html[data-color-scheme="dark"] body.cv-site .cv-job-tags span,
+html[data-color-scheme="dark"] body.cv-site .cv-job-type,
+html[data-color-scheme="dark"] body.cv-site .android-app-facts span{
+    color: var(--cv-chip-text) !important;
+    background: var(--cv-chip-bg) !important;
+    border: 0 !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-skill-icon,
+html[data-color-scheme="dark"] body.cv-site .android-app-icon{
+    color: var(--cv-icon) !important;
+    background: var(--cv-icon-bg) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-job,
+html[data-color-scheme="dark"] body.cv-site .cv-education-list article{
+    border-color: var(--cv-divider) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-project-body > p,
+html[data-color-scheme="dark"] body.cv-site .cv-job-copy,
+html[data-color-scheme="dark"] body.cv-site .cv-education-list article :is(span,p,i),
+html[data-color-scheme="dark"] body.cv-site .cv-account-note p,
+html[data-color-scheme="dark"] body.cv-site .cv-education-note p{
+    color: var(--cv-muted) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-project-links a,
+html[data-color-scheme="dark"] body.cv-site .cv-project-meta span + span,
+html[data-color-scheme="dark"] body.cv-site .cv-contact-section .section-eyebrow{
+    color: #e0e3e5 !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site > header,
+html[data-color-scheme="dark"] body.cv-site > header #cv-mobile-nav,
+html[data-color-scheme="dark"] body.cv-site > footer{
+    background: var(--cv-header-bg) !important;
+    color: var(--cv-text) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site > header #cv-mobile-menu-button{
+    color: var(--cv-heading) !important;
+    background: var(--cv-surface-soft) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site > header #cv-mobile-nav > div > a,
+html[data-color-scheme="dark"] body.cv-site > header nav a.whitespace-nowrap{
+    color: var(--cv-text) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site > header nav[aria-label="CV sections"] a.rounded-full,
+html[data-color-scheme="dark"] body.cv-site > header #cv-mobile-nav a.bg-white{
+    color: #ffffff !important;
+    background: #34373b !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site > footer a,
+html[data-color-scheme="dark"] body.cv-site > footer [class~="!text-white"]{
+    color: var(--cv-muted) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site > footer h2,
+html[data-color-scheme="dark"] body.cv-site > footer .text-white{
+    color: var(--cv-heading) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-contact-section .button,
+html[data-color-scheme="dark"] body.cv-site .cv-contact-section a.button{
+    color: #ffffff !important;
+    background: #34373b !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide dark selection. */
+
+  html[data-color-scheme="dark"] body.cv-site .cv-tech-item{
+    color: #e5e7e9;
+    background: #242629;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .22);
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-tech-logo{
+    background: #35383c;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-tech-heading .cv-strip-label,
+html[data-color-scheme="dark"] body.cv-site .cv-tech-hint{
+    color: #a0a6ac !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide dark selection. */
+
+  html[data-color-scheme="dark"] body.cv-site{
+    --cv-page-bg: #111214;
+    --cv-section-bg: #1a1c20;
+    --cv-surface: #26292e;
+    --cv-surface-soft: #34383e;
+    --cv-header-bg: #1a1c20;
+    --cv-footer-bg: #1b1e22;
+    --cv-text: #d8dce1;
+    --cv-heading: #f5f6f8;
+    --cv-muted: #c2c8cf;
+    --cv-subtle: #a3abb4;
+    --cv-accent: #d0d6dd;
+    --cv-accent-strong: #e4e8ed;
+    --cv-chip-bg: #3a4047;
+    --cv-chip-text: #f0f2f5;
+    --cv-divider: #3c4249;
+    --cv-icon-bg: #343a41;
+    --cv-icon: #e3e7ec;
+    --cv-shadow: 0 12px 32px rgba(0, 0, 0, .30);
+    color-scheme: dark;
+  }
+
+  html[data-color-scheme="dark"]:has(body.cv-site){
+    background: #111214 !important;
+    color-scheme: dark;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site :is(.cv-skills-section, .cv-projects-section, .cv-education-section, .cv-android-section){
+    background: var(--cv-section-bg) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site :is(.cv-about-section, .cv-experience-section, .cv-contact-section){
+    background: var(--cv-page-bg) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-hero-copy h1 em,
+html[data-color-scheme="dark"] body.cv-site .cv-hero-copy h1 em span,
+html[data-color-scheme="dark"] body.cv-site :is(.cv-about-grid h2 em, .cv-section-top h2 em, .cv-education-grid h2 em,
+                    .cv-skills-section .section-heading h2 em){
+    color: #c4cbd3 !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-hero-copy .eyebrow,
+html[data-color-scheme="dark"] body.cv-site .cv-hero-copy .eyebrow span,
+html[data-color-scheme="dark"] body.cv-site .cv-hero-copy .cv-role,
+html[data-color-scheme="dark"] body.cv-site .cv-hero-copy .cv-intro{
+    color: var(--cv-muted) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-about-note{
+    color: var(--cv-text) !important;
+    background: var(--cv-surface-soft) !important;
+    border-left-color: var(--cv-accent) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site :is(.cv-skill-group, .cv-project-card, .cv-project-body,
+                    .cv-android-card, .cv-account-note, .cv-education-note){
+    background: var(--cv-surface) !important;
+    color: var(--cv-text) !important;
+    box-shadow: var(--cv-shadow) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-project-body{
+    box-shadow: none !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-chips span,
+html[data-color-scheme="dark"] body.cv-site .cv-job-tags span,
+html[data-color-scheme="dark"] body.cv-site .cv-job-type,
+html[data-color-scheme="dark"] body.cv-site .android-app-facts span{
+    color: var(--cv-chip-text) !important;
+    background: var(--cv-chip-bg) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-project-meta span + span,
+html[data-color-scheme="dark"] body.cv-site .cv-project-links a,
+html[data-color-scheme="dark"] body.cv-site .cv-account-note > span,
+html[data-color-scheme="dark"] body.cv-site .cv-education-note > span{
+    color: #e0e5ea !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-tech-strip{
+    background: var(--cv-section-bg) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-tech-item{
+    color: var(--cv-text) !important;
+    background: var(--cv-surface) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .28) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-tech-logo{
+    background: #f2f5f2 !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site > header,
+html[data-color-scheme="dark"] body.cv-site > header #cv-mobile-nav,
+html[data-color-scheme="dark"] body.cv-site > footer{
+    color: var(--cv-text) !important;
+    background: var(--cv-header-bg) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site > header #cv-mobile-menu-button{
+    color: var(--cv-heading) !important;
+    background: var(--cv-surface-soft) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site > header nav[aria-label="CV sections"] a.rounded-full,
+html[data-color-scheme="dark"] body.cv-site > header #cv-mobile-nav a.bg-white{
+    color: #f5f6f8 !important;
+    background: #393e45 !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site > footer h2,
+html[data-color-scheme="dark"] body.cv-site > footer .text-white{
+    color: var(--cv-heading) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site > footer p,
+html[data-color-scheme="dark"] body.cv-site > footer a,
+html[data-color-scheme="dark"] body.cv-site > footer .text-zinc-300,
+html[data-color-scheme="dark"] body.cv-site > footer .text-zinc-400,
+html[data-color-scheme="dark"] body.cv-site > footer .text-zinc-500,
+html[data-color-scheme="dark"] body.cv-site > footer [class~="!text-white"]{
+    color: var(--cv-muted) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-contact-section .button,
+html[data-color-scheme="dark"] body.cv-site .cv-contact-section a.button{
+    color: #ffffff !important;
+    background: #393e45 !important;
+    border: 0 !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide dark selection. */
+
+  html[data-color-scheme="dark"] body.cv-site > footer .cv-footer-social-link,
+html[data-color-scheme="dark"] body.cv-site > footer .cv-footer-social-link *{
+    color: var(--cv-muted) !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site > footer .cv-footer-social-link:hover,
+html[data-color-scheme="dark"] body.cv-site > footer .cv-footer-social-link:focus-visible,
+html[data-color-scheme="dark"] body.cv-site > footer .cv-footer-social-link:hover *,
+html[data-color-scheme="dark"] body.cv-site > footer .cv-footer-social-link:focus-visible *{
+    color: var(--cv-heading) !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide dark selection. */
+
+  html[data-color-scheme="dark"] body.cv-site{
+    --cv-header-bg: #1a1c20;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site > header,
+html[data-color-scheme="dark"] body.cv-site > header #cv-mobile-nav{
+    background: #1a1c20 !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide dark selection. */
+
+  html[data-color-scheme="dark"] body.cv-site .cv-hero-copy h1 .cv-hero-name{
+    background-image: linear-gradient(
+      108deg,
+      #f5f6f7 0%,
+      #f5f6f7 39%,
+      #000000 47%,
+      #000000 50%,
+      #000000 53%,
+      #f5f6f7 61%,
+      #f5f6f7 100%
+    );
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide dark selection. */
+
+  html[data-color-scheme="dark"] body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download,
+html[data-color-scheme="dark"] body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:hover,
+html[data-color-scheme="dark"] body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:focus-visible{
+    color: #111214 !important;
+    -webkit-text-fill-color: #111214 !important;
+    background: #ffffff !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download span{
+    color: #111214 !important;
+    -webkit-text-fill-color: #111214 !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:hover,
+html[data-color-scheme="dark"] body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:focus-visible{
+    background: #e5e7eb !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide dark selection. */
+
+  html[data-color-scheme="dark"] body.cv-site .cv-tech-item > span:not(.cv-tech-logo){
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide dark selection. */
+
+  html[data-color-scheme="dark"] body.cv-site > header > div > a.cv-header-brand .cv-header-brand-name,
+html[data-color-scheme="dark"] body.cv-site > header > div > a.cv-header-brand:hover .cv-header-brand-name,
+html[data-color-scheme="dark"] body.cv-site > header > div > a.cv-header-brand:focus-visible .cv-header-brand-name{
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide dark selection. */
+
+  html[data-color-scheme="dark"] body.cv-site .cv-skills-section .cv-skill-group{
+    background: #000000 !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-skills-section .cv-skill-group .cv-chips > span,
+html[data-color-scheme="dark"] body.cv-site .cv-skills-section .cv-skill-group .cv-chips > span:hover{
+    background: #35383c !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide dark selection. */
+
+  html[data-color-scheme="dark"] body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-item{
+    color: #111214 !important;
+    background: #ffffff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-item > span:not(.cv-tech-logo){
+    color: #111214 !important;
+    -webkit-text-fill-color: #111214 !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-logo{
+    background: #eef0f2 !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide dark selection. */
+
+  html[data-color-scheme="dark"] body.cv-site #cv-mobile-nav .cv-nav-drawer-panel{
+    background: #000000 !important;
+    background-color: #000000 !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide dark selection. */
+
+  html[data-color-scheme="dark"] body.cv-site > header{
+    position: absolute !important;
+    inset: 0 0 auto 0 !important;
+    z-index: 900 !important;
+    width: 100% !important;
+    background: #000000 !important;
+    background-color: #000000 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site > header > div:first-child{
+    background: #000000 !important;
+    background-color: #000000 !important;
+  }
+
+  @media (min-width: 1051px){
+    html[data-color-scheme="dark"] body.cv-site .cv-hero .cv-hero-grid{
+      min-height: 706px !important;
+      padding-top: 112px !important;
+    }
+
+    html[data-color-scheme="dark"] body.cv-site .cv-hero .cv-book-scene{
+      top: calc(50% + 82px) !important;
+    }
+  }
+
+  @media (min-width: 761px) and (max-width: 1050px){
+    html[data-color-scheme="dark"] body.cv-site .cv-hero .cv-hero-grid{
+      min-height: 706px !important;
+      padding-top: 112px !important;
+    }
+
+    html[data-color-scheme="dark"] body.cv-site .cv-hero .cv-book-scene{
+      top: calc(50% + 64px) !important;
+    }
+  }
+
+  @media (max-width: 760px){
+    html[data-color-scheme="dark"] body.cv-site .cv-hero .cv-hero-grid{
+      padding-top: 114px !important;
+    }
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide dark selection. */
+
+  html[data-color-scheme="dark"] body.cv-site .cv-nav-drawer-download,
+html[data-color-scheme="dark"] body.cv-site .cv-nav-drawer-download:hover,
+html[data-color-scheme="dark"] body.cv-site .cv-nav-drawer-download:focus-visible{
+    color: #111214 !important;
+    -webkit-text-fill-color: #111214 !important;
+    background: #ffffff !important;
+  }
+
+  html[data-color-scheme="dark"] body.cv-site .cv-nav-drawer-download i,
+html[data-color-scheme="dark"] body.cv-site .cv-nav-drawer-download:hover i,
+html[data-color-scheme="dark"] body.cv-site .cv-nav-drawer-download:focus-visible i{
+    color: #111214 !important;
+    -webkit-text-fill-color: #111214 !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide dark selection. */
+
+  html[data-color-scheme="dark"] body.cv-site .cv-about-section{
+    box-shadow: 0 -10px 16px -12px rgba(0, 0, 0, .52), 0 10px 16px -12px rgba(0, 0, 0, .52) !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide dark selection. */
+
+  html[data-color-scheme="dark"] body.cv-site .cv-experience-section{
+    box-shadow: 0 -10px 16px -12px rgba(0, 0, 0, .52), 0 10px 16px -12px rgba(0, 0, 0, .52) !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide dark selection. */
+
+  html[data-color-scheme="dark"] body.cv-site .cv-experience-section .cv-job-tags > span,
+html[data-color-scheme="dark"] body.cv-site .cv-experience-section .cv-job-type{
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+
+
+/* Theme rules synchronized to the explicit site-wide dark selection. */
+
+  html[data-color-scheme="dark"] body.cv-site .cv-hero{
+    background: #000000 !important;
+  }
+
+
+/* A consistent animated green shimmer for the hero name in both themes. */
+html[data-color-scheme="light"] body.cv-site .cv-hero-copy h1 .cv-hero-name {
+  display: inline-block !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  background-image: linear-gradient(108deg,
+    #17231b 0%, #17231b 38%, #16b84e 46%, #ffffff 50%,
+    #16b84e 54%, #17231b 62%, #17231b 100%) !important;
+  background-size: 250% 100% !important;
+  background-position: 100% 50% !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  animation: cv-hero-name-shimmer 4.8s ease-in-out infinite !important;
+}
+html[data-color-scheme="dark"] body.cv-site .cv-hero-copy h1 .cv-hero-name {
+  display: inline-block !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  background-image: linear-gradient(108deg,
+    #f5f6f7 0%, #f5f6f7 38%, #16b84e 46%, #ffffff 50%,
+    #16b84e 54%, #f5f6f7 62%, #f5f6f7 100%) !important;
+  background-size: 250% 100% !important;
+  background-position: 100% 50% !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  animation: cv-hero-name-shimmer 4.8s ease-in-out infinite !important;
+}
+body.cv-site .cv-puzzle-world svg {
+  filter: saturate(1.28) contrast(1.07) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.cv-site .cv-hero-copy h1 .cv-hero-name {
+    animation: none !important;
+    background-position: 50% 50% !important;
+  }
+}
