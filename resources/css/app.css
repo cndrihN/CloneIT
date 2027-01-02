@@ -7459,3 +7459,31 @@ html[data-color-scheme="light"] body.cv-site > footer a:not([aria-label="CNdrih 
   fill: #16b84e !important;
   stroke: #16b84e !important;
 }
+
+
+/* Unified footer text-link colors without conflicting Tailwind hover utilities. */
+body.cv-site > footer .cv-footer-link{
+  color: #647368 !important;
+  -webkit-text-fill-color: #647368 !important;
+  transition: color .18s ease, text-decoration-color .18s ease !important;
+}
+html[data-color-scheme="dark"] body.cv-site > footer .cv-footer-link{
+  color: var(--cv-muted, #c2c8cf) !important;
+  -webkit-text-fill-color: var(--cv-muted, #c2c8cf) !important;
+}
+html[data-color-scheme="light"] body.cv-site > footer .cv-footer-link:is(:hover, :focus-visible),
+html[data-color-scheme="light"] body.cv-site > footer .cv-footer-link:is(:hover, :focus-visible) *{
+  color: #16b84e !important;
+  -webkit-text-fill-color: #16b84e !important;
+  text-decoration-color: #16b84e !important;
+}
+html[data-color-scheme="light"] body.cv-site > footer .cv-footer-link:is(:hover, :focus-visible) svg{
+  color: #16b84e !important;
+  fill: #16b84e !important;
+  stroke: #16b84e !important;
+}
+html[data-color-scheme="dark"] body.cv-site > footer .cv-footer-link:is(:hover, :focus-visible),
+html[data-color-scheme="dark"] body.cv-site > footer .cv-footer-link:is(:hover, :focus-visible) *{
+  color: var(--cv-heading, #f5f6f8) !important;
+  -webkit-text-fill-color: var(--cv-heading, #f5f6f8) !important;
+}
