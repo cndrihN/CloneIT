@@ -7336,3 +7336,102 @@ html[data-color-scheme="dark"] body.cv-site .cv-hero-copy h1 .cv-hero-name {
   animation-play-state: running !important;
   animation-fill-mode: both !important;
 }
+
+
+/* Education timeline: one connector draws at the active scroll step and
+   retracts after it passes. Each segment ends at the next numbered marker. */
+body.cv-site .cv-education-list::before{
+  display: none !important;
+}
+body.cv-site .cv-education-list article{
+  --cv-education-line-center: 33.5px;
+  --cv-education-line-tail: -33.5px;
+  position: relative;
+  isolation: isolate;
+  border: 0 !important;
+}
+body.cv-site .cv-education-list article:not(:last-child)::after,
+body.cv-site .cv-education-list article:not(:last-child)::before{
+  content: "";
+  position: absolute;
+  left: 17.5px;
+  top: var(--cv-education-line-center);
+  bottom: var(--cv-education-line-tail);
+  width: 2px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+body.cv-site .cv-education-list article:not(:last-child)::after{
+  z-index: 0;
+  background: var(--cv-divider, #465248);
+  opacity: .68;
+}
+body.cv-site .cv-education-list article:not(:last-child)::before{
+  z-index: 1;
+  background: linear-gradient(to bottom, #16b84e 0%, #65e995 100%);
+  transform: scaleY(0);
+  transform-origin: top center;
+  opacity: .98;
+  transition: transform .72s cubic-bezier(.22, 1, .36, 1);
+}
+body.cv-site .cv-education-list article.is-line-active:not(:last-child)::before{
+  transform: scaleY(1);
+}
+body.cv-site .cv-education-list article > i{
+  position: relative;
+  z-index: 2;
+}
+body.cv-site .cv-education-list article > div{
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 760px){
+  body.cv-site .cv-education-list article{
+    --cv-education-line-center: 29.5px;
+    --cv-education-line-tail: -29.5px;
+  }
+  body.cv-site .cv-education-list article:not(:last-child)::after,
+  body.cv-site .cv-education-list article:not(:last-child)::before{
+    left: 15.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  body.cv-site .cv-education-list article:not(:last-child)::before{
+    transition: none !important;
+    transform: scaleY(1);
+  }
+}
+
+/* Match the light-theme green contact action in dark mode as well. */
+html[data-color-scheme="dark"] body.cv-site .cv-contact-section .cv-contact-actions > a.cv-contact-primary,
+html[data-color-scheme="dark"] body.cv-site .cv-contact-section .cv-contact-actions > a.cv-contact-primary:hover,
+html[data-color-scheme="dark"] body.cv-site .cv-contact-section .cv-contact-actions > a.cv-contact-primary:focus-visible{
+  color: #17210f !important;
+  -webkit-text-fill-color: #17210f !important;
+  background: #16b84e !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html[data-color-scheme="dark"] body.cv-site .cv-contact-section .cv-contact-actions > a.cv-contact-primary span,
+html[data-color-scheme="dark"] body.cv-site .cv-contact-section .cv-contact-actions > a.cv-contact-primary:hover span,
+html[data-color-scheme="dark"] body.cv-site .cv-contact-section .cv-contact-actions > a.cv-contact-primary:focus-visible span{
+  color: #17210f !important;
+  -webkit-text-fill-color: #17210f !important;
+}
+html[data-color-scheme="dark"] body.cv-site .cv-contact-section .cv-contact-actions > a.cv-contact-primary:hover,
+html[data-color-scheme="dark"] body.cv-site .cv-contact-section .cv-contact-actions > a.cv-contact-primary:focus-visible{
+  background: #22c55e !important;
+}
+
+/* Give every light-theme footer text link the same green hover/focus state. */
+html[data-color-scheme="light"] body.cv-site > footer a:not([aria-label="CNdrih CV home"]):is(:hover, :focus-visible),
+html[data-color-scheme="light"] body.cv-site > footer a:not([aria-label="CNdrih CV home"]):is(:hover, :focus-visible) *{
+  color: #16b84e !important;
+  -webkit-text-fill-color: #16b84e !important;
+  text-decoration-color: #16b84e !important;
+}
+html[data-color-scheme="light"] body.cv-site > footer a:not([aria-label="CNdrih CV home"]):is(:hover, :focus-visible) svg{
+  color: #16b84e !important;
+  fill: #16b84e !important;
+  stroke: #16b84e !important;
+}
