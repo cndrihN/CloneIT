@@ -50,20 +50,19 @@ document.addEventListener('DOMContentLoaded', () => {
     systemTheme.addListener(applySystemTheme);
   }
 
-  // Build the alpine nature globe from 16 individually masked SVG puzzle tiles.
+  // Build a wide 3D rainforest jigsaw with connected tiles and detached floating pieces.
   document.querySelectorAll('[data-cv-puzzle-world]').forEach((world, worldIndex) => {
     const imageUrl = world.dataset.image;
     if (!imageUrl) return;
 
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg');
-    const view = { width: 560, height: 520, x: 62, y: 42, size: 436, columns: 4, rows: 4 };
+    const view = { width: 760, height: 560, x: 125, y: 105, size: 500, columns: 5, rows: 3 };
     const cell = view.size / view.columns;
-    const prefix = `cv-world-${worldIndex}`;
-    const uid = (name) => `${prefix}-${name}`;
+    const prefix = 'cv-forest-world-' + worldIndex;
+    const uid = (name) => prefix + '-' + name;
     const signFor = (a, b) => ((a + b) % 2 === 0 ? 1 : -1);
     const fmt = (value) => Number(value.toFixed(2));
-
     const pointOn = (x, y, dx, dy, t, normal = 0) => {
       const length = Math.hypot(dx, dy);
       const nx = dy / length;
@@ -75,21 +74,21 @@ document.addEventListener('DOMContentLoaded', () => {
       const endX = x + dx;
       const endY = y + dy;
       if (!sign) {
-        commands.push(`L ${fmt(endX)} ${fmt(endY)}`);
+        commands.push('L ' + fmt(endX) + ' ' + fmt(endY));
         return;
       }
-      const depth = 15.5 * sign;
-      const a = pointOn(x, y, dx, dy, .35);
-      const b = pointOn(x, y, dx, dy, .405, depth * .22);
-      const c = pointOn(x, y, dx, dy, .445, depth);
-      const d = pointOn(x, y, dx, dy, .555, depth);
-      const e = pointOn(x, y, dx, dy, .595, depth * .22);
-      const f = pointOn(x, y, dx, dy, .65);
+      const depth = 13.5 * sign;
+      const a = pointOn(x, y, dx, dy, .33);
+      const b = pointOn(x, y, dx, dy, .405, depth * .24);
+      const c = pointOn(x, y, dx, dy, .455, depth);
+      const d = pointOn(x, y, dx, dy, .545, depth);
+      const e = pointOn(x, y, dx, dy, .595, depth * .24);
+      const f = pointOn(x, y, dx, dy, .67);
       commands.push(
-        `L ${fmt(a.x)} ${fmt(a.y)}`,
-        `C ${fmt(b.x)} ${fmt(b.y)} ${fmt(c.x)} ${fmt(c.y)} ${fmt(d.x)} ${fmt(d.y)}`,
-        `C ${fmt(e.x)} ${fmt(e.y)} ${fmt(f.x)} ${fmt(f.y)} ${fmt(f.x)} ${fmt(f.y)}`,
-        `L ${fmt(endX)} ${fmt(endY)}`
+        'L ' + fmt(a.x) + ' ' + fmt(a.y),
+        'C ' + fmt(b.x) + ' ' + fmt(b.y) + ' ' + fmt(c.x) + ' ' + fmt(c.y) + ' ' + fmt(d.x) + ' ' + fmt(d.y),
+        'C ' + fmt(e.x) + ' ' + fmt(e.y) + ' ' + fmt(f.x) + ' ' + fmt(f.y) + ' ' + fmt(f.x) + ' ' + fmt(f.y),
+        'L ' + fmt(endX) + ' ' + fmt(endY)
       );
     };
 
@@ -100,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const right = col === view.columns - 1 ? 0 : signFor(row, col + 1);
       const bottom = row === view.rows - 1 ? 0 : -signFor(row + 1, col);
       const left = col === 0 ? 0 : -signFor(row, col);
-      const commands = [`M ${fmt(x)} ${fmt(y)}`];
+      const commands = ['M ' + fmt(x) + ' ' + fmt(y)];
       appendEdge(commands, x, y, cell, 0, top);
       appendEdge(commands, x + cell, y, 0, cell, right);
       appendEdge(commands, x + cell, y + cell, -cell, 0, bottom);
@@ -109,65 +108,91 @@ document.addEventListener('DOMContentLoaded', () => {
       return commands.join(' ');
     };
 
-    const pieces = [];
+    const loosePieces = {
+      '0:1': { x: -16, y: -92, rot: -19, wobble: -8, delay: 180 },
+      '0:4': { x: 78, y: -44, rot: 23, wobble: 7, delay: 620 },
+      '2:0': { x: -76, y: 42, rot: -17, wobble: -6, delay: 980 },
+      '2:4': { x: 92, y: 35, rot: 20, wobble: 9, delay: 420 }
+    };
     const clips = [];
+    const pieces = [];
     let index = 0;
+
     for (let row = 0; row < view.rows; row += 1) {
       for (let col = 0; col < view.columns; col += 1) {
         const d = piecePath(row, col);
-        const id = uid(`piece-${index}`);
-        clips.push(`<clipPath id="${id}"><path d="${d}"/></clipPath>`);
-        const delay = index * 118;
-        const dropX = ((col - 1.5) * 11 + (row % 2 ? 13 : -9));
-        const dropY = -(112 + ((row + col) % 3) * 22);
-        const rotation = ((index % 2) ? 1 : -1) * (7 + (index % 4) * 2.5);
-        pieces.push(`
-          <g class="cv-puzzle-piece" style="--piece-delay:${delay}ms;--drop-x:${dropX}px;--drop-y:${dropY}px;--drop-rotation:${rotation}deg" filter="url(#${uid('piece-shadow')})">
-            <g clip-path="url(#${id})">
-              <use href="#${uid('landscape-image')}" xlink:href="#${uid('landscape-image')}"/>
-            </g>
-            <path class="cv-puzzle-piece-edge-shadow" d="${d}"/>
-            <path class="cv-puzzle-piece-edge" d="${d}"/>
-          </g>`);
+        const id = uid('piece-' + index);
+        clips.push('<clipPath id="' + id + '"><path d="' + d + '"/></clipPath>');
+        const key = row + ':' + col;
+        const loose = loosePieces[key];
+        const delay = index * 64 + 70;
+        const dropX = ((col - 2) * 9 + (row % 2 ? 10 : -7));
+        const dropY = -(88 + ((row + col) % 3) * 18);
+        const rotation = ((index % 2) ? 1 : -1) * (5 + (index % 4) * 2);
+        const type = loose ? 'cv-puzzle-piece--loose' : 'cv-puzzle-piece--connected';
+        const style = loose
+          ? '--float-x:' + loose.x + 'px;--float-y:' + loose.y + 'px;--float-rotation:' + loose.rot + 'deg;--float-wobble:' + loose.wobble + 'px;--float-delay:' + loose.delay + 'ms;'
+          : '--piece-delay:' + delay + 'ms;--drop-x:' + dropX + 'px;--drop-y:' + dropY + 'px;--drop-rotation:' + rotation + 'deg;';
+        pieces.push(
+          '<g class="cv-puzzle-piece ' + type + '" style="' + style + '" filter="url(#' + uid('piece-shadow') + ')">' +
+            '<path class="cv-puzzle-piece-depth" d="' + d + '" transform="translate(0 5)"/>' +
+            '<g clip-path="url(#' + id + ')"><use href="#' + uid('landscape-image') + '" xlink:href="#' + uid('landscape-image') + '"/></g>' +
+            '<path class="cv-puzzle-piece-edge-shadow" d="' + d + '"/>' +
+            '<path class="cv-puzzle-piece-edge" d="' + d + '"/>' +
+            '<path class="cv-puzzle-piece-edge-glint" d="' + d + '"/>' +
+          '</g>'
+        );
         index += 1;
       }
     }
 
-    svg.setAttribute('viewBox', `0 0 ${view.width} ${view.height}`);
+    svg.setAttribute('viewBox', '0 0 ' + view.width + ' ' + view.height);
     svg.setAttribute('role', 'presentation');
     svg.setAttribute('focusable', 'false');
-    svg.innerHTML = `
-      <defs>
-        <clipPath id="${uid('sphere-clip')}"><circle cx="280" cy="260" r="218"/></clipPath>
-        <image id="${uid('landscape-image')}" href="${imageUrl}" x="${view.x}" y="${view.y}" width="${view.size}" height="${view.size}" preserveAspectRatio="xMidYMid slice"/>
-        ${clips.join('')}
-        <filter id="${uid('piece-shadow')}" x="-28%" y="-28%" width="156%" height="170%">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="blur"/>
-          <feOffset in="blur" dx="0" dy="4" result="offsetBlur"/>
-          <feComponentTransfer in="offsetBlur" result="shadow"><feFuncA type="linear" slope=".34"/></feComponentTransfer>
-          <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
-        </filter>
-        <radialGradient id="${uid('globe-shade')}" cx="30%" cy="22%" r="82%">
-          <stop offset="0" stop-color="#ffffff" stop-opacity=".24"/>
-          <stop offset=".56" stop-color="#ffffff" stop-opacity=".015"/>
-          <stop offset="1" stop-color="#06151d" stop-opacity=".43"/>
-        </radialGradient>
-        <linearGradient id="${uid('globe-gloss')}" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#ffffff" stop-opacity=".29"/>
-          <stop offset=".22" stop-color="#ffffff" stop-opacity=".035"/>
-          <stop offset=".62" stop-color="#ffffff" stop-opacity="0"/>
-          <stop offset="1" stop-color="#071923" stop-opacity=".16"/>
-        </linearGradient>
-      </defs>
-      <circle cx="280" cy="260" r="220" fill="#d8f3e2" opacity=".8"/>
-      <g clip-path="url(#${uid('sphere-clip')})">
-        ${pieces.join('')}
-        <circle class="cv-puzzle-globe-highlight" cx="280" cy="260" r="218" fill="url(#${uid('globe-shade')})"/>
-        <circle class="cv-puzzle-globe-highlight" cx="280" cy="260" r="218" fill="url(#${uid('globe-gloss')})"/>
-      </g>
-      <circle cx="280" cy="260" r="218" fill="none" stroke="rgba(255,255,255,.76)" stroke-width="3"/>
-      <circle cx="280" cy="260" r="222" fill="none" stroke="rgba(34,197,94,.23)" stroke-width="1.5"/>
-    `;
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    svg.innerHTML = [
+      '<defs>',
+        '<image id="' + uid('landscape-image') + '" href="' + imageUrl + '" x="' + view.x + '" y="' + view.y + '" width="' + view.size + '" height="' + (cell * view.rows) + '" preserveAspectRatio="xMidYMid slice"/>',
+        clips.join(''),
+        '<filter id="' + uid('piece-shadow') + '" x="-35%" y="-35%" width="175%" height="190%">',
+          '<feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur"/>',
+          '<feOffset in="blur" dx="1" dy="6" result="offsetBlur"/>',
+          '<feComponentTransfer in="offsetBlur" result="shadow"><feFuncA type="linear" slope=".42"/></feComponentTransfer>',
+          '<feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>',
+        '</filter>',
+        '<filter id="' + uid('green-blur') + '" x="-60%" y="-250%" width="220%" height="600%">',
+          '<feGaussianBlur stdDeviation="18"/>',
+        '</filter>',
+        '<linearGradient id="' + uid('edge-metal') + '" x1="0" y1="0" x2="0" y2="1">',
+          '<stop offset="0" stop-color="#f1fff8" stop-opacity=".96"/>',
+          '<stop offset=".22" stop-color="#91b9a0" stop-opacity=".86"/>',
+          '<stop offset=".54" stop-color="#173e2a" stop-opacity=".96"/>',
+          '<stop offset="1" stop-color="#071d12"/>',
+        '</linearGradient>',
+        '<radialGradient id="' + uid('floor-glow') + '" cx="50%" cy="50%" r="50%">',
+          '<stop offset="0" stop-color="#35ff75" stop-opacity=".74"/>',
+          '<stop offset=".34" stop-color="#1bdc5c" stop-opacity=".34"/>',
+          '<stop offset="1" stop-color="#1bdc5c" stop-opacity="0"/>',
+        '</radialGradient>',
+        '<linearGradient id="' + uid('floor-line') + '" x1="0" y1="0" x2="1" y2="0">',
+          '<stop offset="0" stop-color="#31f876" stop-opacity="0"/>',
+          '<stop offset=".3" stop-color="#34f879" stop-opacity=".55"/>',
+          '<stop offset=".52" stop-color="#b8ffce" stop-opacity=".98"/>',
+          '<stop offset=".76" stop-color="#29e965" stop-opacity=".55"/>',
+          '<stop offset="1" stop-color="#31f876" stop-opacity="0"/>',
+        '</linearGradient>',
+      '</defs>',
+      '<ellipse class="cv-puzzle-floor-halo" cx="382" cy="493" rx="268" ry="35" fill="url(#' + uid('floor-glow') + ')" filter="url(#' + uid('green-blur') + ')"/>',
+      '<path class="cv-puzzle-energy-trail" d="M62 411 C180 459 250 452 350 466 S560 487 704 425" fill="none" stroke="url(#' + uid('floor-line') + ')" stroke-width="4" stroke-linecap="round"/>',
+      '<path class="cv-puzzle-energy-trail cv-puzzle-energy-trail--thin" d="M84 430 C240 485 480 480 678 443" fill="none" stroke="#38ed72" stroke-opacity=".65" stroke-width="1.4"/>',
+      '<path class="cv-puzzle-energy-trail cv-puzzle-energy-trail--side" d="M92 255 C62 207 84 149 132 110 M637 105 C706 148 719 212 679 260" fill="none" stroke="#4bea80" stroke-opacity=".48" stroke-width="2"/>',
+      '<g class="cv-puzzle-particles" aria-hidden="true">',
+        '<circle cx="90" cy="205" r="4" fill="#51f88a"/><circle cx="682" cy="328" r="3" fill="#51f88a"/>',
+        '<circle cx="587" cy="64" r="5" fill="#27e866"/><circle cx="213" cy="482" r="3.5" fill="#31ef72"/>',
+        '<path d="M681 98 l8 5 -5 9 -8 -5z" fill="#26d95d"/><path d="M86 354 l7 4 -4 8 -7 -4z" fill="#26d95d"/>',
+      '</g>',
+      '<g class="cv-puzzle-connected-board">' + pieces.join('') + '</g>',
+    ].join('');
 
     world.appendChild(svg);
     const preload = new window.Image();
@@ -176,7 +201,6 @@ document.addEventListener('DOMContentLoaded', () => {
       window.requestAnimationFrame(() => world.classList.add('is-puzzle-ready'));
     };
     preload.onerror = () => {
-      // Keep the globe silhouette and its fallback surface visible if the image host fails.
       world.classList.add('is-puzzle-fallback');
     };
     preload.src = imageUrl;
@@ -184,7 +208,6 @@ document.addEventListener('DOMContentLoaded', () => {
       world.classList.add('is-puzzle-ready');
     }
   });
-
 
   // Interactive 3D project books. Every front-facing book opens on hover.
   document.querySelectorAll('[data-cv-book-carousel]').forEach((scene) => {
