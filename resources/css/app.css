@@ -7550,7 +7550,7 @@ body.cv-site .cv-experience-section .cv-job-main{
 /* Slightly enlarge the existing 3D puzzle without changing its assembly motion. */
 @media(min-width:1051px){
   body.cv-site .cv-hero-art-wrap{min-height:590px !important}
-  body.cv-site .cv-puzzle-world{width:min(100%,720px) !important}
+  body.cv-site .cv-puzzle-world{width:min(100%,720px) !important;max-width:720px !important}
 }
 @media(max-width:1050px) and (min-width:761px){
   body.cv-site .cv-hero-art-wrap{min-height:500px !important}
