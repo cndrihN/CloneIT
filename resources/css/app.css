@@ -5099,10 +5099,10 @@ body.cv-site > header .cv-header-brand {
 }
 body.cv-site > header .cv-header-mark {
   display: block !important;
-  width: 52px !important;
-  height: 46px !important;
-  flex: 0 0 52px !important;
-  color: #16a34a !important;
+  width: 44px !important;
+  height: 44px !important;
+  flex: 0 0 44px !important;
+  object-fit: contain !important;
 }
 body.cv-site > header .cv-header-wordmark {
   display: inline-flex !important;
@@ -5740,7 +5740,7 @@ html[data-color-scheme="dark"] body.cv-site .cv-nature-credit {
   body.cv-site > header .cv-header-brand { gap: 7px !important; }
   body.cv-site > header .cv-header-mark {
     width: 31px !important;
-    height: 29px !important;
+    height: 31px !important;
     flex-basis: 31px !important;
   }
   body.cv-site > header .cv-header-wordmark {
@@ -6352,7 +6352,7 @@ html[data-color-scheme="light"] body.cv-site .cv-hero-stats {
   }
   body.cv-site > header .cv-header-mark {
     width: 29px !important;
-    height: 27px !important;
+    height: 29px !important;
     flex-basis: 29px !important;
   }
   body.cv-site > header .cv-header-wordmark {
