@@ -43,14 +43,14 @@
       <div
         class="cv-puzzle-world"
         data-cv-puzzle-world
-        data-image="https://images.unsplash.com/photo-1793092998755-2c26cf08a104?auto=format&amp;fit=crop&amp;w=1800&amp;q=85"
+        data-image="https://images.unsplash.com/photo-1741926376117-85ec2cef9714?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800"
         role="img"
         aria-label="A lush deep-green forest and lake assembled from interlocking 3D jigsaw puzzle pieces, with several pieces floating nearby">
       </div>
       <span class="cv-puzzle-leaf cv-puzzle-leaf--one" aria-hidden="true"></span>
       <span class="cv-puzzle-leaf cv-puzzle-leaf--two" aria-hidden="true"></span>
       <span class="cv-puzzle-leaf cv-puzzle-leaf--three" aria-hidden="true"></span>
-      <a class="cv-nature-credit" href="https://unsplash.com/photos/wide-lake-surrounded-by-green-forest-kfIFFaFjjks" target="_blank" rel="noopener">Nature image · Meri Schuurmans / Unsplash</a>
+      <a class="cv-nature-credit" href="https://unsplash.com/photos/aerial-view-of-a-lush-green-forest-ozO1rAc0eho" target="_blank" rel="noopener">Nature image · Aivars Vilks / Unsplash</a>
     </div>
   </div>
   <a class="cv-hero-scroll" href="#about"><span>SCROLL DOWN</span><i class="ri-arrow-down-line" aria-hidden="true"></i></a>
