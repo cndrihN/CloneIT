@@ -934,7 +934,7 @@ function setSelectedEquipment(target){
   if(!object||!object.userData.deviceInfo)return false;
   selectedEquipment=object;
   if(equipmentHelper){modelRoot.remove(equipmentHelper);equipmentHelper.geometry?.dispose();equipmentHelper.material?.dispose();}
-  equipmentHelper=new THREE.BoxHelper(object,0x84cc16);
+  equipmentHelper=new THREE.BoxHelper(object,0x16b84e);
   equipmentHelper.material.depthTest=false;equipmentHelper.material.transparent=true;equipmentHelper.material.opacity=.98;equipmentHelper.renderOrder=999;
   modelRoot.add(equipmentHelper);
   const info=object.userData.deviceInfo;
