@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Follow the device theme by default; the header switch can explicitly override it.
   const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  const themeColorMetas = Array.from(document.querySelectorAll('meta[name="theme-color"]'));
   const themeChoices = Array.from(document.querySelectorAll('[data-theme-choice]'));
   let savedTheme = null;
 
@@ -18,12 +18,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const dark = theme === 'dark';
     document.documentElement.dataset.colorScheme = dark ? 'dark' : 'light';
     document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    if (document.body) {
+      document.body.dataset.colorScheme = dark ? 'dark' : 'light';
+    }
     themeChoices.forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme));
     });
-    if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', dark ? '#080b0c' : '#f8faf9');
-    }
+    themeColorMetas.forEach((meta) => {
+      meta.setAttribute('content', dark ? '#080b0c' : '#f8faf9');
+    });
   };
 
   applyTheme(savedTheme || (systemTheme.matches ? 'dark' : 'light'));
