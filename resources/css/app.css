@@ -7260,64 +7260,75 @@ html[data-color-scheme="dark"] body.cv-site .cv-hero-copy h1 > .cv-hero-name {
 }
 
 
-/* Visibility-first hero shimmer fix.
-   Keep a real text colour as fallback, and sweep the gradient only across
-   the text box (200% background, 100% -> 0% avoids shifting it off-canvas). */
-@keyframes cv-hero-name-visible-sweep {
-  from { background-position: 100% 50%; }
-  to   { background-position: 0% 50%; }
+/* Continuous, high-visibility hero-name shimmer in both themes. */
+@keyframes cv-hero-name-live-shimmer {
+  0%   { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
-html[data-color-scheme="light"] body.cv-site .cv-hero-copy h1 .cv-hero-name {
-  display: inline-block !important;
-  width: auto !important;
-  max-width: 100% !important;
-  color: #111714 !important;
-  -webkit-text-fill-color: #111714 !important;
-  background-image: none !important;
-  animation: none !important;
-}
+html[data-color-scheme="light"] body.cv-site .cv-hero-copy h1 .cv-hero-name,
 html[data-color-scheme="dark"] body.cv-site .cv-hero-copy h1 .cv-hero-name {
   display: inline-block !important;
   width: auto !important;
   max-width: 100% !important;
-  color: #f5f7f6 !important;
-  -webkit-text-fill-color: #f5f7f6 !important;
-  background-image: none !important;
-  animation: none !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  background-size: 250% 100% !important;
+  background-position: 100% 50% !important;
+  background-repeat: no-repeat !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  animation-name: cv-hero-name-live-shimmer !important;
+  animation-duration: 3.6s !important;
+  animation-timing-function: linear !important;
+  animation-iteration-count: infinite !important;
+  animation-delay: -1.2s !important;
+  animation-play-state: running !important;
+  animation-fill-mode: both !important;
+  will-change: background-position !important;
 }
-@supports ((background-clip: text) or (-webkit-background-clip: text)) {
-  html[data-color-scheme="light"] body.cv-site .cv-hero-copy h1 .cv-hero-name {
-    color: transparent !important;
-    -webkit-text-fill-color: transparent !important;
-    background-image: linear-gradient(108deg,
-      #111714 0%, #111714 39%,
-      #bbf7d0 47%, #ecfdf5 50%, #bbf7d0 53%,
-      #111714 61%, #111714 100%) !important;
-    background-size: 200% 100% !important;
-    background-position: 100% 50% !important;
-    background-repeat: no-repeat !important;
-    background-clip: text !important;
-    -webkit-background-clip: text !important;
-    animation: cv-hero-name-visible-sweep 5.8s ease-in-out infinite !important;
-  }
-  html[data-color-scheme="dark"] body.cv-site .cv-hero-copy h1 .cv-hero-name {
-    color: transparent !important;
-    -webkit-text-fill-color: transparent !important;
-    background-image: linear-gradient(108deg,
-      #f5f7f6 0%, #f5f7f6 39%,
-      #000000 47%, #000000 50%, #000000 53%,
-      #f5f7f6 61%, #f5f7f6 100%) !important;
-    background-size: 200% 100% !important;
-    background-position: 100% 50% !important;
-    background-repeat: no-repeat !important;
-    background-clip: text !important;
-    -webkit-background-clip: text !important;
-    animation: cv-hero-name-visible-sweep 5.8s ease-in-out infinite !important;
-  }
+html[data-color-scheme="light"] body.cv-site .cv-hero-copy h1 .cv-hero-name {
+  color: #111714 !important;
+  -webkit-text-fill-color: transparent !important;
+  background-image: linear-gradient(108deg,
+    #111714 0%, #111714 34%,
+    #86efac 45%, #dcfce7 50%, #86efac 55%,
+    #111714 66%, #111714 100%) !important;
+}
+html[data-color-scheme="dark"] body.cv-site .cv-hero-copy h1 .cv-hero-name {
+  color: #f5f7f6 !important;
+  -webkit-text-fill-color: transparent !important;
+  background-image: linear-gradient(108deg,
+    #f5f7f6 0%, #f5f7f6 34%,
+    #000000 45%, #000000 50%, #000000 55%,
+    #f5f7f6 66%, #f5f7f6 100%) !important;
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-color-scheme="light"] body.cv-site .cv-hero-copy h1 .cv-hero-name,
   html[data-color-scheme="dark"] body.cv-site .cv-hero-copy h1 .cv-hero-name {
-    animation-duration: 8.5s !important;
+    animation-duration: 6s !important;
+    animation-play-state: running !important;
   }
+}
+
+/* Footer text links use the same green hover/focus treatment in both themes. */
+html[data-color-scheme="light"] body.cv-site > footer a:not([aria-label="CNdrih CV home"]):hover,
+html[data-color-scheme="light"] body.cv-site > footer a:not([aria-label="CNdrih CV home"]):focus-visible,
+html[data-color-scheme="light"] body.cv-site > footer a:not([aria-label="CNdrih CV home"]):hover *,
+html[data-color-scheme="light"] body.cv-site > footer a:not([aria-label="CNdrih CV home"]):focus-visible *,
+html[data-color-scheme="dark"] body.cv-site > footer a:not([aria-label="CNdrih CV home"]):hover,
+html[data-color-scheme="dark"] body.cv-site > footer a:not([aria-label="CNdrih CV home"]):focus-visible,
+html[data-color-scheme="dark"] body.cv-site > footer a:not([aria-label="CNdrih CV home"]):hover *,
+html[data-color-scheme="dark"] body.cv-site > footer a:not([aria-label="CNdrih CV home"]):focus-visible * {
+  color: #16b84e !important;
+  -webkit-text-fill-color: #16b84e !important;
+  text-decoration-color: #16b84e !important;
+  transition: color .18s ease, text-decoration-color .18s ease !important;
+}
+html[data-color-scheme="light"] body.cv-site > footer a:not([aria-label="CNdrih CV home"]):hover svg,
+html[data-color-scheme="light"] body.cv-site > footer a:not([aria-label="CNdrih CV home"]):focus-visible svg,
+html[data-color-scheme="dark"] body.cv-site > footer a:not([aria-label="CNdrih CV home"]):hover svg,
+html[data-color-scheme="dark"] body.cv-site > footer a:not([aria-label="CNdrih CV home"]):focus-visible svg {
+  color: #16b84e !important;
+  fill: #16b84e !important;
+  stroke: #16b84e !important;
 }
