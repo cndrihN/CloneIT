@@ -6,6 +6,22 @@
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#f8faf8" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#1a1c20" media="(prefers-color-scheme: dark)">
+    <script>
+      (() => {
+        let theme = null;
+        try {
+          const stored = window.localStorage.getItem('cv-theme-v2');
+          if (stored === 'light' || stored === 'dark') theme = stored;
+        } catch (_) {}
+        if (!theme) {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
+        }
+        document.documentElement.dataset.colorScheme = theme;
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
     <title>{{ $pageTitle ?? 'Casper N’drih | CV & Portfolio' }}</title>
     <meta name="description" content="{{ $pageDescription ?? 'Casper N’drih — Full-stack developer and IT infrastructure professional in Papua New Guinea.' }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/cloneit-mark.svg') }}">
