@@ -7676,19 +7676,23 @@ body.cv-site .cv-hero-portrait{
 @media(max-width:760px){
   body.cv-site .cv-hero-art-wrap{
     position:absolute !important;
-    width:min(54%,210px) !important;
-    height:250px !important;
-    top:74px !important;
-    right:-5px !important;
+    z-index:2 !important;
+    width:min(52%,196px) !important;
+    height:206px !important;
+    top:84px !important;
+    right:-7px !important;
     min-height:0 !important;
-    place-items:end center !important;
+    margin:0 !important;
+    place-items:center !important;
+    pointer-events:none !important;
   }
   body.cv-site .cv-hero-portrait{
-    height:250px !important;
-    max-height:250px !important;
+    width:auto !important;
+    height:206px !important;
+    max-height:206px !important;
     max-width:100% !important;
   }
-  body.cv-site .cv-hero-copy .cv-role{margin:114px 0 14px !important}
+  body.cv-site .cv-hero-copy .cv-role{margin:88px 0 14px !important}
   body.cv-site .cv-hero-energy-field{inset:0 -7% -2% !important}
   body.cv-site .cv-hero-energy-field::after{top:8%;width:104%;height:76%}
   body.cv-site .cv-hero-energy-ring--one{top:19%;width:118%;height:58%}
@@ -7696,13 +7700,13 @@ body.cv-site .cv-hero-portrait{
 }
 @media(max-width:370px){
   body.cv-site .cv-hero-art-wrap{
-    width:min(49%,164px) !important;
-    height:220px !important;
-    top:74px !important;
-    right:-3px !important;
+    width:min(48%,144px) !important;
+    height:170px !important;
+    top:84px !important;
+    right:-4px !important;
   }
-  body.cv-site .cv-hero-portrait{height:220px !important;max-height:220px !important}
-  body.cv-site .cv-hero-copy .cv-role{margin-top:102px !important}
+  body.cv-site .cv-hero-portrait{height:170px !important;max-height:170px !important}
+  body.cv-site .cv-hero-copy .cv-role{margin-top:82px !important}
 }
 @media(prefers-reduced-motion:reduce){
   body.cv-site .cv-hero-portrait,
