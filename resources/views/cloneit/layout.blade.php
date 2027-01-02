@@ -24,7 +24,7 @@
     </script>
     <title>{{ $pageTitle ?? 'Casper N’drih | CV & Portfolio' }}</title>
     <meta name="description" content="{{ $pageDescription ?? 'Casper N’drih — Full-stack developer and IT infrastructure professional in Papua New Guinea.' }}">
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/cloneit-mark.svg') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/cloneit-mark.svg') }}" sizes="any">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
@@ -37,9 +37,14 @@
     <header class="cv-site-header bg-white font-sans text-zinc-900">
         <div class="cv-header-inner mx-auto flex w-full items-center">
             <a class="cv-header-brand inline-flex shrink-0 items-center gap-3" href="/" aria-label="CNdrih CV home">
-                <svg class="cv-header-mark" viewBox="0 0 56 48" aria-hidden="true" focusable="false">
-                    <path d="M0 0h25l27 24-27 24H0l27-24L0 0Z" fill="currentColor"/>
-                </svg>
+                <img
+                    class="cv-header-mark"
+                    src="{{ asset('images/cloneit-mark.svg') }}"
+                    alt=""
+                    aria-hidden="true"
+                    width="44"
+                    height="44"
+                >
                 <span class="cv-header-wordmark"><span class="cv-header-brand-name">CNdrih</span> <span class="cv-header-brand-cv">CV</span></span>
             </a>
 
@@ -70,11 +75,14 @@
             <div class="grid grid-cols-2 gap-x-8 gap-y-11 md:grid-cols-2 lg:grid-cols-[1.45fr_0.8fr_1.15fr_0.9fr] lg:gap-x-12">
                 <div class="col-span-2 flex flex-col items-start lg:col-span-1">
                     <a class="inline-flex items-center gap-3 !text-white" href="/" aria-label="CNdrih CV home">
-                        <span class="flex h-6 w-6 items-end gap-[3px]" aria-hidden="true">
-                            <span class="block h-3 w-[5px] rounded-full bg-white"></span>
-                            <span class="block h-6 w-[5px] rounded-full bg-white"></span>
-                            <span class="block h-4 w-[5px] rounded-full bg-white"></span>
-                        </span>
+                        <img
+                            class="cv-footer-mark h-7 w-7 shrink-0 object-contain"
+                            src="{{ asset('images/cloneit-mark.svg') }}"
+                            alt=""
+                            aria-hidden="true"
+                            width="28"
+                            height="28"
+                        >
                         <span class="text-[20px] font-medium tracking-tight">CNdrih <span class="font-semibold">CV</span></span>
                     </a>
                     <p class="mt-5 max-w-xs text-sm leading-7 text-zinc-400">Full-stack development.<br>Infrastructure that works.</p>
