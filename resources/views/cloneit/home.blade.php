@@ -37,20 +37,22 @@
       </div>
     </div>
 
-    <div class="cv-hero-art-wrap" aria-label="Floating 3D jigsaw puzzle showing a vivid green grass field with detached pieces and a green energy glow">
-      <div class="cv-puzzle-orbit cv-puzzle-orbit--one" aria-hidden="true"></div>
-      <div class="cv-puzzle-orbit cv-puzzle-orbit--two" aria-hidden="true"></div>
-      <div
-        class="cv-puzzle-world"
-        data-cv-puzzle-world
-        data-image="/images/cv-green-grass-field.webp"
-        role="img"
-        aria-label="A lush green grass field assembled from interlocking 3D jigsaw puzzle pieces, with several pieces floating nearby">
+    <div class="cv-hero-art-wrap" aria-label="Portrait of Casper N’drih">
+      <div class="cv-hero-energy-field" aria-hidden="true">
+        <span class="cv-hero-energy-ring cv-hero-energy-ring--one"></span>
+        <span class="cv-hero-energy-ring cv-hero-energy-ring--two"></span>
+        <span class="cv-hero-energy-particle cv-hero-energy-particle--one"></span>
+        <span class="cv-hero-energy-particle cv-hero-energy-particle--two"></span>
+        <span class="cv-hero-energy-particle cv-hero-energy-particle--three"></span>
+        <span class="cv-hero-energy-particle cv-hero-energy-particle--four"></span>
+        <span class="cv-hero-energy-particle cv-hero-energy-particle--five"></span>
       </div>
-      <span class="cv-puzzle-leaf cv-puzzle-leaf--one" aria-hidden="true"></span>
-      <span class="cv-puzzle-leaf cv-puzzle-leaf--two" aria-hidden="true"></span>
-      <span class="cv-puzzle-leaf cv-puzzle-leaf--three" aria-hidden="true"></span>
-      <span class="cv-nature-credit" aria-hidden="true">Green grass field · AI-generated</span>
+      <img
+        class="cv-hero-portrait"
+        data-cv-portrait-base="{{ asset('images/cv-casper-portrait') }}"
+        alt="Casper N’drih wearing a dark suit, white shirt and green tie"
+        fetchpriority="high"
+        decoding="async">
     </div>
   </div>
   <a class="cv-hero-scroll" href="#about"><span>SCROLL DOWN</span><i class="ri-arrow-down-line" aria-hidden="true"></i></a>

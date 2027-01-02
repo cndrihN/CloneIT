@@ -576,3 +576,26 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 });
+/* Assemble the optimized transparent portrait from static base64 chunks in /public/images. */
+(() => {
+  const portrait = document.querySelector('[data-cv-portrait-base]');
+  if (!portrait) return;
+
+  const basePath = portrait.dataset.cvPortraitBase;
+  Promise.all([1, 2, 3].map(async (part) => {
+    const response = await fetch(`${basePath}.${part}.b64`, { cache: 'force-cache' });
+    if (!response.ok) throw new Error(`Portrait asset part ${part} could not be loaded`);
+    return response.text();
+  }))
+    .then((parts) => {
+      const binary = window.atob(parts.join('').trim());
+      const bytes = new Uint8Array(binary.length);
+      for (let index = 0; index < binary.length; index += 1) {
+        bytes[index] = binary.charCodeAt(index);
+      }
+      const objectUrl = URL.createObjectURL(new Blob([bytes], { type: 'image/webp' }));
+      portrait.addEventListener('load', () => URL.revokeObjectURL(objectUrl), { once: true });
+      portrait.src = objectUrl;
+    })
+    .catch((error) => console.error('Unable to load the hero portrait.', error));
+})();
