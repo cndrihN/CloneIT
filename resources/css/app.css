@@ -7258,3 +7258,66 @@ html[data-color-scheme="dark"] body.cv-site .cv-hero-copy h1 > .cv-hero-name {
     animation-duration: 8.5s !important;
   }
 }
+
+
+/* Visibility-first hero shimmer fix.
+   Keep a real text colour as fallback, and sweep the gradient only across
+   the text box (200% background, 100% -> 0% avoids shifting it off-canvas). */
+@keyframes cv-hero-name-visible-sweep {
+  from { background-position: 100% 50%; }
+  to   { background-position: 0% 50%; }
+}
+html[data-color-scheme="light"] body.cv-site .cv-hero-copy h1 .cv-hero-name {
+  display: inline-block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  color: #111714 !important;
+  -webkit-text-fill-color: #111714 !important;
+  background-image: none !important;
+  animation: none !important;
+}
+html[data-color-scheme="dark"] body.cv-site .cv-hero-copy h1 .cv-hero-name {
+  display: inline-block !important;
+  width: auto !important;
+  max-width: 100% !important;
+  color: #f5f7f6 !important;
+  -webkit-text-fill-color: #f5f7f6 !important;
+  background-image: none !important;
+  animation: none !important;
+}
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  html[data-color-scheme="light"] body.cv-site .cv-hero-copy h1 .cv-hero-name {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    background-image: linear-gradient(108deg,
+      #111714 0%, #111714 39%,
+      #bbf7d0 47%, #ecfdf5 50%, #bbf7d0 53%,
+      #111714 61%, #111714 100%) !important;
+    background-size: 200% 100% !important;
+    background-position: 100% 50% !important;
+    background-repeat: no-repeat !important;
+    background-clip: text !important;
+    -webkit-background-clip: text !important;
+    animation: cv-hero-name-visible-sweep 5.8s ease-in-out infinite !important;
+  }
+  html[data-color-scheme="dark"] body.cv-site .cv-hero-copy h1 .cv-hero-name {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    background-image: linear-gradient(108deg,
+      #f5f7f6 0%, #f5f7f6 39%,
+      #000000 47%, #000000 50%, #000000 53%,
+      #f5f7f6 61%, #f5f7f6 100%) !important;
+    background-size: 200% 100% !important;
+    background-position: 100% 50% !important;
+    background-repeat: no-repeat !important;
+    background-clip: text !important;
+    -webkit-background-clip: text !important;
+    animation: cv-hero-name-visible-sweep 5.8s ease-in-out infinite !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-color-scheme="light"] body.cv-site .cv-hero-copy h1 .cv-hero-name,
+  html[data-color-scheme="dark"] body.cv-site .cv-hero-copy h1 .cv-hero-name {
+    animation-duration: 8.5s !important;
+  }
+}
