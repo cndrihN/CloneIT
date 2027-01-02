@@ -37,20 +37,20 @@
       </div>
     </div>
 
-    <div class="cv-hero-art-wrap" aria-label="Floating 3D jigsaw puzzle showing a lush green forest lake with detached pieces and a green energy glow">
+    <div class="cv-hero-art-wrap" aria-label="Floating 3D jigsaw puzzle showing a vivid green grass field with detached pieces and a green energy glow">
       <div class="cv-puzzle-orbit cv-puzzle-orbit--one" aria-hidden="true"></div>
       <div class="cv-puzzle-orbit cv-puzzle-orbit--two" aria-hidden="true"></div>
       <div
         class="cv-puzzle-world"
         data-cv-puzzle-world
-        data-image="https://images.unsplash.com/photo-1741926376117-85ec2cef9714?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=90&amp;w=1800"
+        data-image="/images/cv-green-grass-field.webp"
         role="img"
-        aria-label="A lush deep-green forest and lake assembled from interlocking 3D jigsaw puzzle pieces, with several pieces floating nearby">
+        aria-label="A lush green grass field assembled from interlocking 3D jigsaw puzzle pieces, with several pieces floating nearby">
       </div>
       <span class="cv-puzzle-leaf cv-puzzle-leaf--one" aria-hidden="true"></span>
       <span class="cv-puzzle-leaf cv-puzzle-leaf--two" aria-hidden="true"></span>
       <span class="cv-puzzle-leaf cv-puzzle-leaf--three" aria-hidden="true"></span>
-      <a class="cv-nature-credit" href="https://unsplash.com/photos/aerial-view-of-a-lush-green-forest-ozO1rAc0eho" target="_blank" rel="noopener">Nature image · Aivars Vilks / Unsplash</a>
+      <span class="cv-nature-credit" aria-hidden="true">Green grass field · AI-generated</span>
     </div>
   </div>
   <a class="cv-hero-scroll" href="#about"><span>SCROLL DOWN</span><i class="ri-arrow-down-line" aria-hidden="true"></i></a>
@@ -320,7 +320,7 @@
   </div>
   </div>
 </section>
-<section class="section cv-experience-section" id="experience"><div class="container"><div class="cv-section-top"><div><div class="section-eyebrow"><span>03</span> — WHERE I’VE WORKED</div><h2>Experience that<br><em>keeps me learning.</em></h2></div><p>Software, people, and the systems that connect them.</p></div><div class="cv-timeline"><article class="cv-job"><i class="cv-job-step" aria-hidden="true">01</i><div class="cv-job-main"><div class="cv-job-date"><span>FEB 2025 — NOV 2026</span></div><div class="cv-job-heading"><div><h3>Software Developer</h3><p class="cv-job-company"><img class="cv-company-logo cv-company-logo-svs" src="{{ asset('images/companies/svs.svg') }}" alt="" aria-hidden="true" width="40" height="32" loading="lazy"><span class="cv-company-label">Super Value Store <small>(SVS)</small></span></p></div><span class="cv-job-type">FULL-TIME</span></div><p class="cv-job-copy">Designed, developed, tested, and maintained software applications and systems supporting business operations. Worked on efficient code, technical troubleshooting, database integration, and communication between software and hardware systems.</p><div class="cv-job-tags"><span>Software development</span><span>Databases</span><span>Systems integration</span></div></div></article><article class="cv-job"><i class="cv-job-step" aria-hidden="true">02</i><div class="cv-job-main"><div class="cv-job-date"><span>MAY 2021 — JUL 2022</span></div><div class="cv-job-heading"><div><h3>IT Support Officer</h3><p class="cv-job-company"><img class="cv-company-logo cv-company-logo-jti" src="{{ asset('images/companies/jti.svg') }}" alt="" aria-hidden="true" width="40" height="32" loading="lazy"><span class="cv-company-label">Jim Tapako Investment <small>(JTI)</small></span></p></div><span class="cv-job-type">CONTRACT · SHORT-TERM</span></div><p class="cv-job-copy">Troubleshot hardware and software issues, configured and maintained network systems, assisted with IT infrastructure setup, and supported employees to help keep day-to-day operations running smoothly.</p><div class="cv-job-tags"><span>IT support</span><span>Networking</span><span>Infrastructure</span></div></div></article></div></div></section>
+<section class="section cv-experience-section" id="experience"><div class="container"><div class="cv-section-top"><div><div class="section-eyebrow"><span>03</span> — WHERE I’VE WORKED</div><h2>Experience that<br><em>keeps me learning.</em></h2></div><p>Software, people, and the systems that connect them.</p></div><div class="cv-timeline" data-cv-experience-timeline><article class="cv-job" data-experience-step="01"><i class="cv-job-step" aria-hidden="true">01</i><div class="cv-job-main"><div class="cv-job-date"><span>FEB 2025 — NOV 2026</span></div><div class="cv-job-heading"><div><h3>Software Developer</h3><p class="cv-job-company"><img class="cv-company-logo cv-company-logo-svs" src="{{ asset('images/companies/svs.svg') }}" alt="" aria-hidden="true" width="40" height="32" loading="lazy"><span class="cv-company-label">Super Value Store <small>(SVS)</small></span></p></div><span class="cv-job-type">FULL-TIME</span></div><p class="cv-job-copy">Designed, developed, tested, and maintained software applications and systems supporting business operations. Worked on efficient code, technical troubleshooting, database integration, and communication between software and hardware systems.</p><div class="cv-job-tags"><span>Software development</span><span>Databases</span><span>Systems integration</span></div></div></article><article class="cv-job" data-experience-step="02"><i class="cv-job-step" aria-hidden="true">02</i><div class="cv-job-main"><div class="cv-job-date"><span>MAY 2021 — JUL 2022</span></div><div class="cv-job-heading"><div><h3>IT Support Officer</h3><p class="cv-job-company"><img class="cv-company-logo cv-company-logo-jti" src="{{ asset('images/companies/jti.svg') }}" alt="" aria-hidden="true" width="40" height="32" loading="lazy"><span class="cv-company-label">Jim Tapako Investment <small>(JTI)</small></span></p></div><span class="cv-job-type">CONTRACT · SHORT-TERM</span></div><p class="cv-job-copy">Troubleshot hardware and software issues, configured and maintained network systems, assisted with IT infrastructure setup, and supported employees to help keep day-to-day operations running smoothly.</p><div class="cv-job-tags"><span>IT support</span><span>Networking</span><span>Infrastructure</span></div></div></article></div></div></section>
 <section class="section cv-projects-section" id="projects">
   <div class="container">
     <div class="cv-section-top">
@@ -463,40 +463,43 @@
 @push('scripts')
 <script>
 (() => {
-  const timeline = document.querySelector('[data-cv-education-timeline]');
-  if (!timeline) return;
+  const initializeTimeline = (timelineSelector, stepSelector) => {
+    const timeline = document.querySelector(timelineSelector);
+    if (!timeline) return;
 
-  const connectorSteps = Array.from(
-    timeline.querySelectorAll('[data-education-step]')
-  ).slice(0, -1);
+    const connectorSteps = Array.from(
+      timeline.querySelectorAll(stepSelector)
+    ).slice(0, -1);
 
-  if (!connectorSteps.length) return;
+    if (!connectorSteps.length) return;
 
-  const prefersReducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-  ).matches;
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
 
-  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-    connectorSteps.forEach((step) => step.classList.add('is-line-active'));
-    return;
-  }
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      connectorSteps.forEach((step) => step.classList.add('is-line-active'));
+      return;
+    }
 
-  // A narrow viewport band makes the active connector travel down the
-  // timeline. Leaving the band retracts that segment; scrolling upward
-  // re-enters it and naturally replays the draw animation.
-  const timelineObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      entry.target.classList.toggle('is-line-active', entry.isIntersecting);
+    // Draw the connector while its current step passes through the viewport
+    // focus band. Scrolling upward or away reverses the same transition.
+    const timelineObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle('is-line-active', entry.isIntersecting);
+      });
+    }, {
+      root: null,
+      rootMargin: '-44% 0px -44% 0px',
+      threshold: 0
     });
-  }, {
-    root: null,
-    rootMargin: '-44% 0px -44% 0px',
-    threshold: 0
-  });
 
-  connectorSteps.forEach((step) => timelineObserver.observe(step));
-})();
-</script>
+    connectorSteps.forEach((step) => timelineObserver.observe(step));
+  };
+
+  initializeTimeline('[data-cv-education-timeline]', '[data-education-step]');
+  initializeTimeline('[data-cv-experience-timeline]', '[data-experience-step]');
+})();</script>
 @endpush
 
 @endsection
