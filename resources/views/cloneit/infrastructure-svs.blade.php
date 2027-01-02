@@ -16,8 +16,8 @@ body.cv-site .infra-page{
   --infra-heading:var(--cv-heading,#17251c);
   --infra-muted:var(--cv-muted,#59695e);
   --infra-subtle:var(--cv-subtle,#738176);
-  --infra-accent:#84cc16;
-  --infra-accent-strong:#84cc16;
+  --infra-accent:#16b84e;
+  --infra-accent-strong:#16b84e;
   --infra-chip:var(--cv-chip-bg,#e8f0e8);
   --infra-chip-text:var(--cv-chip-text,#36543d);
   --infra-divider:var(--cv-divider,#dfe7df);
@@ -123,7 +123,7 @@ body.cv-site .infra-page .infra-map-marker{
   width:38px;height:38px;border:2px solid #fff;border-radius:50%;background:var(--infra-accent-strong);
   color:var(--infra-surface);font-size:11px;font-weight:750;box-shadow:0 3px 14px rgba(0,0,0,.42);
 }
-body.cv-site .infra-page .infra-map-marker.is-active{background:#a9d477;color:#142014;border-color:#f4ffe8;transform:scale(1.15)}
+body.cv-site .infra-page .infra-map-marker.is-active{background:#22c55e;color:#142014;border-color:#f4ffe8;transform:scale(1.15)}
 body.cv-site .infra-page .maplibregl-popup-content{
   color:var(--infra-text);background:var(--infra-surface);font:12px/1.55 var(--sans);
   border:1px solid var(--infra-divider);border-radius:7px;padding:12px 14px;
@@ -291,7 +291,7 @@ body.cv-site .infra-page .infra-model-controls .infra-3d-caption span{
 }
 
 
-/* SVS page action colour system: every green action uses Tailwind lime-500. */
+/* SVS page action colour system: every green action uses the site green (#16b84e). */
 body.cv-site .infra-page :is(
   .infra-light-btn,
   .infra-map-actions a:not(.secondary),
@@ -302,7 +302,7 @@ body.cv-site .infra-page :is(
   .infra-model-controls button.active,
 ){
   color:#17200f!important;
-  background-color:#84cc16!important;
+  background-color:#16b84e!important;
   border-color:transparent!important;
 }
 body.cv-site .infra-page :is(
@@ -315,7 +315,7 @@ body.cv-site .infra-page :is(
   .infra-model-controls button.active
 ):hover{
   color:#17200f!important;
-  background-color:#65a30d!important;
+  background-color:#22c55e!important;
 }
 body.cv-site .infra-page :is(
   .infra-light-btn,
@@ -326,12 +326,12 @@ body.cv-site .infra-page :is(
   .infra-map-controls button.active,
   .infra-model-controls button.active
 ):focus-visible{
-  outline:2px solid #a3e635!important;
+  outline:2px solid #4ade80!important;
   outline-offset:3px;
-  box-shadow:0 0 0 4px color-mix(in srgb,#84cc16 24%,transparent)!important;
+  box-shadow:0 0 0 4px color-mix(in srgb,#16b84e 24%,transparent)!important;
 }
 
-/* All remaining SVS accent text uses Tailwind lime-500. */
+/* All remaining SVS accent text uses the site green (#16b84e). */
 body.cv-site .infra-page :is(
   .infra-hero h1 span,
   .infra-kicker,
@@ -343,18 +343,18 @@ body.cv-site .infra-page :is(
   .infra-back-row a:hover,
   .infra-model-controls .infra-3d-caption i
 ){
-  color:#84cc16!important;
+  color:#16b84e!important;
 }
 body.cv-site .infra-page .infra-map-status:before{
-  background-color:#84cc16!important;
+  background-color:#16b84e!important;
 }
 body.cv-site .infra-page .infra-map-fallback a{
   color:#17200f!important;
-  background-color:#84cc16!important;
+  background-color:#16b84e!important;
 }
 body.cv-site .infra-page .infra-map-fallback a:hover{
   color:#17200f!important;
-  background-color:#65a30d!important;
+  background-color:#22c55e!important;
 }
 
 
@@ -431,9 +431,9 @@ body.cv-site .infra-page .infra-game-world-hud{position:absolute;z-index:2;inset
 body.cv-site .infra-page .infra-game-world-hud>div{display:flex;flex-direction:column;gap:3px;padding:9px 12px;border-radius:12px;background:rgba(9,21,29,.76);backdrop-filter:blur(8px)}
 body.cv-site .infra-page .infra-game-world-hud b{font-size:10px;letter-spacing:.09em;color:#f7faf6!important}
 body.cv-site .infra-page .infra-game-world-hud small{font-size:8px;letter-spacing:.08em;color:#c4d7df}
-body.cv-site .infra-page .infra-game-world-hud button{pointer-events:auto;margin-left:auto;min-height:36px;border:0;border-radius:999px;padding:8px 14px;background:#84cc16;color:#172516;font-weight:800;box-shadow:0 3px 12px rgba(0,0,0,.24)}
+body.cv-site .infra-page .infra-game-world-hud button{pointer-events:auto;margin-left:auto;min-height:36px;border:0;border-radius:999px;padding:8px 14px;background:#16b84e;color:#172516;font-weight:800;box-shadow:0 3px 12px rgba(0,0,0,.24)}
 body.cv-site .infra-page .infra-game-world-hud span{align-self:flex-end;flex-basis:100%;max-width:max-content;padding:7px 10px;border-radius:9px;background:rgba(9,21,29,.72);font-size:10px;color:#e0ebee}
-body.cv-site .infra-page #infra-world-mode.active{background:#84cc16!important;color:#172516!important;border-color:#84cc16!important}
+body.cv-site .infra-page #infra-world-mode.active{background:#16b84e!important;color:#172516!important;border-color:#16b84e!important}
 body.cv-site .infra-page #infra-world-mode{font-weight:800}
 body.cv-site .infra-page #infra-map-globe:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:760px){
@@ -462,10 +462,10 @@ body.cv-site .infra-page .infra-world-camera-controls button{
   transition:background .18s ease,transform .18s ease,border-color .18s ease;
 }
 body.cv-site .infra-page .infra-world-camera-controls button:hover{
-  background:#84cc16;color:#172516;border-color:#84cc16;transform:scale(1.05);
+  background:#16b84e;color:#172516;border-color:#16b84e;transform:scale(1.05);
 }
 body.cv-site .infra-page .infra-world-camera-controls button:focus-visible{
-  outline:2px solid #bef264;outline-offset:3px;
+  outline:2px solid #4ade80;outline-offset:3px;
 }
 body.cv-site .infra-page .infra-world-camera-controls>span{
   display:block;width:25px;height:1px;margin:2px 0;background:rgba(235,246,238,.28);
