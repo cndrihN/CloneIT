@@ -7675,6 +7675,7 @@ body.cv-site .cv-hero-portrait{
 }
 @media(max-width:760px){
   body.cv-site .cv-hero-art-wrap{
+    position:absolute !important;
     width:min(54%,210px) !important;
     height:250px !important;
     top:74px !important;
