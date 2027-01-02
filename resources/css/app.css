@@ -5752,73 +5752,834 @@ body.cv-site .infra-page .infra-map-marker.is-active .infra-map-pin{
 
 
 
-/* Visible 3D lime triangle floating behind the Casper N'drih hero heading. */
+
+
+/* ============================================================
+   CNdrih CV header and nature puzzle hero
+   ============================================================ */
+:root {
+  --cv-hero-light: #f8faf9;
+  --cv-hero-light-ink: #101615;
+  --cv-hero-muted: #5c6663;
+  --cv-hero-green: #16a34a;
+  --cv-hero-lime: #84cc16;
+}
+
+/* Header layout: brand, theme switch, then social links. */
+body.cv-site > header.cv-site-header {
+  position: relative !important;
+  z-index: 60 !important;
+  width: 100% !important;
+  min-height: 104px !important;
+  background: #f8faf9 !important;
+  color: #101615 !important;
+  border: 0 !important;
+}
+body.cv-site > header.cv-site-header > .cv-header-inner {
+  width: min(1360px, calc(100% - 112px)) !important;
+  max-width: 1360px !important;
+  min-height: 104px !important;
+  height: 104px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 28px !important;
+}
+body.cv-site > header .cv-header-brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex: 0 0 auto !important;
+  gap: 15px !important;
+  color: #101615 !important;
+  text-decoration: none !important;
+}
+body.cv-site > header .cv-header-mark {
+  display: block !important;
+  width: 52px !important;
+  height: 46px !important;
+  flex: 0 0 52px !important;
+  color: #16a34a !important;
+}
+body.cv-site > header .cv-header-wordmark {
+  display: inline-flex !important;
+  align-items: baseline !important;
+  gap: 8px !important;
+  color: #101615 !important;
+  font-family: "Ubuntu", sans-serif !important;
+  font-size: clamp(25px, 2.65vw, 39px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -1.8px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+body.cv-site > header .cv-header-brand-name {
+  color: #101615 !important;
+  -webkit-text-fill-color: #101615 !important;
+}
+body.cv-site > header .cv-header-brand-cv {
+  color: #16a34a !important;
+  -webkit-text-fill-color: #16a34a !important;
+}
+body.cv-site > header .cv-header-tools {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: clamp(28px, 3vw, 48px) !important;
+  margin-left: auto !important;
+}
+body.cv-site > header .cv-theme-toggle {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 4px !important;
+  gap: 2px !important;
+  border: 1px solid rgba(18, 24, 22, .06) !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  box-shadow: 0 8px 22px rgba(14, 25, 19, .10) !important;
+}
+body.cv-site > header .cv-theme-choice {
+  display: inline-flex !important;
+  min-width: 86px !important;
+  min-height: 42px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 0 17px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: #171d1a !important;
+  font: 600 14px/1 "Ubuntu", sans-serif !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  transition: background .2s ease, color .2s ease, transform .2s ease !important;
+}
+body.cv-site > header .cv-theme-choice i {
+  font-size: 17px !important;
+  line-height: 1 !important;
+}
+body.cv-site > header .cv-theme-choice[aria-pressed="true"] {
+  background: #050607 !important;
+  color: #ffffff !important;
+}
+body.cv-site > header .cv-theme-choice:focus-visible {
+  outline: 2px solid #84cc16 !important;
+  outline-offset: 2px !important;
+}
+body.cv-site > header .cv-toolbar-social {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 13px !important;
+  margin: 0 !important;
+}
+body.cv-site > header .cv-toolbar-social-link {
+  display: inline-grid !important;
+  width: 43px !important;
+  height: 43px !important;
+  flex: 0 0 43px !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  color: #ffffff !important;
+  background: #080a0b !important;
+  font-size: 22px !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 12px rgba(10, 18, 13, .10) !important;
+  transition: transform .18s ease, filter .18s ease !important;
+}
+body.cv-site > header .cv-toolbar-social-link:hover {
+  transform: translateY(-3px) !important;
+  filter: brightness(1.08) !important;
+}
+body.cv-site > header .cv-toolbar-social-link[aria-label="WhatsApp"] { background: #18bf5a !important; }
+body.cv-site > header .cv-toolbar-social-link[aria-label="LinkedIn"] { background: #0a66c2 !important; }
+body.cv-site > header .cv-toolbar-social-link[aria-label="GitHub"],
+body.cv-site > header .cv-toolbar-social-link[aria-label="X"] { background: #050607 !important; }
+
+/* Light hero composition closely follows the supplied CV reference. */
 body.cv-site .cv-hero {
   position: relative !important;
   isolation: isolate !important;
+  overflow: hidden !important;
+  min-height: 728px !important;
+  background: #f8faf9 !important;
+  color: #101615 !important;
+  border: 0 !important;
 }
-body.cv-site .cv-hero-triangle {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: visible;
-  pointer-events: none;
-  perspective: 1250px;
-  transform-style: preserve-3d;
+body.cv-site .cv-hero::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  width: 740px !important;
+  height: 640px !important;
+  right: -125px !important;
+  top: 8px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(ellipse, rgba(66, 211, 125, .12) 0%, rgba(167, 243, 208, .08) 45%, transparent 72%) !important;
+  pointer-events: none !important;
 }
-body.cv-site .cv-hero-triangle-3d {
-  position: absolute;
-  left: 19%;
-  top: 47%;
-  display: block;
-  width: min(45vw, 520px);
-  max-width: 520px;
-  height: auto;
-  opacity: .98;
-  overflow: visible;
+body.cv-site .cv-hero-background-shape {
+  position: absolute !important;
+  z-index: 0 !important;
+  width: 240px !important;
+  height: 210px !important;
+  background: linear-gradient(135deg, rgba(110, 231, 183, .32), rgba(34, 197, 94, .04)) !important;
+  pointer-events: none !important;
+  filter: blur(1px) !important;
+}
+body.cv-site .cv-hero-background-shape--left {
+  left: -165px !important;
+  top: 58px !important;
+  clip-path: polygon(0 0, 100% 50%, 0 100%) !important;
+}
+body.cv-site .cv-hero-background-shape--right {
+  right: -180px !important;
+  bottom: -120px !important;
+  transform: rotate(180deg) !important;
+  clip-path: polygon(0 0, 100% 50%, 0 100%) !important;
+}
+body.cv-site .cv-hero-grid {
+  position: relative !important;
+  z-index: 1 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr) !important;
+  align-items: center !important;
+  gap: clamp(28px, 3.5vw, 58px) !important;
+  width: min(1320px, calc(100% - 112px)) !important;
+  max-width: 1320px !important;
+  min-height: 700px !important;
+  margin: 0 auto !important;
+  padding: 28px 0 48px !important;
+}
+body.cv-site .cv-hero-copy {
+  position: relative !important;
+  z-index: 3 !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  color: #101615 !important;
+}
+body.cv-site .cv-availability-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-height: 44px !important;
+  padding: 0 18px !important;
+  border: 1px solid rgba(34, 197, 94, .22) !important;
+  border-radius: 999px !important;
+  background: rgba(236, 253, 245, .92) !important;
+  color: #12251a !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 7px 20px rgba(22, 163, 74, .09), inset 0 1px 0 #ffffff !important;
+}
+body.cv-site .cv-availability-pill i {
+  display: block !important;
+  width: 12px !important;
+  height: 12px !important;
+  flex: 0 0 12px !important;
+  border-radius: 50% !important;
+  background: #16c65a !important;
+  box-shadow: 0 0 0 5px rgba(34, 197, 94, .12), 0 0 14px rgba(34, 197, 94, .55) !important;
+}
+body.cv-site .cv-hero-copy h1 {
+  margin: 19px 0 13px !important;
+  font-size: clamp(72px, 7.7vw, 116px) !important;
+  line-height: .91 !important;
+  letter-spacing: -.075em !important;
+  font-weight: 700 !important;
+}
+body.cv-site .cv-hero-copy h1 .cv-hero-name {
+  display: inline-block !important;
+  font-family: "Ubuntu", sans-serif !important;
+  letter-spacing: -.075em !important;
+  line-height: .92 !important;
+}
+body.cv-site .cv-hero-copy .cv-role {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 7px !important;
+  margin: 19px 0 19px !important;
+  color: #17201c !important;
+  font-size: clamp(13px, 1.25vw, 17px) !important;
+  font-weight: 600 !important;
+  letter-spacing: -.02em !important;
+  line-height: 1.45 !important;
+}
+body.cv-site .cv-hero-copy .cv-role i {
+  color: #16a34a !important;
+  font-style: normal !important;
+  font-weight: 700 !important;
+  margin: 0 3px !important;
+}
+body.cv-site .cv-hero-copy .cv-intro {
+  max-width: 490px !important;
+  margin: 0 !important;
+  color: #58635e !important;
+  font-size: clamp(15px, 1.35vw, 19px) !important;
+  line-height: 1.62 !important;
+  font-weight: 400 !important;
+}
+body.cv-site .cv-hero-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 14px !important;
+  margin-top: 24px !important;
+}
+body.cv-site .cv-hero-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  min-height: 54px !important;
+  padding: 0 23px !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  font: 650 15px/1 "Ubuntu", sans-serif !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease !important;
+}
+body.cv-site .cv-hero-button:hover {
+  transform: translateY(-3px) !important;
+}
+body.cv-site .cv-hero-button i { font-size: 18px !important; }
+body.cv-site .cv-hero-button--primary {
+  color: #ffffff !important;
+  background: #16b84e !important;
+  box-shadow: 0 9px 22px rgba(22, 184, 78, .22) !important;
+}
+body.cv-site .cv-hero-button--primary:hover { background: #119b41 !important; }
+body.cv-site .cv-hero-button--secondary {
+  color: #111714 !important;
+  background: rgba(255,255,255,.82) !important;
+  border-color: rgba(31, 41, 35, .24) !important;
+  box-shadow: 0 4px 13px rgba(16, 24, 19, .05) !important;
+}
+body.cv-site .cv-hero-stats {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  width: min(100%, 500px) !important;
+  margin-top: 38px !important;
+  padding: 15px 12px !important;
+  border: 1px solid rgba(20, 40, 28, .07) !important;
+  border-radius: 21px !important;
+  background: rgba(255,255,255,.82) !important;
+  box-shadow: 0 15px 36px rgba(16, 35, 23, .08), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  backdrop-filter: blur(10px) !important;
+}
+body.cv-site .cv-hero-stat {
+  display: flex !important;
+  min-width: 0 !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  padding: 0 8px !important;
+  text-align: center !important;
+}
+body.cv-site .cv-hero-stat + .cv-hero-stat {
+  border-left: 1px solid rgba(20, 40, 28, .14) !important;
+}
+body.cv-site .cv-hero-stat > i {
+  color: #16a34a !important;
+  font-size: 26px !important;
+  line-height: 1.1 !important;
+  margin-bottom: 4px !important;
+}
+body.cv-site .cv-hero-stat strong {
+  color: #0c1110 !important;
+  font-size: 25px !important;
+  font-weight: 750 !important;
+  line-height: 1.05 !important;
+}
+body.cv-site .cv-hero-stat span {
+  color: #49524e !important;
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+}
+
+/* 3D jigsaw globe: each SVG segment is a separately animated puzzle piece. */
+body.cv-site .cv-hero-art-wrap {
+  position: relative !important;
+  z-index: 2 !important;
+  display: grid !important;
+  min-width: 0 !important;
+  min-height: 560px !important;
+  place-items: center !important;
+  perspective: 1300px !important;
+  isolation: isolate !important;
+}
+body.cv-site .cv-puzzle-orbit {
+  position: absolute !important;
+  z-index: 0 !important;
+  width: 112% !important;
+  height: 60% !important;
+  border: 2px solid rgba(34, 197, 94, .42) !important;
+  border-radius: 50% !important;
+  pointer-events: none !important;
+}
+body.cv-site .cv-puzzle-orbit--one {
+  transform: rotate(-15deg) !important;
+  animation: cv-puzzle-orbit-one 13s linear infinite !important;
+}
+body.cv-site .cv-puzzle-orbit--two {
+  width: 103% !important;
+  height: 73% !important;
+  border-color: rgba(74, 222, 128, .25) !important;
+  transform: rotate(21deg) !important;
+  animation: cv-puzzle-orbit-two 17s linear infinite reverse !important;
+}
+body.cv-site .cv-puzzle-world {
+  position: relative !important;
+  z-index: 1 !important;
+  display: block !important;
+  width: min(100%, 570px) !important;
+  aspect-ratio: 560 / 520 !important;
+  overflow: visible !important;
+  transform-style: preserve-3d !important;
+  filter: drop-shadow(0 29px 27px rgba(18, 45, 29, .19)) !important;
+  animation: cv-puzzle-world-float 7.6s ease-in-out infinite !important;
+}
+body.cv-site .cv-puzzle-world svg {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+body.cv-site .cv-puzzle-piece {
+  opacity: 0;
+  transform-box: fill-box;
   transform-origin: center;
-  transform-style: preserve-3d;
-  transform: translate3d(-50%, -50%, -18px) rotateX(18deg) rotateY(-28deg) rotateZ(-10deg);
-  filter:
-    drop-shadow(0 30px 28px rgba(0, 0, 0, .30))
-    drop-shadow(0 0 26px rgba(132, 204, 22, .30));
-  animation: cv-hero-triangle-float 8s ease-in-out infinite;
-  will-change: transform;
 }
-@keyframes cv-hero-triangle-float {
-  0%, 100% {
-    transform: translate3d(-50%, -50%, -18px) rotateX(18deg) rotateY(-28deg) rotateZ(-10deg);
-  }
-  50% {
-    transform: translate3d(-50%, calc(-50% - 20px), 8px) rotateX(7deg) rotateY(22deg) rotateZ(4deg) scale(1.025);
-  }
+body.cv-site .cv-puzzle-world.is-puzzle-ready .cv-puzzle-piece {
+  animation: cv-puzzle-piece-assemble 1080ms cubic-bezier(.18,.84,.25,1.12) var(--piece-delay, 0ms) both;
 }
-@media (min-width: 761px) and (max-width: 1050px) {
-  body.cv-site .cv-hero-triangle-3d {
-    left: 23%;
-    top: 47%;
-    width: min(48vw, 410px);
+body.cv-site .cv-puzzle-piece-edge {
+  fill: none;
+  stroke: rgba(239, 249, 255, .82);
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  paint-order: stroke;
+}
+body.cv-site .cv-puzzle-piece-edge-shadow {
+  fill: none;
+  stroke: rgba(4, 28, 46, .30);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+body.cv-site .cv-puzzle-globe-highlight {
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+body.cv-site .cv-puzzle-leaf {
+  position: absolute !important;
+  z-index: 2 !important;
+  display: block !important;
+  width: 17px !important;
+  height: 10px !important;
+  border-radius: 100% 0 100% 0 !important;
+  background: radial-gradient(ellipse at 35% 35%, #bbf7d0, #22c55e 70%, #15803d) !important;
+  box-shadow: 0 4px 10px rgba(21, 128, 61, .22) !important;
+  filter: blur(.15px) !important;
+  pointer-events: none !important;
+}
+body.cv-site .cv-puzzle-leaf--one {
+  top: 12% !important; left: 12% !important;
+  animation: cv-puzzle-leaf-drift 7s ease-in-out infinite !important;
+}
+body.cv-site .cv-puzzle-leaf--two {
+  top: 20% !important; right: 8% !important; width: 13px !important; height: 8px !important;
+  animation: cv-puzzle-leaf-drift 8.5s ease-in-out -2s infinite !important;
+}
+body.cv-site .cv-puzzle-leaf--three {
+  bottom: 15% !important; left: 8% !important; width: 12px !important; height: 8px !important;
+  animation: cv-puzzle-leaf-drift 9s ease-in-out -4s infinite !important;
+}
+body.cv-site .cv-nature-credit {
+  position: absolute !important;
+  right: 5% !important;
+  bottom: 2% !important;
+  z-index: 3 !important;
+  color: rgba(65, 82, 70, .58) !important;
+  font-size: 9px !important;
+  text-decoration: none !important;
+}
+body.cv-site .cv-hero-scroll {
+  position: absolute !important;
+  z-index: 4 !important;
+  left: 50% !important;
+  bottom: 18px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 13px !important;
+  color: #6b746e !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em !important;
+  transform: translateX(-50%) !important;
+  text-decoration: none !important;
+}
+body.cv-site .cv-hero-scroll::before,
+body.cv-site .cv-hero-scroll::after {
+  content: "" !important;
+  display: block !important;
+  width: 68px !important;
+  height: 1px !important;
+  background: rgba(91, 111, 98, .24) !important;
+}
+body.cv-site .cv-hero-scroll i {
+  font-size: 17px !important;
+  color: #111714 !important;
+  animation: cv-scroll-arrow 1.9s ease-in-out infinite !important;
+}
+
+/* Retain the established moving shimmer on Casper N'drih, tuned for both modes. */
+html[data-color-scheme="light"] body.cv-site .cv-hero-copy h1 .cv-hero-name {
+  background-image: linear-gradient(108deg,#111714 0%,#111714 39%,#16a34a 47%,#f0fff5 50%,#16a34a 53%,#111714 61%,#111714 100%) !important;
+  background-size: 250% 100% !important;
+  background-position: 100% 50% !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+html[data-color-scheme="dark"] body.cv-site .cv-hero-copy h1 .cv-hero-name {
+  background-image: linear-gradient(108deg,#f5f6f7 0%,#f5f6f7 39%,#84cc16 47%,#f5f6f7 50%,#84cc16 53%,#f5f6f7 61%,#f5f6f7 100%) !important;
+  background-size: 250% 100% !important;
+  background-position: 100% 50% !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+/* The animation name and timing intentionally remain cv-hero-name-shimmer. */
+
+/* Move the six interactive project books into their own section below the hero. */
+body.cv-site .cv-books-section {
+  position: relative !important;
+  z-index: 2 !important;
+  overflow: hidden !important;
+  padding: 80px 0 70px !important;
+  background: #090b0d !important;
+  color: #f1f3f2 !important;
+}
+body.cv-site .cv-books-heading {
+  display: flex !important;
+  align-items: end !important;
+  justify-content: space-between !important;
+  gap: 24px !important;
+  width: min(1180px, calc(100% - 72px)) !important;
+  margin: 0 auto 18px !important;
+}
+body.cv-site .cv-books-heading > div > span {
+  color: #a3e635 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .15em !important;
+}
+body.cv-site .cv-books-heading h2 {
+  margin: 7px 0 0 !important;
+  color: #f1f3f2 !important;
+  font-size: clamp(29px, 3.5vw, 46px) !important;
+  font-weight: 650 !important;
+  letter-spacing: -.055em !important;
+  line-height: 1.05 !important;
+}
+body.cv-site .cv-books-heading > p {
+  max-width: 320px !important;
+  margin: 0 0 4px !important;
+  color: #aab3ae !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+body.cv-site .cv-books-section .cv-book-scene {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  width: min(100%, 1040px) !important;
+  height: 470px !important;
+  margin: 0 auto !important;
+  transform: none !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+body.cv-site .cv-books-section .cv-book-stage {
+  inset: 0 !important;
+  overflow: visible !important;
+}
+
+/* Explicit colour choice is controlled by the header switch, not only the OS. */
+html[data-color-scheme="light"] body.cv-site > header.cv-site-header {
+  background: #f8faf9 !important;
+  color: #101615 !important;
+}
+html[data-color-scheme="dark"] body.cv-site > header.cv-site-header {
+  background: #050607 !important;
+  color: #f4f6f5 !important;
+}
+html[data-color-scheme="dark"] body.cv-site > header .cv-header-brand,
+html[data-color-scheme="dark"] body.cv-site > header .cv-header-wordmark,
+html[data-color-scheme="dark"] body.cv-site > header .cv-header-brand-name {
+  color: #f4f6f5 !important;
+  -webkit-text-fill-color: #f4f6f5 !important;
+}
+html[data-color-scheme="dark"] body.cv-site > header .cv-header-brand-cv,
+html[data-color-scheme="dark"] body.cv-site > header .cv-header-mark {
+  color: #84cc16 !important;
+  -webkit-text-fill-color: #84cc16 !important;
+}
+html[data-color-scheme="dark"] body.cv-site > header .cv-theme-toggle {
+  background: #15191a !important;
+  border-color: #313738 !important;
+}
+html[data-color-scheme="dark"] body.cv-site > header .cv-theme-choice {
+  color: #e7ece8 !important;
+}
+html[data-color-scheme="dark"] body.cv-site > header .cv-theme-choice[aria-pressed="true"] {
+  color: #fff !important;
+  background: #000 !important;
+}
+html[data-color-scheme="dark"] body.cv-site .cv-hero {
+  background: #080b0c !important;
+  color: #f1f4f2 !important;
+  border: 0 !important;
+}
+html[data-color-scheme="dark"] body.cv-site .cv-hero::before {
+  background: radial-gradient(ellipse, rgba(26, 67, 44, .34), rgba(9, 22, 15, .10) 55%, transparent 74%) !important;
+}
+html[data-color-scheme="dark"] body.cv-site .cv-hero-copy,
+html[data-color-scheme="dark"] body.cv-site .cv-hero-copy .cv-role,
+html[data-color-scheme="dark"] body.cv-site .cv-hero-copy .cv-role span,
+html[data-color-scheme="dark"] body.cv-site .cv-hero-stat strong {
+  color: #f3f5f4 !important;
+}
+html[data-color-scheme="dark"] body.cv-site .cv-hero-copy .cv-intro,
+html[data-color-scheme="dark"] body.cv-site .cv-hero-scroll {
+  color: #b8c0bb !important;
+}
+html[data-color-scheme="dark"] body.cv-site .cv-availability-pill {
+  color: #e4f5e8 !important;
+  background: rgba(20, 46, 31, .92) !important;
+  border-color: rgba(74, 222, 128, .27) !important;
+}
+html[data-color-scheme="dark"] body.cv-site .cv-hero-button--secondary {
+  background: rgba(20, 25, 22, .92) !important;
+  border-color: rgba(208, 225, 215, .24) !important;
+  color: #f2f5f3 !important;
+}
+html[data-color-scheme="dark"] body.cv-site .cv-hero-stats {
+  background: rgba(18, 23, 20, .84) !important;
+  border-color: rgba(190, 219, 199, .13) !important;
+}
+html[data-color-scheme="dark"] body.cv-site .cv-hero-stat span {
+  color: #b8c2bc !important;
+}
+html[data-color-scheme="dark"] body.cv-site .cv-hero-stat + .cv-hero-stat {
+  border-color: rgba(210, 229, 217, .16) !important;
+}
+html[data-color-scheme="dark"] body.cv-site .cv-nature-credit {
+  color: rgba(226, 240, 230, .54) !important;
+}
+
+/* Responsive header, puzzle globe, and book section. */
+@media (max-width: 1050px) {
+  body.cv-site > header.cv-site-header,
+  body.cv-site > header.cv-site-header > .cv-header-inner {
+    min-height: 88px !important;
+    height: 88px !important;
   }
+  body.cv-site > header.cv-site-header > .cv-header-inner,
+  body.cv-site .cv-hero-grid {
+    width: min(100% - 64px, 960px) !important;
+  }
+  body.cv-site > header .cv-theme-choice {
+    min-width: 72px !important;
+    padding: 0 12px !important;
+  }
+  body.cv-site > header .cv-toolbar-social { gap: 8px !important; }
+  body.cv-site > header .cv-toolbar-social-link {
+    width: 36px !important;
+    height: 36px !important;
+    flex-basis: 36px !important;
+    font-size: 19px !important;
+  }
+  body.cv-site .cv-hero-grid {
+    grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr) !important;
+    min-height: 660px !important;
+    gap: 18px !important;
+  }
+  body.cv-site .cv-hero-art-wrap { min-height: 480px !important; }
+  body.cv-site .cv-puzzle-world { width: min(100%, 470px) !important; }
 }
 @media (max-width: 760px) {
-  body.cv-site .cv-hero-triangle-3d {
-    left: 42%;
-    top: 168px;
-    width: min(86vw, 320px);
-    transform: translate3d(-50%, -50%, -12px) rotateX(16deg) rotateY(-24deg) rotateZ(-9deg);
+  body.cv-site > header.cv-site-header,
+  body.cv-site > header.cv-site-header > .cv-header-inner {
+    min-height: 76px !important;
+    height: auto !important;
   }
-  @keyframes cv-hero-triangle-float {
-    0%, 100% {
-      transform: translate3d(-50%, -50%, -12px) rotateX(16deg) rotateY(-24deg) rotateZ(-9deg);
-    }
-    50% {
-      transform: translate3d(-50%, calc(-50% - 13px), 5px) rotateX(7deg) rotateY(18deg) rotateZ(3deg) scale(1.02);
-    }
+  body.cv-site > header.cv-site-header > .cv-header-inner {
+    width: calc(100% - 28px) !important;
+    padding: 10px 0 !important;
+    gap: 8px !important;
+  }
+  body.cv-site > header .cv-header-brand { gap: 7px !important; }
+  body.cv-site > header .cv-header-mark {
+    width: 31px !important;
+    height: 29px !important;
+    flex-basis: 31px !important;
+  }
+  body.cv-site > header .cv-header-wordmark {
+    gap: 4px !important;
+    font-size: 20px !important;
+    letter-spacing: -1px !important;
+  }
+  body.cv-site > header .cv-header-tools { gap: 8px !important; }
+  body.cv-site > header .cv-theme-toggle { padding: 3px !important; }
+  body.cv-site > header .cv-theme-choice {
+    min-width: 37px !important;
+    min-height: 34px !important;
+    gap: 4px !important;
+    padding: 0 7px !important;
+    font-size: 0 !important;
+  }
+  body.cv-site > header .cv-theme-choice i { font-size: 16px !important; }
+  body.cv-site > header .cv-toolbar-social { gap: 5px !important; }
+  body.cv-site > header .cv-toolbar-social-link {
+    width: 27px !important;
+    height: 27px !important;
+    flex-basis: 27px !important;
+    font-size: 15px !important;
+  }
+  body.cv-site .cv-hero {
+    min-height: auto !important;
+  }
+  body.cv-site .cv-hero-grid {
+    display: flex !important;
+    width: calc(100% - 36px) !important;
+    min-height: 0 !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 44px 0 58px !important;
+  }
+  body.cv-site .cv-hero-copy h1 {
+    margin: 17px 0 12px !important;
+    font-size: clamp(62px, 16.5vw, 86px) !important;
+    letter-spacing: -.075em !important;
+  }
+  body.cv-site .cv-hero-copy .cv-role {
+    gap: 5px !important;
+    margin: 14px 0 !important;
+    font-size: 12px !important;
+  }
+  body.cv-site .cv-hero-copy .cv-intro {
+    max-width: 490px !important;
+    font-size: 15px !important;
+    line-height: 1.58 !important;
+  }
+  body.cv-site .cv-hero-actions { gap: 9px !important; margin-top: 19px !important; }
+  body.cv-site .cv-hero-button {
+    min-height: 48px !important;
+    padding: 0 15px !important;
+    gap: 7px !important;
+    font-size: 13px !important;
+  }
+  body.cv-site .cv-hero-stats {
+    width: 100% !important;
+    margin-top: 24px !important;
+    padding: 11px 5px !important;
+    border-radius: 16px !important;
+  }
+  body.cv-site .cv-hero-stat { padding: 0 4px !important; }
+  body.cv-site .cv-hero-stat > i { font-size: 20px !important; }
+  body.cv-site .cv-hero-stat strong { font-size: 21px !important; }
+  body.cv-site .cv-hero-stat span { font-size: 10px !important; }
+  body.cv-site .cv-hero-art-wrap {
+    width: min(100%, 470px) !important;
+    min-height: 0 !important;
+    margin: 3px auto 0 !important;
+  }
+  body.cv-site .cv-puzzle-world { width: min(100%, 390px) !important; }
+  body.cv-site .cv-puzzle-orbit--one { width: 105% !important; }
+  body.cv-site .cv-puzzle-orbit--two { width: 98% !important; }
+  body.cv-site .cv-nature-credit { bottom: -1% !important; right: 2% !important; }
+  body.cv-site .cv-hero-scroll { display: none !important; }
+  body.cv-site .cv-books-section { padding: 54px 0 42px !important; }
+  body.cv-site .cv-books-heading {
+    display: block !important;
+    width: calc(100% - 36px) !important;
+    margin-bottom: 10px !important;
+  }
+  body.cv-site .cv-books-heading > p { margin-top: 8px !important; }
+  body.cv-site .cv-books-section .cv-book-scene {
+    height: 320px !important;
+    margin-top: 0 !important;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  body.cv-site .cv-hero-triangle-3d {
-    animation: none;
-    will-change: auto;
+@keyframes cv-puzzle-piece-assemble {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--drop-x), var(--drop-y), 0) rotate(var(--drop-rotation)) scale(.88);
   }
+  64% {
+    opacity: 1;
+    transform: translate3d(0, 7px, 0) rotate(.7deg) scale(1.018);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) rotate(-.25deg) scale(.996);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+@keyframes cv-puzzle-world-float {
+  0%,100% { transform: translate3d(0,0,0) rotateX(2deg) rotateY(-3deg); }
+  50% { transform: translate3d(0,-12px,10px) rotateX(-1deg) rotateY(4deg); }
+}
+@keyframes cv-puzzle-orbit-one {
+  0% { transform: rotate(-15deg) scaleX(1); }
+  50% { transform: rotate(-7deg) scaleX(1.04); }
+  100% { transform: rotate(-15deg) scaleX(1); }
+}
+@keyframes cv-puzzle-orbit-two {
+  0% { transform: rotate(21deg) scaleY(1); }
+  50% { transform: rotate(31deg) scaleY(1.05); }
+  100% { transform: rotate(21deg) scaleY(1); }
+}
+@keyframes cv-puzzle-leaf-drift {
+  0%,100% { transform: translate3d(0,0,0) rotate(-20deg); opacity:.86; }
+  50% { transform: translate3d(14px,-20px,0) rotate(28deg); opacity:1; }
+}
+@keyframes cv-scroll-arrow {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.cv-site .cv-puzzle-world,
+  body.cv-site .cv-puzzle-orbit,
+  body.cv-site .cv-puzzle-leaf,
+  body.cv-site .cv-hero-scroll i {
+    animation: none !important;
+  }
+  body.cv-site .cv-puzzle-piece {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  body.cv-site .cv-hero-name { animation: none !important; }
 }

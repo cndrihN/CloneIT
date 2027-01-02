@@ -1,45 +1,64 @@
 @extends('cloneit.layout')
 @section('content')
 <section class="cv-hero" id="top">
-  <div class="cv-hero-triangle" aria-hidden="true">
-    <svg class="cv-hero-triangle-3d" viewBox="0 0 360 320" focusable="false">
-      <defs>
-        <linearGradient id="cv-hero-triangle-face" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#d9f99d"/>
-          <stop offset=".38" stop-color="#a3e635"/>
-          <stop offset="1" stop-color="#65a30d"/>
-        </linearGradient>
-        <linearGradient id="cv-hero-triangle-side" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#84cc16"/>
-          <stop offset="1" stop-color="#365314"/>
-        </linearGradient>
-      </defs>
-      <g stroke-linejoin="round">
-        <path d="M160 24 L306 282 L14 282 Z M160 98 L244 247 L76 247 Z"
-              transform="translate(22 -20)" fill="#365314" fill-rule="evenodd"/>
-        <path d="M160 24 L306 282 L328 262 L182 4 Z" fill="#65a30d"/>
-        <path d="M306 282 L14 282 L36 262 L328 262 Z" fill="#3f6212"/>
-        <path d="M14 282 L160 24 L182 4 L36 262 Z" fill="#84cc16"/>
-        <path d="M160 98 L244 247 L266 227 L182 78 Z" fill="#365314"/>
-        <path d="M244 247 L76 247 L98 227 L266 227 Z" fill="#1f3b0b"/>
-        <path d="M76 247 L160 98 L182 78 L98 227 Z" fill="#456b17"/>
-        <path d="M160 24 L306 282 L14 282 Z M160 98 L244 247 L76 247 Z"
-              fill="url(#cv-hero-triangle-face)" fill-rule="evenodd"
-              stroke="#d9f99d" stroke-opacity=".8" stroke-width="2.5"/>
-        <path d="M160 24 L306 282 L14 282 Z"
-              fill="none" stroke="#ecfccb" stroke-opacity=".38" stroke-width="1.2"/>
-      </g>
-    </svg>
-  </div>
-
-  
+  <div class="cv-hero-background-shape cv-hero-background-shape--left" aria-hidden="true"></div>
+  <div class="cv-hero-background-shape cv-hero-background-shape--right" aria-hidden="true"></div>
   <div class="container cv-hero-grid">
     <div class="cv-hero-copy">
-      <h1><span class="cv-hero-name">Casper<br>N’drih.</span></h1>
-      <p class="cv-role">IT INFRASTRUCTURE &amp; SOFTWARE DEVELOPMENT</p>
-      <p class="cv-intro">I build practical web and mobile software, and help keep the systems behind it running reliably. Self-taught, hands-on, and always learning.</p>
+      <div class="cv-availability-pill"><i aria-hidden="true"></i><span>Available for work</span></div>
+      <h1><span class="cv-hero-name">Casper<br>N’drih</span></h1>
+      <p class="cv-role">
+        <span>Full Stack Developer</span><i aria-hidden="true">|</i>
+        <span>Web &amp; Mobile Apps</span><i aria-hidden="true">|</i>
+        <span>AI Solutions</span>
+      </p>
+      <p class="cv-intro">I build modern, scalable and intelligent solutions from concept to deployment.</p>
+      <div class="cv-hero-actions">
+        <a class="cv-hero-button cv-hero-button--primary" href="https://cndrih-cv.vercel.app/view-cv" target="_blank" rel="noopener">
+          <i class="ri-download-2-line" aria-hidden="true"></i><span>Download CV</span><i class="ri-arrow-right-line" aria-hidden="true"></i>
+        </a>
+        <a class="cv-hero-button cv-hero-button--secondary" href="#contact">
+          <i class="ri-send-plane-fill" aria-hidden="true"></i><span>Contact Me</span>
+        </a>
+      </div>
+      <div class="cv-hero-stats" aria-label="Portfolio highlights">
+        <div class="cv-hero-stat">
+          <i class="ri-code-s-slash-line" aria-hidden="true"></i>
+          <strong>5+</strong><span>Projects</span>
+        </div>
+        <div class="cv-hero-stat">
+          <i class="ri-trophy-line" aria-hidden="true"></i>
+          <strong>2+</strong><span>Years Experience</span>
+        </div>
+        <div class="cv-hero-stat">
+          <i class="ri-team-line" aria-hidden="true"></i>
+          <strong>100%</strong><span>Dedication</span>
+        </div>
+      </div>
     </div>
-    <div class="cv-hero-visual"><div class="cv-portrait-orbit orbit-one"></div><div class="cv-portrait-orbit orbit-two"></div><div class="cv-monogram">C<span>.</span></div><div class="cv-availability"><i></i><span><b>Open to opportunities</b><small>Software · infrastructure · support</small></span></div><div class="cv-location">PAPUA NEW GUINEA <i class="ri-arrow-right-up-line cv-link-icon" aria-hidden="true"></i></div><div class="cv-stat-card"><span>8+</span><small>YEARS BUILDING<br>SOFTWARE</small></div></div>
+
+    <div class="cv-hero-art-wrap" aria-label="Nature landscape puzzle assembling in 3D">
+      <div class="cv-puzzle-orbit cv-puzzle-orbit--one" aria-hidden="true"></div>
+      <div class="cv-puzzle-orbit cv-puzzle-orbit--two" aria-hidden="true"></div>
+      <div
+        class="cv-puzzle-world"
+        data-cv-puzzle-world
+        data-image="https://images.unsplash.com/photo-1577942062008-b57db73e0bd3?auto=format&amp;fit=crop&amp;w=1100&amp;q=85"
+        role="img"
+        aria-label="A mountain lake, evergreen forest and alpine peaks assembled from individual 3D jigsaw puzzle pieces">
+      </div>
+      <span class="cv-puzzle-leaf cv-puzzle-leaf--one" aria-hidden="true"></span>
+      <span class="cv-puzzle-leaf cv-puzzle-leaf--two" aria-hidden="true"></span>
+      <span class="cv-puzzle-leaf cv-puzzle-leaf--three" aria-hidden="true"></span>
+      <a class="cv-nature-credit" href="https://unsplash.com/photos/mountain-lake-p_IRXyJzL4k" target="_blank" rel="noopener">Nature image · Zhiyuan Sun / Unsplash</a>
+    </div>
+  </div>
+  <a class="cv-hero-scroll" href="#about"><span>SCROLL DOWN</span><i class="ri-arrow-down-line" aria-hidden="true"></i></a>
+</section>
+<section class="cv-books-section" id="selected-work">
+  <div class="cv-books-heading container">
+    <div><span>PORTFOLIO / SELECTED WORK</span><h2>Projects brought to life.</h2></div>
+    <p>Explore the work, open each book, and turn through the project details.</p>
   </div>
   <div class="cv-book-scene" data-cv-book-carousel>
   
@@ -239,6 +258,7 @@
     <span class="cv-book-live" data-book-live aria-live="polite" aria-atomic="true"></span>
   </div>
 </section>
+
 
 <section class="section cv-about-section" id="about"><div class="container cv-about-grid"><div class="section-eyebrow"><span>01</span> — A LITTLE ABOUT ME</div><div><h2>Self-taught.<br><em>Built by doing.</em></h2><p class="section-lede">I’m a highly motivated full-stack developer who enjoys designing and building scalable, user-friendly web applications and Android apps. My path into technology wasn’t through a computer science degree; I learned through hands-on practice, problem-solving, and making use of online resources.</p><p class="cv-about-more">Over the years, I’ve worked across frontend, backend, and Android development, alongside IT support and network administration. I adapt quickly, care about the details, and like turning complicated problems into useful, dependable experiences.</p><div class="cv-about-note"><span>MY APPROACH</span><b>Stay curious. Solve the real problem. Keep making it better.</b></div></div></div></section>
 <section class="section cv-skills-section cv-tech-strip" id="skills" aria-label="Technologies and tools">

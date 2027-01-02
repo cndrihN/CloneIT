@@ -18,18 +18,30 @@
     @vite(['resources/css/app.css','resources/js/app.js'])
 </head>
 <body class="cloneit cv-site">
-    <header class="bg-white font-sans text-zinc-900">
-        <div class="mx-auto flex h-[56px] w-full max-w-[1180px] items-center justify-start gap-4 px-5 sm:px-8">
-            <a class="cv-header-brand inline-flex shrink-0 items-center gap-2" href="/" aria-label="CNdrih CV home">
-                <span class="cv-header-brand-name text-[20px] font-medium tracking-tight">CNdrih</span>
-                <span class="cv-header-brand-cv text-[20px] font-semibold tracking-tight">CV</span>
+    <header class="cv-site-header bg-white font-sans text-zinc-900">
+        <div class="cv-header-inner mx-auto flex w-full items-center">
+            <a class="cv-header-brand inline-flex shrink-0 items-center gap-3" href="/" aria-label="CNdrih CV home">
+                <svg class="cv-header-mark" viewBox="0 0 56 48" aria-hidden="true" focusable="false">
+                    <path d="M0 0h25l27 24-27 24H0l27-24L0 0Z" fill="currentColor"/>
+                </svg>
+                <span class="cv-header-wordmark"><span class="cv-header-brand-name">CNdrih</span> <span class="cv-header-brand-cv">CV</span></span>
             </a>
 
-            <div class="cv-toolbar-social" role="group" aria-label="Social profiles">
-                <a class="cv-toolbar-social-link" href="https://wa.me/81939152" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="ri-whatsapp-line" aria-hidden="true"></i></a>
-                <a class="cv-toolbar-social-link" href="https://www.linkedin.com/in/c-ndrih" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="ri-linkedin-box-line" aria-hidden="true"></i></a>
-                <a class="cv-toolbar-social-link" href="https://github.com/casndrih" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="ri-github-line" aria-hidden="true"></i></a>
-                <a class="cv-toolbar-social-link" href="https://x.com/cndrih5" target="_blank" rel="noopener" aria-label="X" title="X"><i class="ri-twitter-x-line" aria-hidden="true"></i></a>
+            <div class="cv-header-tools">
+                <div class="cv-theme-toggle" role="group" aria-label="Choose colour theme">
+                    <button class="cv-theme-choice" type="button" data-theme-choice="dark" aria-pressed="false">
+                        <i class="ri-moon-fill" aria-hidden="true"></i><span>Dark</span>
+                    </button>
+                    <button class="cv-theme-choice" type="button" data-theme-choice="light" aria-pressed="true">
+                        <i class="ri-sun-line" aria-hidden="true"></i><span>Light</span>
+                    </button>
+                </div>
+                <div class="cv-toolbar-social" role="group" aria-label="Social profiles">
+                    <a class="cv-toolbar-social-link" href="https://wa.me/81939152" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><i class="ri-whatsapp-line" aria-hidden="true"></i></a>
+                    <a class="cv-toolbar-social-link" href="https://www.linkedin.com/in/c-ndrih" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><i class="ri-linkedin-box-line" aria-hidden="true"></i></a>
+                    <a class="cv-toolbar-social-link" href="https://github.com/casndrih" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><i class="ri-github-line" aria-hidden="true"></i></a>
+                    <a class="cv-toolbar-social-link" href="https://x.com/cndrih5" target="_blank" rel="noopener" aria-label="X" title="X"><i class="ri-twitter-x-line" aria-hidden="true"></i></a>
+                </div>
             </div>
         </div>
     </header>

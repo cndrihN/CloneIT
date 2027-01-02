@@ -1,27 +1,189 @@
 // Small interactions for the independently branded CloneIT experience.
 document.addEventListener('DOMContentLoaded', () => {
 
-  // Follow the device appearance preference without a manual theme toggle.
+  // Follow the device theme by default; the header switch can explicitly override it.
   const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  const themeChoices = Array.from(document.querySelectorAll('[data-theme-choice]'));
+  let savedTheme = null;
 
-  const applySystemTheme = (event) => {
-    const dark = event.matches;
+  try {
+    const storedTheme = window.localStorage.getItem('cv-theme');
+    if (storedTheme === 'light' || storedTheme === 'dark') savedTheme = storedTheme;
+  } catch (_) {
+    // Continue with the system appearance when browser storage is unavailable.
+  }
+
+  const applyTheme = (theme) => {
+    const dark = theme === 'dark';
     document.documentElement.dataset.colorScheme = dark ? 'dark' : 'light';
     document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-
+    themeChoices.forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.themeChoice === theme));
+    });
     if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', dark ? '#111214' : '#f8faf8');
+      themeColorMeta.setAttribute('content', dark ? '#080b0c' : '#f8faf9');
     }
   };
 
-  applySystemTheme(systemTheme);
+  applyTheme(savedTheme || (systemTheme.matches ? 'dark' : 'light'));
+  themeChoices.forEach((button) => {
+    button.addEventListener('click', () => {
+      const selectedTheme = button.dataset.themeChoice;
+      if (selectedTheme !== 'light' && selectedTheme !== 'dark') return;
+      savedTheme = selectedTheme;
+      try {
+        window.localStorage.setItem('cv-theme', selectedTheme);
+      } catch (_) {
+        // The current page still updates even when storage is unavailable.
+      }
+      applyTheme(selectedTheme);
+    });
+  });
+
+  const applySystemTheme = (event) => {
+    if (savedTheme === null) applyTheme(event.matches ? 'dark' : 'light');
+  };
   if (typeof systemTheme.addEventListener === 'function') {
     systemTheme.addEventListener('change', applySystemTheme);
   } else if (typeof systemTheme.addListener === 'function') {
-    // Older Android WebView compatibility.
     systemTheme.addListener(applySystemTheme);
   }
+
+  // Build the alpine nature globe from 16 individually masked SVG puzzle tiles.
+  document.querySelectorAll('[data-cv-puzzle-world]').forEach((world, worldIndex) => {
+    const imageUrl = world.dataset.image;
+    if (!imageUrl) return;
+
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    const view = { width: 560, height: 520, x: 62, y: 42, size: 436, columns: 4, rows: 4 };
+    const cell = view.size / view.columns;
+    const prefix = `cv-world-${worldIndex}`;
+    const uid = (name) => `${prefix}-${name}`;
+    const signFor = (a, b) => ((a + b) % 2 === 0 ? 1 : -1);
+    const fmt = (value) => Number(value.toFixed(2));
+
+    const pointOn = (x, y, dx, dy, t, normal = 0) => {
+      const length = Math.hypot(dx, dy);
+      const nx = dy / length;
+      const ny = -dx / length;
+      return { x: x + dx * t + nx * normal, y: y + dy * t + ny * normal };
+    };
+
+    const appendEdge = (commands, x, y, dx, dy, sign) => {
+      const endX = x + dx;
+      const endY = y + dy;
+      if (!sign) {
+        commands.push(`L ${fmt(endX)} ${fmt(endY)}`);
+        return;
+      }
+      const depth = 15.5 * sign;
+      const a = pointOn(x, y, dx, dy, .35);
+      const b = pointOn(x, y, dx, dy, .405, depth * .22);
+      const c = pointOn(x, y, dx, dy, .445, depth);
+      const d = pointOn(x, y, dx, dy, .555, depth);
+      const e = pointOn(x, y, dx, dy, .595, depth * .22);
+      const f = pointOn(x, y, dx, dy, .65);
+      commands.push(
+        `L ${fmt(a.x)} ${fmt(a.y)}`,
+        `C ${fmt(b.x)} ${fmt(b.y)} ${fmt(c.x)} ${fmt(c.y)} ${fmt(d.x)} ${fmt(d.y)}`,
+        `C ${fmt(e.x)} ${fmt(e.y)} ${fmt(f.x)} ${fmt(f.y)} ${fmt(f.x)} ${fmt(f.y)}`,
+        `L ${fmt(endX)} ${fmt(endY)}`
+      );
+    };
+
+    const piecePath = (row, col) => {
+      const x = view.x + col * cell;
+      const y = view.y + row * cell;
+      const top = row === 0 ? 0 : signFor(row, col);
+      const right = col === view.columns - 1 ? 0 : signFor(row, col + 1);
+      const bottom = row === view.rows - 1 ? 0 : -signFor(row + 1, col);
+      const left = col === 0 ? 0 : -signFor(row, col);
+      const commands = [`M ${fmt(x)} ${fmt(y)}`];
+      appendEdge(commands, x, y, cell, 0, top);
+      appendEdge(commands, x + cell, y, 0, cell, right);
+      appendEdge(commands, x + cell, y + cell, -cell, 0, bottom);
+      appendEdge(commands, x, y + cell, 0, -cell, left);
+      commands.push('Z');
+      return commands.join(' ');
+    };
+
+    const pieces = [];
+    const clips = [];
+    let index = 0;
+    for (let row = 0; row < view.rows; row += 1) {
+      for (let col = 0; col < view.columns; col += 1) {
+        const d = piecePath(row, col);
+        const id = uid(`piece-${index}`);
+        clips.push(`<clipPath id="${id}"><path d="${d}"/></clipPath>`);
+        const delay = index * 118;
+        const dropX = ((col - 1.5) * 11 + (row % 2 ? 13 : -9));
+        const dropY = -(112 + ((row + col) % 3) * 22);
+        const rotation = ((index % 2) ? 1 : -1) * (7 + (index % 4) * 2.5);
+        pieces.push(`
+          <g class="cv-puzzle-piece" style="--piece-delay:${delay}ms;--drop-x:${dropX}px;--drop-y:${dropY}px;--drop-rotation:${rotation}deg" filter="url(#${uid('piece-shadow')})">
+            <g clip-path="url(#${id})">
+              <use href="#${uid('landscape-image')}" xlink:href="#${uid('landscape-image')}"/>
+            </g>
+            <path class="cv-puzzle-piece-edge-shadow" d="${d}"/>
+            <path class="cv-puzzle-piece-edge" d="${d}"/>
+          </g>`);
+        index += 1;
+      }
+    }
+
+    svg.setAttribute('viewBox', `0 0 ${view.width} ${view.height}`);
+    svg.setAttribute('role', 'presentation');
+    svg.setAttribute('focusable', 'false');
+    svg.innerHTML = `
+      <defs>
+        <clipPath id="${uid('sphere-clip')}"><circle cx="280" cy="260" r="218"/></clipPath>
+        <image id="${uid('landscape-image')}" href="${imageUrl}" x="${view.x}" y="${view.y}" width="${view.size}" height="${view.size}" preserveAspectRatio="xMidYMid slice"/>
+        ${clips.join('')}
+        <filter id="${uid('piece-shadow')}" x="-28%" y="-28%" width="156%" height="170%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="blur"/>
+          <feOffset in="blur" dx="0" dy="4" result="offsetBlur"/>
+          <feComponentTransfer in="offsetBlur" result="shadow"><feFuncA type="linear" slope=".34"/></feComponentTransfer>
+          <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <radialGradient id="${uid('globe-shade')}" cx="30%" cy="22%" r="82%">
+          <stop offset="0" stop-color="#ffffff" stop-opacity=".24"/>
+          <stop offset=".56" stop-color="#ffffff" stop-opacity=".015"/>
+          <stop offset="1" stop-color="#06151d" stop-opacity=".43"/>
+        </radialGradient>
+        <linearGradient id="${uid('globe-gloss')}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffffff" stop-opacity=".29"/>
+          <stop offset=".22" stop-color="#ffffff" stop-opacity=".035"/>
+          <stop offset=".62" stop-color="#ffffff" stop-opacity="0"/>
+          <stop offset="1" stop-color="#071923" stop-opacity=".16"/>
+        </linearGradient>
+      </defs>
+      <circle cx="280" cy="260" r="220" fill="#d8f3e2" opacity=".8"/>
+      <g clip-path="url(#${uid('sphere-clip')})">
+        ${pieces.join('')}
+        <circle class="cv-puzzle-globe-highlight" cx="280" cy="260" r="218" fill="url(#${uid('globe-shade')})"/>
+        <circle class="cv-puzzle-globe-highlight" cx="280" cy="260" r="218" fill="url(#${uid('globe-gloss')})"/>
+      </g>
+      <circle cx="280" cy="260" r="218" fill="none" stroke="rgba(255,255,255,.76)" stroke-width="3"/>
+      <circle cx="280" cy="260" r="222" fill="none" stroke="rgba(34,197,94,.23)" stroke-width="1.5"/>
+    `;
+
+    world.appendChild(svg);
+    const preload = new window.Image();
+    preload.decoding = 'async';
+    preload.onload = () => {
+      window.requestAnimationFrame(() => world.classList.add('is-puzzle-ready'));
+    };
+    preload.onerror = () => {
+      // Keep the globe silhouette and its fallback surface visible if the image host fails.
+      world.classList.add('is-puzzle-fallback');
+    };
+    preload.src = imageUrl;
+    if (preload.complete && preload.naturalWidth > 0) {
+      world.classList.add('is-puzzle-ready');
+    }
+  });
 
 
   // Interactive 3D project books. Every front-facing book opens on hover.
