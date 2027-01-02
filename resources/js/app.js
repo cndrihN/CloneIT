@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let savedTheme = null;
 
   try {
-    const storedTheme = window.localStorage.getItem('cv-theme');
+    const storedTheme = window.localStorage.getItem('cv-theme-v2');
     if (storedTheme === 'light' || storedTheme === 'dark') savedTheme = storedTheme;
   } catch (_) {
     // Continue with the system appearance when browser storage is unavailable.
@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (selectedTheme !== 'light' && selectedTheme !== 'dark') return;
       savedTheme = selectedTheme;
       try {
-        window.localStorage.setItem('cv-theme', selectedTheme);
+        window.localStorage.setItem('cv-theme-v2', selectedTheme);
       } catch (_) {
         // The current page still updates even when storage is unavailable.
       }
