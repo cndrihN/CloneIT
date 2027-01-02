@@ -6813,3 +6813,212 @@ html[data-color-scheme="dark"] body.cv-site .cv-hero-stat + .cv-hero-stat {
   border-left: 0 !important;
   border-inline-start: 0 !important;
 }
+
+
+/* Wide rainforest jigsaw composition: no circular globe, with loose 3D tiles and a green floor glow. */
+body.cv-site .cv-puzzle-orbit,
+body.cv-site .cv-puzzle-globe-highlight {
+  display: none !important;
+}
+body.cv-site .cv-hero-art-wrap {
+  min-height: 540px !important;
+  perspective: 1450px !important;
+}
+body.cv-site .cv-puzzle-world {
+  position: relative !important;
+  z-index: 2 !important;
+  display: block !important;
+  width: min(100%, 680px) !important;
+  max-width: 680px !important;
+  height: auto !important;
+  aspect-ratio: 760 / 560 !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  clip-path: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  animation: cv-forest-art-float 7.8s ease-in-out infinite !important;
+}
+body.cv-site .cv-puzzle-world svg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: visible !important;
+}
+body.cv-site .cv-puzzle-piece {
+  opacity: 0 !important;
+  transform-box: fill-box !important;
+  transform-origin: center !important;
+}
+body.cv-site .cv-puzzle-piece-depth {
+  fill: #0b2b1a !important;
+  stroke: #061b10 !important;
+  stroke-width: 4 !important;
+  stroke-linejoin: round !important;
+}
+body.cv-site .cv-puzzle-piece-edge-shadow {
+  fill: none !important;
+  stroke: rgba(2, 22, 12, .72) !important;
+  stroke-width: 3.2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  vector-effect: non-scaling-stroke !important;
+}
+body.cv-site .cv-puzzle-piece-edge {
+  fill: none !important;
+  stroke: url(#cv-forest-world-0-edge-metal) !important;
+  stroke-width: 2.7 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  vector-effect: non-scaling-stroke !important;
+}
+body.cv-site .cv-puzzle-piece-edge-glint {
+  fill: none !important;
+  stroke: rgba(231, 255, 239, .52) !important;
+  stroke-width: .8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  vector-effect: non-scaling-stroke !important;
+}
+body.cv-site .cv-puzzle-world.is-puzzle-ready .cv-puzzle-piece--connected {
+  opacity: 1 !important;
+  animation: cv-forest-piece-assemble 900ms cubic-bezier(.18, .84, .25, 1.12) var(--piece-delay, 0ms) both !important;
+}
+body.cv-site .cv-puzzle-world.is-puzzle-ready .cv-puzzle-piece--loose {
+  opacity: 1 !important;
+  transform: translate3d(var(--float-x), var(--float-y), 0) rotate(var(--float-rotation)) !important;
+  animation: cv-forest-piece-float 5.4s ease-in-out var(--float-delay, 0ms) infinite alternate !important;
+}
+body.cv-site .cv-puzzle-floor-halo {
+  opacity: .9 !important;
+  animation: cv-forest-floor-pulse 3.8s ease-in-out infinite !important;
+}
+body.cv-site .cv-puzzle-energy-trail {
+  filter: drop-shadow(0 0 9px rgba(43, 255, 113, .78)) !important;
+  animation: cv-forest-energy-flow 4.4s ease-in-out infinite !important;
+}
+body.cv-site .cv-puzzle-energy-trail--thin {
+  animation-delay: -1.7s !important;
+}
+body.cv-site .cv-puzzle-energy-trail--side {
+  animation-delay: -2.3s !important;
+}
+body.cv-site .cv-puzzle-particles circle,
+body.cv-site .cv-puzzle-particles path {
+  filter: drop-shadow(0 0 5px rgba(54, 255, 121, .86)) !important;
+  animation: cv-forest-particle-pulse 2.8s ease-in-out infinite alternate !important;
+}
+body.cv-site .cv-puzzle-particles circle:nth-child(2n),
+body.cv-site .cv-puzzle-particles path:nth-child(2n) {
+  animation-delay: -1.3s !important;
+}
+@keyframes cv-forest-piece-assemble {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--drop-x), var(--drop-y), 0) rotate(var(--drop-rotation)) scale(.88);
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(0, -5px, 0) rotate(1.4deg) scale(1.025);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0) scale(1);
+  }
+}
+@keyframes cv-forest-piece-float {
+  0%, 100% {
+    opacity: 1;
+    transform: translate3d(var(--float-x), var(--float-y), 0) rotate(var(--float-rotation));
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(calc(var(--float-x) + var(--float-wobble)), calc(var(--float-y) - 11px), 0) rotate(calc(var(--float-rotation) + 5deg));
+  }
+}
+@keyframes cv-forest-art-float {
+  0%, 100% { transform: translateY(0) rotateX(-1.2deg) rotateY(1deg); }
+  50% { transform: translateY(-9px) rotateX(1.2deg) rotateY(-1deg); }
+}
+@keyframes cv-forest-floor-pulse {
+  0%, 100% { opacity: .68; transform: scaleX(.96); }
+  50% { opacity: 1; transform: scaleX(1.04); }
+}
+@keyframes cv-forest-energy-flow {
+  0%, 100% { opacity: .52; }
+  50% { opacity: .98; }
+}
+@keyframes cv-forest-particle-pulse {
+  0% { opacity: .42; }
+  100% { opacity: 1; }
+}
+
+/* Light mode uses clean, borderless hero surfaces too. */
+html[data-color-scheme="light"] body.cv-site .cv-availability-pill {
+  border: 0 !important;
+  border-color: transparent !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: rgba(236, 253, 245, .86) !important;
+}
+html[data-color-scheme="light"] body.cv-site .cv-hero-button--secondary {
+  border: 0 !important;
+  border-color: transparent !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: rgba(255, 255, 255, .76) !important;
+}
+html[data-color-scheme="light"] body.cv-site .cv-hero-stats {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+@media (max-width: 760px) {
+  body.cv-site .cv-hero-art-wrap {
+    width: min(56%, 216px) !important;
+    height: 188px !important;
+    top: 78px !important;
+    right: -7px !important;
+    min-height: 0 !important;
+  }
+  body.cv-site .cv-puzzle-world {
+    width: min(100%, 216px) !important;
+    max-width: 216px !important;
+    aspect-ratio: 760 / 560 !important;
+  }
+}
+@media (max-width: 370px) {
+  body.cv-site .cv-hero-art-wrap {
+    width: min(55%, 184px) !important;
+    height: 164px !important;
+    right: -3px !important;
+  }
+  body.cv-site .cv-puzzle-world {
+    max-width: 184px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.cv-site .cv-puzzle-world,
+  body.cv-site .cv-puzzle-floor-halo,
+  body.cv-site .cv-puzzle-energy-trail,
+  body.cv-site .cv-puzzle-particles circle,
+  body.cv-site .cv-puzzle-particles path {
+    animation: none !important;
+  }
+  body.cv-site .cv-puzzle-piece--connected {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  body.cv-site .cv-puzzle-piece--loose {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: translate3d(var(--float-x), var(--float-y), 0) rotate(var(--float-rotation)) !important;
+  }
+}
