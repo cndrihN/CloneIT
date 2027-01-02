@@ -2722,89 +2722,7 @@ body.cv-site .cv-browser-bar > span {
 }
 
 /* Respect the operating-system appearance preference automatically. */
-@media (prefers-color-scheme: dark) {
-  body.cv-site {
-    --cv-page-bg: #0d120f;
-    --cv-section-bg: #121a15;
-    --cv-surface: #18221b;
-    --cv-surface-soft: #202c23;
-    --cv-header-bg: #101711;
-    --cv-footer-bg: #111a14;
-    --cv-text: #c8d4ca;
-    --cv-heading: #f0f5f0;
-    --cv-muted: #b3c0b6;
-    --cv-subtle: #8d9c91;
-    --cv-accent: #a9c9ad;
-    --cv-accent-strong: #355b40;
-    --cv-chip-bg: #26362a;
-    --cv-chip-text: #d1e2d1;
-    --cv-divider: #2a382e;
-    --cv-icon-bg: #29392d;
-    --cv-icon: #c1d8c2;
-    --cv-shadow: 0 8px 28px rgba(0, 0, 0, .18);
-    color-scheme: dark;
-  }
-
-  body.cv-site > header {
-    box-shadow: 0 4px 20px rgba(0, 0, 0, .18) !important;
-  }
-
-  body.cv-site > header #cv-mobile-nav {
-    box-shadow: 0 18px 30px rgba(0,0,0,.24);
-  }
-
-  body.cv-site .cv-hero:before {
-    background: radial-gradient(ellipse at 58% 44%, rgba(38,55,43,.75), rgba(16,24,19,.42) 52%, transparent 80%) !important;
-  }
-
-  body.cv-site .cv-hero-copy h1 em,
-  body.cv-site .cv-hero-copy h1 em span {
-    color: #a8bea9 !important;
-  }
-
-  body.cv-site .cv-hero-copy .eyebrow,
-  body.cv-site .cv-hero-copy .eyebrow span,
-  body.cv-site .cv-hero-copy .cv-role,
-  body.cv-site .cv-hero-copy .cv-intro {
-    color: var(--cv-text) !important;
-  }
-
-  body.cv-site :is(.cv-skills-section, .cv-projects-section, .cv-education-section) {
-    background: var(--cv-section-bg) !important;
-  }
-
-  body.cv-site .cv-skill-group,
-  body.cv-site .cv-project-card,
-  body.cv-site .cv-android-card,
-  body.cv-site .cv-account-note,
-  body.cv-site .cv-education-note,
-  body.cv-site .cv-project-body {
-    background: var(--cv-surface) !important;
-  }
-
-  body.cv-site .cv-job-type,
-  body.cv-site .cv-job-tags span,
-  body.cv-site .cv-chips span,
-  body.cv-site .android-app-facts span {
-    color: var(--cv-chip-text) !important;
-    background: var(--cv-chip-bg) !important;
-  }
-
-  body.cv-site .cv-project-links a,
-  body.cv-site .cv-project-meta span + span {
-    color: #b7d6ba !important;
-  }
-
-  body.cv-site > footer {
-    background: var(--cv-footer-bg) !important;
-  }
-
-  body.cv-site .cv-contact-section .button,
-  body.cv-site .cv-contact-section a.button {
-    color: #ffffff !important;
-    background: #355b40 !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 @media (max-width: 760px) {
   body.cv-site .cv-skill-group {
@@ -2830,139 +2748,11 @@ body.cv-site .cv-browser-bar > span {
 
 
 /* Footer category links: true black in light mode, unchanged in dark mode. */
-@media (prefers-color-scheme: light) {
-  body.cv-site > footer .grid > div:not(:first-child) > a {
-    color: #000000 !important;
-  }
-
-  body.cv-site > footer .grid > div:not(:first-child) > a:hover {
-    color: #000000 !important;
-    opacity: .72;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* Neutral charcoal dark mode — avoid green-tinted card surfaces. */
-@media (prefers-color-scheme: dark) {
-  body.cv-site {
-    --cv-page-bg: #111214;
-    --cv-section-bg: #181a1d;
-    --cv-surface: #242629;
-    --cv-surface-soft: #303337;
-    --cv-header-bg: #191b1e;
-    --cv-footer-bg: #191b1e;
-    --cv-text: #d5d8dc;
-    --cv-heading: #f5f6f7;
-    --cv-muted: #c0c4c8;
-    --cv-subtle: #a0a6ac;
-    --cv-accent: #c7cdd1;
-    --cv-accent-strong: #e2e5e8;
-    --cv-chip-bg: #35383c;
-    --cv-chip-text: #f0f1f2;
-    --cv-divider: #393c40;
-    --cv-icon-bg: #35383c;
-    --cv-icon: #e1e4e7;
-    --cv-shadow: 0 8px 28px rgba(0, 0, 0, .26);
-    color-scheme: dark;
-  }
-
-  body.cv-site main,
-  body.cv-site .cv-hero,
-  body.cv-site :is(.cv-about-section, .cv-experience-section, .cv-android-section, .cv-contact-section) {
-    background: var(--cv-page-bg) !important;
-  }
-
-  body.cv-site :is(.cv-skills-section, .cv-projects-section, .cv-education-section) {
-    background: var(--cv-section-bg) !important;
-  }
-
-  body.cv-site :is(.cv-skill-group, .cv-project-card, .cv-project-body,
-                   .cv-android-card, .cv-account-note, .cv-education-note) {
-    background: var(--cv-surface) !important;
-    color: var(--cv-text) !important;
-    border: 0 !important;
-    box-shadow: var(--cv-shadow) !important;
-  }
-
-  body.cv-site .cv-skill-group h3,
-  body.cv-site .cv-project-body h3,
-  body.cv-site .cv-education-list article h3 {
-    color: var(--cv-heading) !important;
-  }
-
-  body.cv-site .cv-chips span,
-  body.cv-site .cv-job-tags span,
-  body.cv-site .cv-job-type,
-  body.cv-site .android-app-facts span {
-    color: var(--cv-chip-text) !important;
-    background: var(--cv-chip-bg) !important;
-    border: 0 !important;
-  }
-
-  body.cv-site .cv-skill-icon,
-  body.cv-site .android-app-icon {
-    color: var(--cv-icon) !important;
-    background: var(--cv-icon-bg) !important;
-  }
-
-  body.cv-site .cv-job,
-  body.cv-site .cv-education-list article {
-    border-color: var(--cv-divider) !important;
-  }
-
-  body.cv-site .cv-project-body > p,
-  body.cv-site .cv-job-copy,
-  body.cv-site .cv-education-list article :is(span,p,i),
-  body.cv-site .cv-account-note p,
-  body.cv-site .cv-education-note p {
-    color: var(--cv-muted) !important;
-  }
-
-  body.cv-site .cv-project-links a,
-  body.cv-site .cv-project-meta span + span,
-  body.cv-site .cv-contact-section .section-eyebrow {
-    color: #e0e3e5 !important;
-  }
-
-  body.cv-site > header,
-  body.cv-site > header #cv-mobile-nav,
-  body.cv-site > footer {
-    background: var(--cv-header-bg) !important;
-    color: var(--cv-text) !important;
-  }
-
-  body.cv-site > header #cv-mobile-menu-button {
-    color: var(--cv-heading) !important;
-    background: var(--cv-surface-soft) !important;
-  }
-
-  body.cv-site > header #cv-mobile-nav > div > a,
-  body.cv-site > header nav a.whitespace-nowrap {
-    color: var(--cv-text) !important;
-  }
-
-  body.cv-site > header nav[aria-label="CV sections"] a.rounded-full,
-  body.cv-site > header #cv-mobile-nav a.bg-white {
-    color: #ffffff !important;
-    background: #34373b !important;
-  }
-
-  body.cv-site > footer a,
-  body.cv-site > footer [class~="!text-white"] {
-    color: var(--cv-muted) !important;
-  }
-
-  body.cv-site > footer h2,
-  body.cv-site > footer .text-white {
-    color: var(--cv-heading) !important;
-  }
-
-  body.cv-site .cv-contact-section .button,
-  body.cv-site .cv-contact-section a.button {
-    color: #ffffff !important;
-    background: #34373b !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 /* A 56px toolbar matches the standard Android app-bar height. */
 body.cv-site > header > div:first-child {
@@ -3108,22 +2898,7 @@ body.cv-site .cv-tech-logo img {
   to { transform: translateX(-50%); }
 }
 
-@media (prefers-color-scheme: dark) {
-  body.cv-site .cv-tech-item {
-    color: #e5e7e9;
-    background: #242629;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, .22);
-  }
-
-  body.cv-site .cv-tech-logo {
-    background: #35383c;
-  }
-
-  body.cv-site .cv-tech-heading .cv-strip-label,
-  body.cv-site .cv-tech-hint {
-    color: #a0a6ac !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 @media (max-width: 760px) {
   body.cv-site .cv-tech-strip {
@@ -3509,250 +3284,23 @@ body.cv-site :is(a, button, [tabindex]):focus-visible {
   outline-offset: 3px;
 }
 
-@media (prefers-color-scheme: light) {
-  html:has(body.cv-site) {
-    background: #f8faf8 !important;
-    color-scheme: light;
-  }
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
-  body.cv-site > footer .grid > div:not(:first-child) > a {
-    color: #000000 !important;
-  }
-
-  body.cv-site > footer .grid > div:not(:first-child) > a:hover {
-    color: #000000 !important;
-    opacity: .72;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  body.cv-site {
-    --cv-page-bg: #111214;
-    --cv-section-bg: #1a1c20;
-    --cv-surface: #26292e;
-    --cv-surface-soft: #34383e;
-    --cv-header-bg: #1a1c20;
-    --cv-footer-bg: #1b1e22;
-    --cv-text: #d8dce1;
-    --cv-heading: #f5f6f8;
-    --cv-muted: #c2c8cf;
-    --cv-subtle: #a3abb4;
-    --cv-accent: #d0d6dd;
-    --cv-accent-strong: #e4e8ed;
-    --cv-chip-bg: #3a4047;
-    --cv-chip-text: #f0f2f5;
-    --cv-divider: #3c4249;
-    --cv-icon-bg: #343a41;
-    --cv-icon: #e3e7ec;
-    --cv-shadow: 0 12px 32px rgba(0, 0, 0, .30);
-    color-scheme: dark;
-  }
-
-  html:has(body.cv-site) {
-    background: #111214 !important;
-    color-scheme: dark;
-  }
-
-  body.cv-site :is(.cv-skills-section, .cv-projects-section, .cv-education-section, .cv-android-section) {
-    background: var(--cv-section-bg) !important;
-  }
-
-  body.cv-site :is(.cv-about-section, .cv-experience-section, .cv-contact-section) {
-    background: var(--cv-page-bg) !important;
-  }
-
-  body.cv-site .cv-hero-copy h1 em,
-  body.cv-site .cv-hero-copy h1 em span,
-  body.cv-site :is(.cv-about-grid h2 em, .cv-section-top h2 em, .cv-education-grid h2 em,
-                    .cv-skills-section .section-heading h2 em) {
-    color: #c4cbd3 !important;
-  }
-
-  body.cv-site .cv-hero-copy .eyebrow,
-  body.cv-site .cv-hero-copy .eyebrow span,
-  body.cv-site .cv-hero-copy .cv-role,
-  body.cv-site .cv-hero-copy .cv-intro {
-    color: var(--cv-muted) !important;
-  }
-
-  body.cv-site .cv-about-note {
-    color: var(--cv-text) !important;
-    background: var(--cv-surface-soft) !important;
-    border-left-color: var(--cv-accent) !important;
-  }
-
-  body.cv-site :is(.cv-skill-group, .cv-project-card, .cv-project-body,
-                    .cv-android-card, .cv-account-note, .cv-education-note) {
-    background: var(--cv-surface) !important;
-    color: var(--cv-text) !important;
-    box-shadow: var(--cv-shadow) !important;
-  }
-
-  body.cv-site .cv-project-body {
-    box-shadow: none !important;
-  }
-
-  body.cv-site .cv-chips span,
-  body.cv-site .cv-job-tags span,
-  body.cv-site .cv-job-type,
-  body.cv-site .android-app-facts span {
-    color: var(--cv-chip-text) !important;
-    background: var(--cv-chip-bg) !important;
-  }
-
-  body.cv-site .cv-project-meta span + span,
-  body.cv-site .cv-project-links a,
-  body.cv-site .cv-account-note > span,
-  body.cv-site .cv-education-note > span {
-    color: #e0e5ea !important;
-  }
-
-  body.cv-site .cv-tech-strip {
-    background: var(--cv-section-bg) !important;
-  }
-
-  body.cv-site .cv-tech-item {
-    color: var(--cv-text) !important;
-    background: var(--cv-surface) !important;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, .28) !important;
-  }
-
-  body.cv-site .cv-tech-logo {
-    background: #f2f5f2 !important;
-  }
-
-  body.cv-site > header,
-  body.cv-site > header #cv-mobile-nav,
-  body.cv-site > footer {
-    color: var(--cv-text) !important;
-    background: var(--cv-header-bg) !important;
-  }
-
-  body.cv-site > header #cv-mobile-menu-button {
-    color: var(--cv-heading) !important;
-    background: var(--cv-surface-soft) !important;
-  }
-
-  body.cv-site > header nav[aria-label="CV sections"] a.rounded-full,
-  body.cv-site > header #cv-mobile-nav a.bg-white {
-    color: #f5f6f8 !important;
-    background: #393e45 !important;
-  }
-
-  body.cv-site > footer h2,
-  body.cv-site > footer .text-white {
-    color: var(--cv-heading) !important;
-  }
-
-  body.cv-site > footer p,
-  body.cv-site > footer a,
-  body.cv-site > footer .text-zinc-300,
-  body.cv-site > footer .text-zinc-400,
-  body.cv-site > footer .text-zinc-500,
-  body.cv-site > footer [class~="!text-white"] {
-    color: var(--cv-muted) !important;
-  }
-
-  body.cv-site .cv-contact-section .button,
-  body.cv-site .cv-contact-section a.button {
-    color: #ffffff !important;
-    background: #393e45 !important;
-    border: 0 !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* Explicit light-mode footer contract: pure white surface and black text. */
-@media (prefers-color-scheme: light) {
-  body.cv-site > footer {
-    --cv-footer-bg: #ffffff;
-    color: #000000 !important;
-    background: #ffffff !important;
-  }
-
-  body.cv-site > footer,
-  body.cv-site > footer * {
-    color: #000000 !important;
-  }
-
-  body.cv-site > footer a,
-  body.cv-site > footer a:hover,
-  body.cv-site > footer a:focus-visible {
-    color: #000000 !important;
-    opacity: 1 !important;
-  }
-
-  body.cv-site > footer a[aria-label="Back to top"] > span:first-child span {
-    background: #000000 !important;
-  }
-
-  body.cv-site > footer a[aria-label="Back to top"] > span:last-child span {
-    color: #000000 !important;
-  }
-
-  body.cv-site > footer svg {
-    color: #000000 !important;
-    fill: currentColor;
-    stroke: currentColor;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* Footer social links: explicit black in light mode, muted only in dark mode. */
-@media (prefers-color-scheme: light) {
-  body.cv-site > footer .cv-footer-social-link,
-  body.cv-site > footer .cv-footer-social-link * {
-    color: #000000 !important;
-    opacity: 1 !important;
-  }
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
-  body.cv-site > footer .cv-footer-social-link:hover,
-  body.cv-site > footer .cv-footer-social-link:focus-visible,
-  body.cv-site > footer .cv-footer-social-link:hover *,
-  body.cv-site > footer .cv-footer-social-link:focus-visible * {
-    color: #000000 !important;
-    opacity: 1 !important;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  body.cv-site > footer .cv-footer-social-link,
-  body.cv-site > footer .cv-footer-social-link * {
-    color: var(--cv-muted) !important;
-  }
-
-  body.cv-site > footer .cv-footer-social-link:hover,
-  body.cv-site > footer .cv-footer-social-link:focus-visible,
-  body.cv-site > footer .cv-footer-social-link:hover *,
-  body.cv-site > footer .cv-footer-social-link:focus-visible * {
-    color: var(--cv-heading) !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* Final light-footer link and heading enforcement: Explore, Projects, Connect. */
-@media (prefers-color-scheme: light) {
-  body.cv-site > footer,
-    body.cv-site > footer .grid > div > h2,
-  body.cv-site > footer .grid > div > p,
-  body.cv-site > footer .grid > div > a,
-  body.cv-site > footer .grid > div > a *,
-  body.cv-site > footer .mt-14,
-  body.cv-site > footer .mt-14 * {
-    color: #000000 !important;
-    opacity: 1 !important;
-    -webkit-text-fill-color: #000000 !important;
-  }
-
-  body.cv-site > footer .grid > div > a:hover,
-  body.cv-site > footer .grid > div > a:focus-visible,
-  body.cv-site > footer .grid > div > a:hover *,
-  body.cv-site > footer .grid > div > a:focus-visible * {
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-    opacity: 1 !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* Give the hero project-book carousel breathing room below the introduction. */
@@ -3830,19 +3378,7 @@ body.cv-site .cv-about-note {
   border-left: 0 !important;
 }
 
-@media (prefers-color-scheme: light) {
-  body.cv-site :is(
-    .cv-chips span,
-    .cv-job-tags span,
-    .cv-job-type,
-    .android-app-facts span
-  ) {
-    color: #3f454b !important;
-    background: #eef0f2 !important;
-    border: 0 !important;
-    box-shadow: none !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* Lime backgrounds for numbered section step labels in both themes. */
@@ -3873,16 +3409,7 @@ body.cv-site .cv-education-list article > i {
 
 
 /* Dark charcoal header and drawer surface in dark mode. */
-@media (prefers-color-scheme: dark) {
-  body.cv-site {
-    --cv-header-bg: #1a1c20;
-  }
-
-  body.cv-site > header,
-  body.cv-site > header #cv-mobile-nav {
-    background: #1a1c20 !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* Lime Hire me buttons in both themes and a restrained hero-name shimmer. */
@@ -3934,20 +3461,7 @@ body.cv-site .cv-hero-copy h1 .cv-hero-name {
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  body.cv-site .cv-hero-copy h1 .cv-hero-name {
-    background-image: linear-gradient(
-      108deg,
-      #f5f6f7 0%,
-      #f5f6f7 39%,
-      #000000 47%,
-      #000000 50%,
-      #000000 53%,
-      #f5f6f7 61%,
-      #f5f6f7 100%
-    );
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 @media (prefers-reduced-motion: reduce) {
   body.cv-site .cv-hero-copy h1 .cv-hero-name {
@@ -3958,12 +3472,7 @@ body.cv-site .cv-hero-copy h1 .cv-hero-name {
   }
 }
 
-@media (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark) {
-  body.cv-site .cv-hero-copy h1 .cv-hero-name {
-    color: #f5f6f7 !important;
-    -webkit-text-fill-color: #f5f6f7 !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* Match the work experience timeline to the numbered education steps. */
@@ -4186,61 +3695,15 @@ body.cv-site .cv-contact-section .cv-contact-actions > a span {
 
 
 /* Download CV uses a theme-inverted neutral button; Get in touch stays lime. */
-@media (prefers-color-scheme: light) {
-  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download,
-  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:hover,
-  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:focus-visible {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    background: #000000 !important;
-  }
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
-  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download span {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-  }
-
-  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:hover,
-  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:focus-visible {
-    background: #262626 !important;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download,
-  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:hover,
-  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:focus-visible {
-    color: #111214 !important;
-    -webkit-text-fill-color: #111214 !important;
-    background: #ffffff !important;
-  }
-
-  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download span {
-    color: #111214 !important;
-    -webkit-text-fill-color: #111214 !important;
-  }
-
-  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:hover,
-  body.cv-site .cv-contact-section .cv-contact-actions > .cv-contact-download:focus-visible {
-    background: #e5e7eb !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* Technology carousel names: black in light mode and white in dark mode. */
-@media (prefers-color-scheme: light) {
-  body.cv-site .cv-tech-item > span:not(.cv-tech-logo) {
-    color: #000000 !important;
-    -webkit-text-fill-color: #000000 !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
-@media (prefers-color-scheme: dark) {
-  body.cv-site .cv-tech-item > span:not(.cv-tech-logo) {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* Header wordmark: transparent in every state, theme-aware name and lime CV. */
@@ -4276,14 +3739,7 @@ body.cv-site > header > div > a.cv-header-brand:focus-visible .cv-header-brand-c
   -webkit-text-fill-color: #16b84e !important;
 }
 
-@media (prefers-color-scheme: dark) {
-  body.cv-site > header > div > a.cv-header-brand .cv-header-brand-name,
-  body.cv-site > header > div > a.cv-header-brand:hover .cv-header-brand-name,
-  body.cv-site > header > div > a.cv-header-brand:focus-visible .cv-header-brand-name {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* Skills section: high-contrast black/white chips with green accent labels. */
@@ -4295,38 +3751,13 @@ body.cv-site .cv-skills-section .cv-skill-group .cv-chips > span:hover {
   box-shadow: none !important;
 }
 
-@media (prefers-color-scheme: light) {
-  body.cv-site .cv-skills-section .cv-skill-group .cv-chips > span,
-  body.cv-site .cv-skills-section .cv-skill-group .cv-chips > span:hover {
-    background: #000000 !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
-@media (prefers-color-scheme: dark) {
-  body.cv-site .cv-skills-section .cv-skill-group {
-    background: #000000 !important;
-  }
-
-  body.cv-site .cv-skills-section .cv-skill-group .cv-chips > span,
-  body.cv-site .cv-skills-section .cv-skill-group .cv-chips > span:hover {
-    background: #35383c !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* Give the Web Development & Mobile Apps icon strong contrast in light mode. */
-@media (prefers-color-scheme: light) {
-  body.cv-site .cv-skills-section .cv-skill-icon--web-mobile {
-    color: #16b84e !important;
-    background: #000000 !important;
-  }
-
-  body.cv-site .cv-skills-section .cv-skill-icon--web-mobile i {
-    color: #16b84e !important;
-    -webkit-text-fill-color: #16b84e !important;
-    opacity: 1 !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* ANERP book opens to a readable project introduction page. */
@@ -4803,23 +4234,7 @@ body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-logo {
   background: #f1f3f4 !important;
 }
 
-@media (prefers-color-scheme: dark) {
-  body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-item {
-    color: #111214 !important;
-    background: #ffffff !important;
-    border: 0 !important;
-    box-shadow: none !important;
-  }
-
-  body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-item > span:not(.cv-tech-logo) {
-    color: #111214 !important;
-    -webkit-text-fill-color: #111214 !important;
-  }
-
-  body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-logo {
-    background: #eef0f2 !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 @media (max-width: 760px) {
   body.cv-site .cv-skills-section.cv-tech-strip {
@@ -4873,16 +4288,7 @@ body.cv-site .cv-skills-section.cv-tech-strip .cv-tech-heading {
 
 
 /* Experience section chips: black surfaces with white labels in light mode. */
-@media (prefers-color-scheme: light) {
-  body.cv-site .cv-experience-section .cv-job-tags > span,
-  body.cv-site .cv-experience-section .cv-job-type {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    background: #000000 !important;
-    border: 0 !important;
-    box-shadow: none !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* Decorative lime emblem behind the hero content. */
@@ -4995,15 +4401,7 @@ body.cv-site .cv-android-card .android-app-copy > a {
   font-size: 13px !important;
 }
 
-@media (prefers-color-scheme: light) {
-  body.cv-site .cv-android-card .android-app-facts span {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    background: #000000 !important;
-    border: 0 !important;
-    box-shadow: none !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* Final navigation drawer and footer hover refinements. */
@@ -5035,60 +4433,11 @@ body.cv-site > footer a:focus-visible svg {
 
 
 /* Dark-mode navigation drawer uses a true black panel. */
-@media (prefers-color-scheme: dark) {
-  body.cv-site #cv-mobile-nav .cv-nav-drawer-panel {
-    background: #000000 !important;
-    background-color: #000000 !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* Dark-mode header: opaque charcoal surface above the hero. */
-@media (prefers-color-scheme: dark) {
-  body.cv-site > header {
-    position: absolute !important;
-    inset: 0 0 auto 0 !important;
-    z-index: 900 !important;
-    width: 100% !important;
-    background: #000000 !important;
-    background-color: #000000 !important;
-    border: 0 !important;
-    box-shadow: none !important;
-  }
-
-  body.cv-site > header > div:first-child {
-    background: #000000 !important;
-    background-color: #000000 !important;
-  }
-
-  @media (min-width: 1051px) {
-    body.cv-site .cv-hero .cv-hero-grid {
-      min-height: 706px !important;
-      padding-top: 112px !important;
-    }
-
-    body.cv-site .cv-hero .cv-book-scene {
-      top: calc(50% + 82px) !important;
-    }
-  }
-
-  @media (min-width: 761px) and (max-width: 1050px) {
-    body.cv-site .cv-hero .cv-hero-grid {
-      min-height: 706px !important;
-      padding-top: 112px !important;
-    }
-
-    body.cv-site .cv-hero .cv-book-scene {
-      top: calc(50% + 64px) !important;
-    }
-  }
-
-  @media (max-width: 760px) {
-    body.cv-site .cv-hero .cv-hero-grid {
-      padding-top: 114px !important;
-    }
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* Remove the navigation drawer's visible right-hand edge. */
@@ -5258,39 +4607,9 @@ body.cv-site .cv-book--bira .cv-book-brand img {
 
 
 /* Drawer Download CV button: invert its surface between light and dark mode. */
-@media (prefers-color-scheme: light) {
-  body.cv-site .cv-nav-drawer-download,
-  body.cv-site .cv-nav-drawer-download:hover,
-  body.cv-site .cv-nav-drawer-download:focus-visible {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    background: #000000 !important;
-  }
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
-  body.cv-site .cv-nav-drawer-download i,
-  body.cv-site .cv-nav-drawer-download:hover i,
-  body.cv-site .cv-nav-drawer-download:focus-visible i {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  body.cv-site .cv-nav-drawer-download,
-  body.cv-site .cv-nav-drawer-download:hover,
-  body.cv-site .cv-nav-drawer-download:focus-visible {
-    color: #111214 !important;
-    -webkit-text-fill-color: #111214 !important;
-    background: #ffffff !important;
-  }
-
-  body.cv-site .cv-nav-drawer-download i,
-  body.cv-site .cv-nav-drawer-download:hover i,
-  body.cv-site .cv-nav-drawer-download:focus-visible i {
-    color: #111214 !important;
-    -webkit-text-fill-color: #111214 !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* CNAI: native project identity and matching 3D book design. */
@@ -5459,11 +4778,7 @@ body.cv-site .cv-about-section {
   box-shadow: 0 -10px 16px -12px rgba(0, 0, 0, .18), 0 10px 16px -12px rgba(0, 0, 0, .18) !important;
 }
 
-@media (prefers-color-scheme: dark) {
-  body.cv-site .cv-about-section {
-    box-shadow: 0 -10px 16px -12px rgba(0, 0, 0, .52), 0 10px 16px -12px rgba(0, 0, 0, .52) !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* Experience section: top-only shadow in light and dark themes. */
@@ -5473,28 +4788,14 @@ body.cv-site .cv-experience-section {
   box-shadow: 0 -10px 16px -12px rgba(0, 0, 0, .18), 0 10px 16px -12px rgba(0, 0, 0, .18) !important;
 }
 
-@media (prefers-color-scheme: dark) {
-  body.cv-site .cv-experience-section {
-    box-shadow: 0 -10px 16px -12px rgba(0, 0, 0, .52), 0 10px 16px -12px rgba(0, 0, 0, .52) !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 /* Experience section chips: white labels in dark mode. */
-@media (prefers-color-scheme: dark) {
-  body.cv-site .cv-experience-section .cv-job-tags > span,
-  body.cv-site .cv-experience-section .cv-job-type {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* Dark mode only: charcoal hero canvas; retain the original green radial gradient. */
-@media (prefers-color-scheme: dark) {
-  body.cv-site .cv-hero {
-    background: #000000 !important;
-  }
-}
+/* Replaced OS-only theme block; root data-color-scheme rules control the CV site. */
 
 
 /* Ubuntu typography for the header wordmark and hero name only. */
