@@ -7435,3 +7435,27 @@ html[data-color-scheme="light"] body.cv-site > footer a:not([aria-label="CNdrih 
   fill: #16b84e !important;
   stroke: #16b84e !important;
 }
+
+
+/* Final light-theme footer hover override, after legacy black footer rules. */
+html[data-color-scheme="light"] body.cv-site > footer .grid > div:first-child > a:not([aria-label="CNdrih CV home"]):is(:hover, :focus-visible),
+html[data-color-scheme="light"] body.cv-site > footer .grid > div:first-child > a:not([aria-label="CNdrih CV home"]):is(:hover, :focus-visible) *,
+html[data-color-scheme="light"] body.cv-site > footer .grid > div:not(:first-child) > a:is(:hover, :focus-visible),
+html[data-color-scheme="light"] body.cv-site > footer .grid > div:not(:first-child) > a:is(:hover, :focus-visible) *,
+html[data-color-scheme="light"] body.cv-site > footer .cv-footer-social-link:is(:hover, :focus-visible),
+html[data-color-scheme="light"] body.cv-site > footer .cv-footer-social-link:is(:hover, :focus-visible) *,
+html[data-color-scheme="light"] body.cv-site > footer .mt-14 > a:is(:hover, :focus-visible),
+html[data-color-scheme="light"] body.cv-site > footer .mt-14 > a:is(:hover, :focus-visible) *,
+html[data-color-scheme="light"] body.cv-site > footer a:not([aria-label="CNdrih CV home"]):is(:hover, :focus-visible),
+html[data-color-scheme="light"] body.cv-site > footer a:not([aria-label="CNdrih CV home"]):is(:hover, :focus-visible) *{
+  color: #16b84e !important;
+  -webkit-text-fill-color: #16b84e !important;
+  text-decoration-color: #16b84e !important;
+}
+html[data-color-scheme="light"] body.cv-site > footer .grid > div:not(:first-child) > a:is(:hover, :focus-visible) i,
+html[data-color-scheme="light"] body.cv-site > footer .grid > div:not(:first-child) > a:is(:hover, :focus-visible) svg,
+html[data-color-scheme="light"] body.cv-site > footer a:not([aria-label="CNdrih CV home"]):is(:hover, :focus-visible) svg{
+  color: #16b84e !important;
+  fill: #16b84e !important;
+  stroke: #16b84e !important;
+}
