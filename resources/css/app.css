@@ -6689,11 +6689,11 @@ html[data-color-scheme] body.cv-site > header .cv-toolbar-social-link:hover {
     width: 100% !important;
   }
   body.cv-site .cv-hero-copy h1 {
-    width: 58% !important;
-    max-width: 58% !important;
+    width: 50% !important;
+    max-width: 50% !important;
     min-height: 106px !important;
     margin: 17px 0 12px !important;
-    font-size: clamp(46px, 13vw, 56px) !important;
+    font-size: clamp(46px, 12.8vw, 52px) !important;
     line-height: .92 !important;
     letter-spacing: -.075em !important;
   }
@@ -6703,16 +6703,16 @@ html[data-color-scheme] body.cv-site > header .cv-toolbar-social-link:hover {
     top: 84px !important;
     right: -7px !important;
     display: grid !important;
-    width: min(60%, 220px) !important;
-    height: 220px !important;
+    width: min(52%, 196px) !important;
+    height: 206px !important;
     min-height: 0 !important;
     margin: 0 !important;
     place-items: center !important;
     pointer-events: none !important;
   }
   body.cv-site .cv-puzzle-world {
-    width: min(100%, 214px) !important;
-    max-width: 214px !important;
+    width: min(100%, 196px) !important;
+    max-width: 196px !important;
   }
   body.cv-site .cv-puzzle-orbit--one {
     width: 108% !important;
@@ -6752,13 +6752,14 @@ html[data-color-scheme] body.cv-site > header .cv-toolbar-social-link:hover {
 }
 @media (max-width: 370px) {
   body.cv-site .cv-hero-copy h1 {
-    width: 56% !important;
-    max-width: 56% !important;
-    font-size: 44px !important;
+    width: 51% !important;
+    max-width: 51% !important;
+    font-size: 42px !important;
   }
   body.cv-site .cv-hero-art-wrap {
-    width: min(59%, 194px) !important;
-    right: -5px !important;
+    width: min(48%, 144px) !important;
+    height: 170px !important;
+    right: -4px !important;
   }
 }
 
