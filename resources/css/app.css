@@ -7199,3 +7199,62 @@ body.cv-site .cv-puzzle-world svg {
     background-position: 50% 50% !important;
   }
 }
+
+
+/* Authoritative hero-name shimmer.
+   Light theme: pale green highlight over deep charcoal lettering.
+   Dark theme: black highlight over white lettering.
+   This final rule intentionally wins over legacy theme/reduced-motion overrides. */
+@keyframes cv-hero-name-shimmer-final {
+  0%, 8% {
+    background-position: 150% 50%;
+  }
+  92%, 100% {
+    background-position: -150% 50%;
+  }
+}
+html[data-color-scheme="light"] body.cv-site .cv-hero-copy h1 > .cv-hero-name,
+html[data-color-scheme="dark"] body.cv-site .cv-hero-copy h1 > .cv-hero-name {
+  display: inline-block !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  background-size: 300% 100% !important;
+  background-position: 150% 50% !important;
+  background-repeat: no-repeat !important;
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  animation: cv-hero-name-shimmer-final 5.8s linear infinite !important;
+  will-change: background-position !important;
+}
+html[data-color-scheme="light"] body.cv-site .cv-hero-copy h1 > .cv-hero-name {
+  background-image: linear-gradient(
+    108deg,
+    #111714 0%,
+    #111714 39%,
+    #bbf7d0 47%,
+    #ecfdf5 50%,
+    #bbf7d0 53%,
+    #111714 61%,
+    #111714 100%
+  ) !important;
+}
+html[data-color-scheme="dark"] body.cv-site .cv-hero-copy h1 > .cv-hero-name {
+  background-image: linear-gradient(
+    108deg,
+    #f5f7f6 0%,
+    #f5f7f6 39%,
+    #000000 47%,
+    #000000 50%,
+    #000000 53%,
+    #f5f7f6 61%,
+    #f5f7f6 100%
+  ) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-color-scheme="light"] body.cv-site .cv-hero-copy h1 > .cv-hero-name,
+  html[data-color-scheme="dark"] body.cv-site .cv-hero-copy h1 > .cv-hero-name {
+    animation-duration: 8.5s !important;
+  }
+}
