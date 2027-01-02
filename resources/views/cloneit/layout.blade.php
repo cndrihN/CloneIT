@@ -86,7 +86,7 @@
                         <span class="text-[20px] font-medium tracking-tight">CNdrih <span class="font-semibold">CV</span></span>
                     </a>
                     <p class="mt-5 max-w-xs text-sm leading-7 text-zinc-400">Full-stack development.<br>Infrastructure that works.</p>
-                    <a class="mt-6 inline-flex items-center gap-2 !text-zinc-300 transition-colors hover:!text-white" href="#contact">
+                    <a class="cv-footer-link mt-6 inline-flex items-center gap-2 transition-colors" href="#contact">
                         <span class="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
                         <span class="text-sm">Open to opportunities</span>
                         <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
@@ -95,10 +95,10 @@
 
                 <div class="flex flex-col items-start gap-4">
                     <h2 class="mb-1 text-xs font-bold tracking-wide text-white">EXPLORE</h2>
-                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#about">About me</a>
-                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#skills">Skills</a>
-                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#experience">Experience</a>
-                    <a class="!text-zinc-400 transition-colors hover:!text-white" href="#education">Education</a>
+                    <a class="cv-footer-link transition-colors" href="#about">About me</a>
+                    <a class="cv-footer-link transition-colors" href="#skills">Skills</a>
+                    <a class="cv-footer-link transition-colors" href="#experience">Experience</a>
+                    <a class="cv-footer-link transition-colors" href="#education">Education</a>
                 </div>
 
                 <div class="flex flex-col items-start gap-4">
@@ -112,7 +112,7 @@
 
             <div class="mt-14 flex flex-col gap-4 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
                 <span>© {{ date('Y') }} Casper N’drih · Papua New Guinea</span>
-                <a href="#top" class="inline-flex items-center gap-2 !text-zinc-300 transition-colors hover:!text-white">Back to top <i class="ri-arrow-up-line" aria-hidden="true"></i></a>
+                <a href="#top" class="cv-footer-link inline-flex items-center gap-2 transition-colors">Back to top <i class="ri-arrow-up-line" aria-hidden="true"></i></a>
             </div>
         </div>
     </footer>
